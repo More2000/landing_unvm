@@ -1,0 +1,123 @@
+<!-- ===================== Propuesta C · Pique ===================== -->
+<div class="site site-c" data-site="c">
+  <header class="c-top">
+    <a class="c-logo" href="#" data-go="inicio" aria-label="Handball UNVM, ir al inicio">
+      <span class="c-badge"><i data-ic="ball"></i></span>
+      <span class="c-wm">Handball<b>UNVM</b></span>
+    </a>
+    <nav class="c-dnav" aria-label="Secciones">
+      <a href="#" data-go="novedades">Novedades</a><a href="#" data-go="calendario">Agenda</a><a href="#" data-go="equipo">Equipo</a><a href="#" data-go="galeria">Fotos</a>
+    </nav>
+    <a class="c-pill" href="#" data-go="sumate">Sumate</a>
+  </header>
+
+  <section class="c-hero" data-sec="inicio">
+    <div class="c-hero-card">
+      <div class="c-hero-art" data-art="hero" aria-hidden="true"></div>
+      <span class="c-sticker">Pruebas abiertas</span>
+      <h1>Vení a jugar handball en la uni</h1>
+      <p>Femenino y masculino. Todos los niveles: de cero a federado.</p>
+      <a class="c-btn" href="#" data-go="sumate">Quiero sumarme <i data-ic="arrowR"></i></a>
+    </div>
+    <div class="c-ticket" data-nextmatch></div>
+  </section>
+
+  <section class="c-sec" data-sec="novedades">
+    <header class="c-head"><h2>Novedades</h2><span class="c-hint">Deslizá →</span></header>
+    <div class="c-news" data-news></div>
+  </section>
+
+  <section class="c-sec" data-sec="calendario">
+    <header class="c-head"><h2>Agenda</h2></header>
+    <div class="c-cal" data-cal></div>
+  </section>
+
+  <section class="c-sec" data-sec="equipo">
+    <header class="c-head"><h2>El equipo</h2></header>
+    <p class="c-intro">Estudiantes de un montón de carreras distintas, con ganas de entrenar y competir juntos.</p>
+    <div class="c-stats">
+      <div class="c-stat" style="--c: var(--sun)"><b>28</b><span>jugadores</span></div>
+      <div class="c-stat" style="--c: var(--coral)"><b>2</b><span>ramas</span></div>
+      <div class="c-stat" style="--c: var(--mint)"><b>3</b><span>prácticas por semana</span></div>
+    </div>
+    <div class="c-chips" role="radiogroup" aria-label="Rama del plantel" data-roster-chips>
+      <button type="button" class="c-chip" role="radio" aria-checked="true" data-rama="fem">Femenino</button>
+      <button type="button" class="c-chip" role="radio" aria-checked="false" data-rama="masc">Masculino</button>
+    </div>
+    <div data-roster></div>
+  </section>
+
+  <section class="c-sec" data-sec="galeria">
+    <header class="c-head"><h2>Fotos</h2></header>
+    <div data-gallery></div>
+  </section>
+
+  <section class="c-sec" data-sec="sumate">
+    <div class="c-join">
+      <div class="c-join-head">
+        <span class="c-sticker c-st-mint">Sin experiencia también</span>
+        <h2>Sumate al equipo</h2>
+        <p class="c-step-n" data-step-label>Paso 1 de 3</p>
+        <div class="c-prog" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      </div>
+      <form data-form novalidate>
+        <fieldset class="c-step" data-step="1">
+          <legend>¿Quién sos?</legend>
+          <label class="c-f"><span>Nombre</span><input name="nombre" autocomplete="given-name" required placeholder="Tu nombre"></label>
+          <div class="c-f"><span>¿Estudiás en la UNVM?</span><div class="c-opts">
+            <label class="c-o"><input type="radio" name="estudia" value="Sí" required><span>Sí</span></label>
+            <label class="c-o"><input type="radio" name="estudia" value="Ingreso pronto"><span>Ingreso pronto</span></label>
+            <label class="c-o"><input type="radio" name="estudia" value="No"><span>No</span></label>
+          </div></div>
+          <label class="c-f"><span>Carrera <em>(opcional)</em></span><input name="carrera" placeholder="Ej.: Abogacía"></label>
+        </fieldset>
+        <fieldset class="c-step" data-step="2" hidden>
+          <legend>¿Dónde jugarías?</legend>
+          <div class="c-f"><span>Rama</span><div class="c-big">
+            <label class="c-bo"><input type="radio" name="rama" value="Femenino" required><span><b>Femenino</b><small>Mar y jue · 19 h</small></span></label>
+            <label class="c-bo"><input type="radio" name="rama" value="Masculino"><span><b>Masculino</b><small>Lun y mié · 20 h</small></span></label>
+          </div></div>
+          <div class="c-f"><span>¿Jugaste alguna vez?</span><div class="c-opts">
+            <label class="c-o"><input type="radio" name="exp" value="Nunca" required><span>Nunca</span></label>
+            <label class="c-o"><input type="radio" name="exp" value="Un poco"><span>Un poco</span></label>
+            <label class="c-o"><input type="radio" name="exp" value="Federado"><span>Federado</span></label>
+          </div></div>
+        </fieldset>
+        <fieldset class="c-step" data-step="3" hidden>
+          <legend>¿Cómo te contactamos?</legend>
+          <label class="c-f"><span>WhatsApp</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="353 …"></label>
+          <label class="c-f"><span>Email <em>(opcional)</em></span><input name="email" type="email" autocomplete="email" placeholder="vos@mail.com"></label>
+          <label class="c-f"><span>¿Algo más que quieras contarnos?</span><textarea name="msg" rows="3"></textarea></label>
+        </fieldset>
+        <div class="c-actions">
+          <button type="button" class="c-ghost" data-prev hidden><i data-ic="chevL"></i> Atrás</button>
+          <button type="button" class="c-next" data-step-next>Siguiente <i data-ic="arrowR"></i></button>
+          <button type="submit" class="c-next" data-send hidden>Enviar <i data-ic="check"></i></button>
+        </div>
+        <p class="c-fine">Formulario de ejemplo: todavía no envía datos.</p>
+      </form>
+      <div class="c-done" data-done hidden role="status"></div>
+    </div>
+  </section>
+
+  <footer class="c-foot">
+    <div class="c-foot-card">
+      <p class="c-foot-t">Handball <b>UNVM</b></p>
+      <p>Gimnasio del Campus · Villa María, Córdoba</p>
+      <div class="c-social">
+        <a href="#" aria-label="Instagram"><i data-ic="insta"></i></a>
+        <a href="#" aria-label="WhatsApp"><i data-ic="chat"></i></a>
+        <a href="#" aria-label="Email"><i data-ic="mail"></i></a>
+      </div>
+    </div>
+    <p class="c-copy">© <span data-year></span> Handball UNVM · Sitio de ejemplo</p>
+  </footer>
+
+  <nav class="c-tabbar" aria-label="Secciones" data-tabbar>
+    <a href="#" class="c-tab" data-go="inicio"><span><i data-ic="home"></i></span>Inicio</a>
+    <a href="#" class="c-tab" data-go="calendario"><span><i data-ic="cal"></i></span>Agenda</a>
+    <a href="#" class="c-tab" data-go="equipo"><span><i data-ic="users"></i></span>Equipo</a>
+    <a href="#" class="c-tab" data-go="galeria"><span><i data-ic="image"></i></span>Fotos</a>
+    <a href="#" class="c-tab" data-go="sumate"><span><i data-ic="userPlus"></i></span>Sumate</a>
+  </nav>
+</div>

@@ -1,0 +1,89 @@
+<!-- ===================== Propuesta B · Gaceta ===================== -->
+<div class="site site-b" data-site="b">
+  <div class="b-strip"><span data-fecha></span><span>Villa María</span></div>
+  <header class="b-mast" data-sec="inicio">
+    <p class="b-mast-k"><span>Equipo de Handball</span></p>
+    <h1 class="b-mast-t">Handball <em>UNVM</em></h1>
+    <p class="b-mast-s">Universidad Nacional de Villa María<br>Femenino y masculino</p>
+  </header>
+  <nav class="b-nav" aria-label="Secciones" data-nav>
+    <a href="#" data-go="novedades">Novedades</a>
+    <a href="#" data-go="calendario">Calendario</a>
+    <a href="#" data-go="equipo">Equipo</a>
+    <a href="#" data-go="galeria">Galería</a>
+    <a href="#" data-go="sumate" class="b-nav-cta">Sumate</a>
+  </nav>
+
+  <section class="b-front" data-sec="novedades" data-news></section>
+
+  <section class="b-sec" data-sec="calendario">
+    <header class="b-sec-head"><span class="b-sec-n">§ 2</span><h2>Calendario</h2></header>
+    <p class="b-sec-intro">Partidos de las dos ramas y actividades de la universidad, mes a mes.</p>
+    <div class="b-cal" data-cal></div>
+  </section>
+
+  <section class="b-sec" data-sec="equipo">
+    <header class="b-sec-head"><span class="b-sec-n">§ 3</span><h2>El equipo</h2></header>
+    <div class="b-team-intro">
+      <p class="b-drop">Somos estudiantes de distintas carreras de la UNVM. Entrenamos tres veces por semana en el gimnasio del campus y competimos en la liga universitaria con un plantel femenino y otro masculino.</p>
+      <figure class="b-team-fig" data-art="team"></figure>
+    </div>
+    <div class="b-tabs" role="tablist" aria-label="Rama" data-tabs>
+      <button type="button" role="tab" aria-selected="true" data-rama="fem">Femenino</button>
+      <button type="button" role="tab" aria-selected="false" data-rama="masc">Masculino</button>
+    </div>
+    <div class="b-roster" role="tabpanel" data-roster></div>
+  </section>
+
+  <section class="b-sec" data-sec="galeria">
+    <header class="b-sec-head"><span class="b-sec-n">§ 4</span><h2>Fotogalería</h2></header>
+    <p class="b-sec-intro">Un álbum por partido. Tocá la portada para ver todas las fotos.</p>
+    <div class="b-albums" data-albums></div>
+  </section>
+
+  <section class="b-sec b-join" data-sec="sumate">
+    <header class="b-sec-head"><span class="b-sec-n">§ 5</span><h2>Sumate al equipo</h2></header>
+    <div class="b-join-grid">
+      <div class="b-join-side">
+        <ol class="b-steps">
+          <li><b>Completá el formulario</b><span>Te pedimos lo mínimo para poder contactarte.</span></li>
+          <li><b>Te escribimos</b><span>En unos días te contamos horarios y qué traer.</span></li>
+          <li><b>Vení a una práctica</b><span>La primera es de prueba, sin compromiso.</span></li>
+        </ol>
+        <div class="b-faq">
+          <p class="b-faq-t">Preguntas frecuentes</p>
+          <details><summary>¿Necesito experiencia?</summary><p>No. Muchas jugadoras y jugadores empezaron en la universidad. Te enseñamos desde lo básico.</p></details>
+          <details><summary>¿Tengo que ser estudiante de la UNVM?</summary><p>Para competir en la liga universitaria, sí. Si estás por ingresar, podés empezar a entrenar antes.</p></details>
+          <details><summary>¿Tiene algún costo?</summary><p>[Completar con la información real del equipo.]</p></details>
+          <details><summary>¿Qué tengo que llevar?</summary><p>Ropa deportiva, zapatillas de interior y una botella de agua.</p></details>
+        </div>
+      </div>
+      <form class="b-form" data-form>
+        <p class="b-form-t">Formulario de inscripción</p>
+        <label class="b-f"><span class="b-l">Nombre y apellido</span><input name="nombre" autocomplete="name" required></label>
+        <label class="b-f"><span class="b-l">Email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="b-f"><span class="b-l">Teléfono o WhatsApp</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel"></label>
+        <fieldset class="b-f b-radios"><legend class="b-l">Rama</legend>
+          <label><input type="radio" name="rama" value="Femenino" required> Femenino</label>
+          <label><input type="radio" name="rama" value="Masculino"> Masculino</label>
+        </fieldset>
+        <label class="b-f"><span class="b-l">Experiencia</span>
+          <span class="b-select"><select name="exp" required><option value="">Elegí una opción</option><option>Nunca jugué</option><option>Jugué en el colegio o en un club</option><option>Juego o jugué federado</option></select><i data-ic="chevD"></i></span>
+        </label>
+        <label class="b-f"><span class="b-l">Carrera</span><input name="carrera" placeholder="Ej.: Contador Público"></label>
+        <label class="b-f"><span class="b-l">Mensaje</span><textarea name="msg" rows="3"></textarea></label>
+        <button class="b-submit" type="submit">Enviar solicitud <i data-ic="arrowR"></i></button>
+        <p class="b-fine">Formulario de ejemplo: todavía no envía datos.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="b-foot">
+    <p class="b-foot-t">Handball <em>UNVM</em></p>
+    <div class="b-foot-cols">
+      <p><b>Dónde</b>Gimnasio del Campus<br>Villa María, Córdoba</p>
+      <p><b>Contacto</b><a href="#">contacto@ejemplo.com</a><br><a href="#">Instagram</a> · <a href="#">WhatsApp</a></p>
+    </div>
+    <p class="b-colo">© <span data-year></span> Equipo de Handball · Universidad Nacional de Villa María · Sitio de ejemplo</p>
+  </footer>
+</div>

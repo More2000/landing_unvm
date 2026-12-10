@@ -1,0 +1,127 @@
+<!-- ===================== Propuesta A · Contraataque ===================== -->
+<div class="site site-a" data-site="a">
+  <header class="a-top">
+    <a class="a-logo" href="#" data-go="inicio" aria-label="Handball UNVM, ir al inicio">
+      <i data-ic="ball" class="a-mark"></i>
+      <span class="a-wm"><b>UNVM</b><span>Handball</span></span>
+    </a>
+    <nav class="a-dnav" aria-label="Secciones">
+      <a href="#" data-go="novedades">Novedades</a><a href="#" data-go="calendario">Fixture</a><a href="#" data-go="equipo">Plantel</a><a href="#" data-go="galeria">Galería</a><a href="#" data-go="sumate">Sumate</a>
+    </nav>
+    <div class="a-switch" role="radiogroup" aria-label="Rama" data-switch>
+      <button type="button" role="radio" aria-checked="true" data-rama="todos">Todo</button>
+      <button type="button" role="radio" aria-checked="false" data-rama="fem">Fem</button>
+      <button type="button" role="radio" aria-checked="false" data-rama="masc">Masc</button>
+    </div>
+    <button type="button" class="a-burger" aria-label="Abrir menú" aria-expanded="false" data-burger><i data-ic="menu"></i></button>
+    <nav class="a-menu" aria-label="Secciones" data-menu hidden>
+      <a href="#" data-go="novedades"><span>01</span>Novedades</a>
+      <a href="#" data-go="calendario"><span>02</span>Fixture</a>
+      <a href="#" data-go="equipo"><span>03</span>Plantel</a>
+      <a href="#" data-go="galeria"><span>04</span>Galería</a>
+      <a href="#" data-go="sumate"><span>05</span>Sumate</a>
+    </nav>
+  </header>
+
+  <section class="a-hero" data-sec="inicio">
+    <div class="a-hero-art" data-art="hero" aria-hidden="true"></div>
+    <p class="a-kicker"><span class="a-pulse"></span>Temporada <span data-year></span> · Liga Universitaria</p>
+    <h1 class="a-h1"><span>Somos</span><span>la <em>UNVM</em></span><span>en la</span><span>cancha.</span></h1>
+    <p class="a-lead">Handball universitario en Villa María. Femenino y masculino, de cero a federado.</p>
+    <div class="a-cta">
+      <a class="a-btn a-btn-on" href="#" data-go="sumate">Sumate <i data-ic="arrowR"></i></a>
+      <a class="a-btn" href="#" data-go="calendario">Ver fixture</a>
+    </div>
+    <div class="a-next" data-nextmatch></div>
+  </section>
+
+  <div class="a-marquee" aria-hidden="true">
+    <div class="a-marquee-track">
+      <span>Handball UNVM</span><span>Femenino</span><span>Masculino</span><span>Liga universitaria</span><span>Sumate</span>
+      <span>Handball UNVM</span><span>Femenino</span><span>Masculino</span><span>Liga universitaria</span><span>Sumate</span>
+    </div>
+  </div>
+
+  <section class="a-sec" data-sec="novedades">
+    <header class="a-sec-head"><span class="a-num">01</span><h2>Novedades</h2><p>Del equipo y de la universidad</p></header>
+    <div class="a-news" data-news></div>
+  </section>
+
+  <section class="a-sec" data-sec="calendario">
+    <header class="a-sec-head"><span class="a-num">02</span><h2>Fixture</h2><p>Partidos y eventos del mes</p></header>
+    <div class="a-cal" data-cal></div>
+  </section>
+
+  <section class="a-sec" data-sec="equipo">
+    <header class="a-sec-head"><span class="a-num">03</span><h2>Plantel</h2><p>Jugadoras, jugadores y cuerpo técnico</p></header>
+    <div class="a-team">
+      <div class="a-team-art" data-art="team"></div>
+      <div class="a-team-body">
+        <p class="a-team-txt">Estudiantes de distintas carreras que entrenan juntos tres veces por semana. Hay lugar para quien recién empieza y para quien ya juega federado.</p>
+        <div class="a-stats"><div><b>28</b><span>jugadores</span></div><div><b>2</b><span>ramas</span></div><div><b>3</b><span>prácticas por semana</span></div></div>
+      </div>
+    </div>
+    <div class="a-seg" role="radiogroup" aria-label="Rama del plantel" data-seg>
+      <button type="button" role="radio" aria-checked="true" data-rama="todos">Todo</button>
+      <button type="button" role="radio" aria-checked="false" data-rama="fem">Femenino</button>
+      <button type="button" role="radio" aria-checked="false" data-rama="masc">Masculino</button>
+    </div>
+    <div data-roster></div>
+  </section>
+
+  <section class="a-sec" data-sec="galeria">
+    <header class="a-sec-head"><span class="a-num">04</span><h2>Galería</h2><p>Un álbum por partido</p></header>
+    <div class="a-albums" data-albums></div>
+  </section>
+
+  <section class="a-sec a-join" data-sec="sumate">
+    <header class="a-sec-head"><span class="a-num">05</span><h2>Sumate</h2><p>Entrená con nosotros</p></header>
+    <div class="a-join-grid">
+      <div class="a-join-side">
+        <p class="a-join-lead">¿Querés jugar? <em>No hace falta experiencia.</em></p>
+        <ul class="a-info">
+          <li><b>Femenino</b><span>martes y jueves · 19 h</span></li>
+          <li><b>Masculino</b><span>lunes y miércoles · 20 h</span></li>
+          <li><b>Dónde</b><span>Gimnasio del Campus</span></li>
+        </ul>
+      </div>
+      <form class="a-form" data-form>
+        <label class="a-field"><span>Nombre y apellido</span><input name="nombre" autocomplete="name" required placeholder="Cómo te llamás"></label>
+        <div class="a-two">
+          <label class="a-field"><span>WhatsApp</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="353 …"></label>
+          <label class="a-field"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="Opcional"></label>
+        </div>
+        <fieldset class="a-fs"><legend>Rama</legend><div class="a-chips">
+          <label class="a-chip"><input type="radio" name="rama" value="Femenino" required><span>Femenino</span></label>
+          <label class="a-chip"><input type="radio" name="rama" value="Masculino"><span>Masculino</span></label>
+        </div></fieldset>
+        <fieldset class="a-fs"><legend>Experiencia</legend><div class="a-chips">
+          <label class="a-chip"><input type="radio" name="exp" value="Nunca jugué" required><span>Nunca jugué</span></label>
+          <label class="a-chip"><input type="radio" name="exp" value="Jugué en el colegio"><span>En el colegio</span></label>
+          <label class="a-chip"><input type="radio" name="exp" value="Juego federado"><span>Federado</span></label>
+        </div></fieldset>
+        <fieldset class="a-fs"><legend>¿Estudiás en la UNVM?</legend><div class="a-chips">
+          <label class="a-chip"><input type="radio" name="estudia" value="Sí" required><span>Sí</span></label>
+          <label class="a-chip"><input type="radio" name="estudia" value="Ingreso el año que viene"><span>Ingreso el año que viene</span></label>
+          <label class="a-chip"><input type="radio" name="estudia" value="No"><span>No</span></label>
+        </div></fieldset>
+        <label class="a-field"><span>Mensaje <small>(opcional)</small></span><textarea name="msg" rows="3" placeholder="Contanos algo de vos"></textarea></label>
+        <button class="a-submit" type="submit"><span>Quiero sumarme</span><i data-ic="arrowR"></i></button>
+        <p class="a-fine">Formulario de ejemplo: todavía no envía datos.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="a-foot">
+    <p class="a-foot-big" aria-hidden="true">UNVM</p>
+    <div class="a-foot-row">
+      <p>Equipo de Handball<br>Universidad Nacional de Villa María</p>
+      <div class="a-social">
+        <a href="#" aria-label="Instagram"><i data-ic="insta"></i></a>
+        <a href="#" aria-label="Email"><i data-ic="mail"></i></a>
+        <a href="#" aria-label="WhatsApp"><i data-ic="chat"></i></a>
+      </div>
+    </div>
+    <p class="a-copy">© <span data-year></span> Handball UNVM · Sitio de ejemplo</p>
+  </footer>
+</div>
