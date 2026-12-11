@@ -164,7 +164,6 @@ El número va así: `'+54 9 353 481-7360'`, con el 54 de Argentina, el 9 de los 
 La web ya está publicada, con el aviso "Versión de prueba" arriba de todo. Antes de compartirla como la web oficial del equipo:
 
 - [ ] Plantel, cuerpo técnico, categorías, fixture, horarios y novedades reales.
-- [ ] Si los íconos de los dibujos salen de un banco de íconos (como Flaticon), poner el crédito que pida su licencia.
 - [ ] Probar el formulario desde un celular: tiene que abrir WhatsApp con el mensaje listo para el número de `contacto`.
 - [ ] Fotos con permiso, achicadas.
 - [ ] `ejemplo: false` en `js/datos.js` (saca el aviso de prueba).

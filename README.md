@@ -41,7 +41,6 @@ Ya están el nombre (**Universitario VM Handball**, como en Instagram), el escud
 - Fixture real (sirve un Excel, PDF o captura), y los días, horarios y lugar de entrenamiento reales.
 - Fotos reales, ordenadas por partido, con permiso de quienes aparecen.
 - Confirmar que se puede usar el escudo de la UNVM en la web (es de la universidad).
-- Los dibujos de los jugadores salen de los íconos que eligió el equipo: si son de un banco de íconos (como Flaticon), poner el crédito que pida su licencia.
 - Quién va a cargar las novedades y cada cuánto.
 
 ## El escudo
