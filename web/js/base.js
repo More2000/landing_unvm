@@ -183,6 +183,8 @@
   const horaDe = e => { const t = new Date(e.date); if (e.time) { const [h, mi] = e.time.split(':').map(Number); t.setHours(h, mi, 0, 0); } else t.setHours(23, 59, 0, 0); return t; };
   const proximoPartido = rama => EVENTOS.find(e => e.type === 'partido' && pasaFiltro(e, rama) && horaDe(e) >= AHORA);
   const proximoEvento = (desde, rama) => EVENTOS.find(e => e.date >= desde && pasaFiltro(e, rama));
+  /* Lo que viene: los próximos n partidos y actividades (los de hoy cuentan todo el día) */
+  const proximos = (rama, n) => EVENTOS.filter(e => e.date >= HOY && pasaFiltro(e, rama)).slice(0, n);
   function cuentaRegresiva(e) {
     const inicio = new Date(e.date);
     if (e.time) { const [h, mi] = e.time.split(':').map(Number); inicio.setHours(h, mi, 0, 0); }
@@ -469,7 +471,7 @@
     HOY, AHORA, MESES, MES3, DIAS, DIA3, LETRAS, pad, cap, esc, fmt, rng, addDays, sameDay, dayKey,
     EJEMPLO, EQUIPO, CONTACTO, ENTRENA, AVISOS,
     PLANTEL, CUERPO_TECNICO, CATEGORIAS, posicion, ramaNombre, EVENTOS, NOTICIAS, ALBUMES,
-    eventosMes, proximoPartido, proximoEvento, cuentaRegresiva, matrizMes,
+    eventosMes, proximoPartido, proximoEvento, proximos, cuentaRegresiva, matrizMes,
     arte, foto, icono, iconos, irA, mostrar, enlaces, seccionInicial, aparecer, seccionActiva, album, datosDe, agendar, reducido,
   };
 })();

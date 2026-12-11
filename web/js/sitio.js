@@ -192,9 +192,13 @@
       $('[data-mas-notas]').focus({ preventScroll: true });
     });
 
-    /* ---- Fixture y calendario (inicio) ---- */
+    /* ---- Fixture y calendario (inicio) ----
+       La lista muestra lo que viene: los próximos partidos y actividades (el equipo pidió que sean 4).
+       Tocar un día del calendario muestra lo de ese día, con el resultado de lo que ya se jugó;
+       "Ver lo que viene", tocar el mismo día o uno vacío vuelve a la lista de siempre. */
+    const PROXIMOS = 4;
     function tarjeta(e) {
-      const d = e.date, paso = d < H.HOY;
+      const d = e.date;
       let lado;
       if (e.type === 'evento') lado = `<span class="a-rama ambas">${esc(e.cat)}</span>`;
       else {
@@ -204,7 +208,7 @@
           : e.local === null ? '' : `<span class="a-lv">${e.local ? 'Local' : 'Visitante'}</span>`);
       }
       const comp = e.comp.split(' · ').reverse().join(' · ');
-      return `<article class="a-match${paso ? ' past' : ''}" data-day="${H.dayKey(d)}">
+      return `<article class="a-match" data-day="${H.dayKey(d)}">
         <div class="a-match-date">${H.DIA3[d.getDay()]}<b>${d.getDate()}</b>${H.MES3[d.getMonth()]}</div>
         <div><p class="a-match-comp">${esc(comp)}</p><h4>${e.type === 'partido' ? equipos(e) : esc(e.title)}</h4><p class="a-match-meta"><span>${H.icono('clock')}${hora(e)}</span>${e.lugar ? `<span>${H.icono('pin')}${esc(e.lugar)}</span>` : ''}</p></div>
         <div class="a-match-side">${lado}</div>
@@ -212,11 +216,23 @@
     }
 
     const cajaCal = $('[data-cal]');
+    const para = () => st.rama !== 'todos' ? ' para ' + H.ramaNombre(st.rama).toLowerCase() : '';
+    /* La lista de al lado (abajo, en el teléfono): lo que viene, o lo del día elegido */
+    function listaFixture() {
+      const dia = st.sel ? H.eventosMes(st.y, st.m, st.rama).filter(e => H.dayKey(e.date) === st.sel) : [];
+      if (!dia.length) st.sel = null;
+      const evs = st.sel ? dia : H.proximos(st.rama, PROXIMOS);
+      cajaCal.querySelector('.a-fx').innerHTML = `<p class="a-fx-k">${st.sel
+        ? `<span>${H.cap(H.fmt.largo(dia[0].date))}</span><button type="button" data-ver-proximos>Ver lo que viene</button>`
+        : '<span>Lo que viene</span>'}</p>${evs.length ? evs.map(tarjeta).join('') : `<p class="a-empty">No hay partidos programados${para()}.</p>`}`;
+    }
     function calendario() {
       if (!cajaCal) return;
       const evs = H.eventosMes(st.y, st.m, st.rama);
       const porDia = {};
       evs.forEach(e => { (porDia[H.dayKey(e.date)] = porDia[H.dayKey(e.date)] || []).push(e); });
+      /* Si el día elegido se quedó sin nada (por ejemplo, al cambiar de rama), se vuelve a lo que viene */
+      if (st.sel && !porDia[st.sel]) st.sel = null;
       const celdas = H.matrizMes(st.y, st.m).flat().map(c => {
         const k = H.dayKey(c.date), es = c.enMes ? (porDia[k] || []) : [];
         const partido = es.some(e => e.type === 'partido'), evento = es.some(e => e.type === 'evento');
@@ -225,10 +241,10 @@
         const label = H.fmt.largo(c.date) + (c.hoy ? ', hoy' : '') + (es.length ? `, ${es.length} ${es.length > 1 ? 'actividades' : 'actividad'}` : '');
         return `<button type="button" class="${cls}" data-day="${k}" aria-label="${label}"${es.length ? '' : ' tabindex="-1"'}><span>${c.date.getDate()}</span>${mk}</button>`;
       }).join('');
-      /* Mes vacío: se ofrece saltar a lo próximo que haya */
-      const prox = H.proximoEvento(new Date(st.y, st.m + 1, 1), st.rama);
-      const vacio = `<div class="a-empty"><p>No hay partidos este mes${st.rama !== 'todos' ? ' para ' + H.ramaNombre(st.rama).toLowerCase() : ''}.</p>${prox
-        ? `<button type="button" data-ir-mes="${prox.date.getFullYear()}-${prox.date.getMonth()}">Lo próximo: ${H.fmt.corto(prox.date)} · ${esc(prox.title)} ${H.icono('arrowR')}</button>` : ''}</div>`;
+      /* Mes vacío: se avisa abajo de la grilla y se ofrece saltar a lo próximo que haya */
+      const prox = !evs.length && H.proximoEvento(new Date(st.y, st.m + 1, 1), st.rama);
+      const vacio = evs.length ? '' : `<div class="a-empty a-cal-vacio"><p>No hay partidos este mes${para()}.</p>${prox
+        ? `<button type="button" data-ir-mes="${prox.date.getFullYear()}-${prox.date.getMonth()}" data-dia="${H.dayKey(prox.date)}">Lo próximo: ${H.fmt.corto(prox.date)} · ${esc(prox.title)} ${H.icono('arrowR')}</button>` : ''}</div>`;
       cajaCal.innerHTML = `
         <div class="a-cal-side">
           <div class="a-cal-head">
@@ -237,29 +253,43 @@
             <button type="button" class="a-sq" data-mes="1" aria-label="Mes siguiente">${H.icono('chevR')}</button>
           </div>
           <div class="a-grid">${H.LETRAS.map(l => `<span class="a-wd" aria-hidden="true">${l}</span>`).join('')}${celdas}</div>
-          <p class="a-legend"><span><i class="k-match"></i>Partido</span><span><i class="k-ev"></i>Actividad</span><span><i class="k-today"></i>Hoy</span><button type="button" data-hoy>Volver a hoy</button></p>
+          <p class="a-legend"><span><i class="k-match"></i>Partido</span><span><i class="k-ev"></i>Actividad</span><span><i class="k-today"></i>Hoy</span><button type="button" data-hoy>Volver a hoy</button></p>${vacio}
         </div>
-        <div class="a-fx">${evs.length ? evs.map(tarjeta).join('') : vacio}</div>`;
+        <div class="a-fx"></div>`;
+      listaFixture();
     }
+    /* Al redibujar, el foco vuelve al botón equivalente (si sigue estando), sin mover la página */
+    const enfocar = sel => { const b = cajaCal.querySelector(sel); if (b) b.focus({ preventScroll: true }); };
     if (cajaCal) cajaCal.addEventListener('click', e => {
       const nav = e.target.closest('[data-mes]');
       if (nav) {
         const d = new Date(st.y, st.m + +nav.dataset.mes, 1);
         st.y = d.getFullYear(); st.m = d.getMonth(); st.sel = null;
-        return calendario();
+        calendario();
+        return enfocar(`[data-mes="${nav.dataset.mes}"]`);
       }
       const salto = e.target.closest('[data-ir-mes]');
-      if (salto) { const [y, m] = salto.dataset.irMes.split('-').map(Number); st.y = y; st.m = m; st.sel = null; return calendario(); }
-      if (e.target.closest('[data-hoy]')) { st.y = H.HOY.getFullYear(); st.m = H.HOY.getMonth(); st.sel = null; return calendario(); }
-      const dia = e.target.closest('.a-d');
+      if (salto) {
+        const [y, m] = salto.dataset.irMes.split('-').map(Number);
+        st.y = y; st.m = m; st.sel = null;
+        calendario();
+        return enfocar(`.a-d[data-day="${salto.dataset.dia}"]`);
+      }
+      if (e.target.closest('[data-hoy]')) { st.y = H.HOY.getFullYear(); st.m = H.HOY.getMonth(); st.sel = null; calendario(); return enfocar('[data-hoy]'); }
+      const volver = e.target.closest('[data-ver-proximos]');
+      const dia = volver ? cajaCal.querySelector('.a-d.sel') : e.target.closest('.a-d');
       if (!dia || dia.classList.contains('out')) return;
-      st.sel = dia.dataset.day;
-      site.querySelectorAll('.a-d.sel, .a-match.hl').forEach(x => x.classList.remove('sel', 'hl'));
-      dia.classList.add('sel');
-      const cards = site.querySelectorAll(`.a-match[data-day="${st.sel}"]`);
-      cards.forEach(c => c.classList.add('hl'));
-      /* En el teléfono la lista queda abajo de la grilla: llevamos la vista hasta el partido */
-      if (cards[0] && window.innerWidth < 820) H.mostrar(site, cards[0], 120);
+      /* Un día con partidos o actividades muestra lo suyo; tocarlo de nuevo, o tocar uno vacío, vuelve a lo que viene */
+      const tiene = dia.classList.contains('match') || dia.classList.contains('ev');
+      const k = !volver && tiene && st.sel !== dia.dataset.day ? dia.dataset.day : null;
+      if (k === st.sel) return;
+      st.sel = k;
+      cajaCal.querySelectorAll('.a-d.sel').forEach(x => x.classList.remove('sel'));
+      if (k) dia.classList.add('sel');
+      listaFixture();
+      if (volver) return dia.focus({ preventScroll: true });
+      /* En el teléfono la lista queda abajo de la grilla: llevamos la vista hasta ella */
+      if (k && window.innerWidth < 820) H.mostrar(site, cajaCal.querySelector('.a-fx'), 64);
     });
 
     /* ---- Plantel de primera y categorías inferiores (página del plantel) ---- */

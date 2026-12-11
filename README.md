@@ -14,7 +14,7 @@ Tiene dos páginas: el **inicio** y el **plantel**. Un interruptor arriba de tod
 
 - **Inicio**: el próximo partido, con cuenta regresiva y un botón para agendarlo en el calendario del celular.
 - **Novedades** (e): la última nota destacada y las anteriores en lista, con enlace al posteo si lo hay.
-- **Fixture** (a): calendario del mes con partidos y actividades, resultados (G, P o E) y "Lo próximo" cuando un mes no tiene partidos.
+- **Fixture** (a): los próximos 4 partidos y actividades, y el calendario del mes: tocando un día se ve lo de ese día, con el resultado (G, P o E) de lo que ya se jugó, y "Lo próximo" aparece cuando un mes no tiene partidos.
 - **Galería** (c): un álbum por partido, con visor de fotos (se pasa con el dedo o con las flechas).
 - **Sumate** (b): días, horarios y lugar de entrenamiento, las categorías por edad y un formulario que abre WhatsApp con el mensaje listo para el número del equipo.
 - **Plantel** (d y f), en su propia página: jugadoras y jugadores de primera de cada rama, con número y posición, el cuerpo técnico y las **categorías inferiores**: Mini (8 a 10 años), Infantiles (11 a 12), Menores (13 a 14), Cadetes (15 a 16) y Juveniles (17 a 18). Sus planteles se suman cuando estén.

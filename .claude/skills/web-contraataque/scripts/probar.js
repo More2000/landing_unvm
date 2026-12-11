@@ -141,13 +141,21 @@ const fueraDePantalla = page => page.evaluate(() => {
     await page.click('[data-switch] [data-rama="todos"]');
     ok((await page.getAttribute('[data-switch] [data-rama="todos"]', 'aria-checked')) === 'true' && (await page.$$('.a-match .a-rama.fem')).length > 0, 'rama: volver a Todo');
 
+    // Fixture: la lista muestra lo que viene (los próximos 4, el equipo pidió no más)
+    const fx = () => page.$$eval('.a-fx .a-match', els => els.map(e => e.dataset.day));
+    const fxK = () => page.textContent('.a-fx-k');
+    ok(/Lo que viene/.test(await fxK()) && JSON.stringify(await fx()) === JSON.stringify(['2026-12-19', '2026-12-19', '2026-12-26', '2027-01-02']), 'fixture: la lista muestra los próximos 4, aunque pasen al mes que viene', await fx());
+    await page.click('[data-switch] [data-rama="fem"]');
+    ok(JSON.stringify(await fx()) === JSON.stringify(['2026-12-19', '2027-01-02', '2027-01-13', '2027-01-16']) && (await page.$$('.a-fx .a-rama.masc')).length === 0, 'fixture: con Fem, los próximos 4 de femenino y las actividades', await fx());
+    await page.click('[data-switch] [data-rama="todos"]');
+
     // Calendario
     const titulo = () => page.textContent('.a-cal-title');
     ok(/diciembre\s*2026/i.test(await titulo()), 'calendario: abre en diciembre 2026', await titulo());
     await page.click('[data-mes="1"]');
     ok(/enero\s*2027/i.test(await titulo()), 'calendario: siguiente → enero 2027', await titulo());
     for (let i = 0; i < 3; i++) await page.click('[data-mes="1"]');
-    ok(/abril\s*2027/i.test(await titulo()) && /No hay partidos este mes/.test(await page.textContent('[data-cal]')) && !(await page.$('[data-ir-mes]')), 'calendario: abril vacío, sin "Lo próximo"', await titulo());
+    ok(/abril\s*2027/i.test(await titulo()) && /No hay partidos este mes/.test(await page.textContent('[data-cal]')) && !(await page.$('[data-ir-mes]')) && (await fx()).length === 4, 'calendario: abril vacío, sin "Lo próximo", y la lista sigue con lo que viene', await titulo());
     await page.click('[data-hoy]');
     ok(/diciembre\s*2026/i.test(await titulo()), 'calendario: "Volver a hoy"');
     for (let i = 0; i < 4; i++) await page.click('[data-mes="-1"]');
@@ -155,13 +163,27 @@ const fueraDePantalla = page => page.evaluate(() => {
     ok(/agosto\s*2026/i.test(await titulo()) && /Lo próximo: sáb 5 sep/.test(ago), 'calendario: agosto vacío ofrece "Lo próximo: sáb 5 sep"', ago.slice(-200));
     await page.click('[data-ir-mes]');
     ok(/septiembre\s*2026/i.test(await titulo()), 'calendario: "Lo próximo" salta a septiembre', await titulo());
+    ok((await page.evaluate(() => document.activeElement.dataset.day)) === '2026-09-05', 'calendario: "Lo próximo" deja el foco en ese día');
     await page.click('[data-hoy]');
     const y0 = await page.evaluate(() => scrollY);
     await page.click('.a-d[data-day="2026-12-19"]');
     await espera(1000);
-    const hl = await page.$$eval('.a-match.hl', els => els.map(e => Math.round(e.getBoundingClientRect().top)));
-    ok(hl.length === 2 && (await page.$('.a-d.sel[data-day="2026-12-19"]')), 'calendario: tocar el 19 marca el día y sus 2 partidos', hl);
-    ok(hl[0] > 0 && hl[0] < 844 && (await page.evaluate(() => scrollY)) > y0, 'calendario: en el teléfono baja hasta el partido', { hl, y0 });
+    const dia19 = await page.$$eval('.a-fx .a-match', els => els.map(e => [e.dataset.day, Math.round(e.getBoundingClientRect().top)]));
+    ok(dia19.length === 2 && dia19.every(([d]) => d === '2026-12-19') && /Sábado 19 de diciembre/.test(await fxK()) && (await page.$('.a-d.sel[data-day="2026-12-19"]')), 'calendario: tocar el 19 marca el día y muestra sus 2 partidos', { dia19, k: await fxK() });
+    ok(dia19[0][1] > 0 && dia19[0][1] < 844 && (await page.evaluate(() => scrollY)) > y0, 'calendario: en el teléfono baja hasta los partidos del día', { dia19, y0 });
+    await page.click('[data-switch] [data-rama="masc"]');
+    ok(JSON.stringify(await fx()) === '["2026-12-19"]' && (await page.$$('.a-fx .a-rama.masc')).length === 1, 'calendario: con un día elegido, la rama filtra lo de ese día', await fx());
+    await page.click('[data-switch] [data-rama="todos"]');
+    await page.click('[data-ver-proximos]');
+    ok(/Lo que viene/.test(await fxK()) && (await fx()).length === 4 && !(await page.$('.a-d.sel')) && (await page.evaluate(() => document.activeElement.dataset.day)) === '2026-12-19', 'calendario: "Ver lo que viene" vuelve a la lista y deja el foco en el día', await fxK());
+    await page.click('.a-d[data-day="2026-12-05"]');
+    const res = await page.$$eval('.a-fx .a-res', els => els.map(e => e.textContent.trim()));
+    ok(/Sábado 5 de diciembre/.test(await fxK()) && JSON.stringify(res) === JSON.stringify(['G 27–22', 'G 22–18']), 'calendario: un día que ya se jugó muestra los resultados', res);
+    await page.click('.a-d[data-day="2026-12-05"]');
+    ok(/Lo que viene/.test(await fxK()) && !(await page.$('.a-d.sel')), 'calendario: tocar de nuevo el día elegido vuelve a lo que viene');
+    await page.click('.a-d[data-day="2026-12-05"]');
+    await page.click('.a-d[data-day="2026-12-15"]');
+    ok(/Lo que viene/.test(await fxK()) && (await fx()).length === 4 && !(await page.$('.a-d.sel')), 'calendario: tocar un día vacío vuelve a lo que viene');
 
     // Agendar
     await page.evaluate(() => scrollTo(0, 0)); await espera(200);
@@ -403,7 +425,8 @@ const fueraDePantalla = page => page.evaluate(() => {
     ok(!(await page.getAttribute('.a-dnav a[href="plantel.html"]', 'aria-current')), 'escritorio: en el inicio, el enlace al plantel nunca queda marcado');
     const y0 = await page.evaluate(() => scrollY);
     await page.click('.a-d[data-day="2026-12-26"]'); await espera(500);
-    ok((await page.evaluate(() => scrollY)) === y0 && (await page.$$('.a-match.hl')).length === 1, 'escritorio: tocar un día marca el partido sin mover la página');
+    const d26 = await page.$$eval('.a-fx .a-match', els => els.map(e => e.dataset.day));
+    ok((await page.evaluate(() => scrollY)) === y0 && JSON.stringify(d26) === '["2026-12-26"]', 'escritorio: tocar un día muestra su partido sin mover la página', d26);
     // Flechas de la galería
     await page.click('.a-dnav a[href="#galeria"]'); await espera(1300);
     ok(await page.isVisible('[data-slide]'), 'escritorio: se ven las flechas de la galería');
@@ -514,7 +537,7 @@ const fueraDePantalla = page => page.evaluate(() => {
     ok(errs.length === 0, `${nombre}: sin errores de la página`, errs);
     if (vacio) ok(logs.some(l => l.t === 'error' && /No se pudo leer datos\.js.*coma o una comilla/.test(l.x)), `${nombre}: la consola explica en castellano qué pasó`, logs);
     const t = (await page.textContent('main')).replace(/\s+/g, ' ');
-    ok(/Todavía no hay partidos programados/.test(t) && /Pronto vas a encontrar acá las novedades/.test(t) && /Pronto vas a encontrar acá las fotos/.test(t) && /No hay partidos este mes/.test(t), `${nombre}: cada sección muestra su mensaje de "pronto"`, t.slice(0, 300));
+    ok(/Todavía no hay partidos programados/.test(t) && /Pronto vas a encontrar acá las novedades/.test(t) && /Pronto vas a encontrar acá las fotos/.test(t) && /No hay partidos este mes/.test(t) && /No hay partidos programados/.test(t), `${nombre}: cada sección muestra su mensaje de "pronto"`, t.slice(0, 300));
     ok((await page.isHidden('[data-demo]')) === !vacio, `${nombre}: aviso de ejemplo ${vacio ? 'visible (no hay datos)' : 'oculto'}`);
     ok(await page.isHidden('[data-entrena]') && await page.isHidden('[data-join-cats]') && (await page.$$('[data-social] a, [data-redes] a')).length === 0, `${nombre}: sin horarios, categorías ni redes`);
     if (CAPTURAS && datos === 404) await page.screenshot({ path: `${CAPTURAS}/sin-datos.png`, fullPage: true });

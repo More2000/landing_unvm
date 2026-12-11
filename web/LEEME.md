@@ -51,6 +51,7 @@ Reglas para no romper nada:
 - `fecha`: el número de fecha del torneo (opcional).
 - `resultado`: vacío hasta que se juegue. Después, **primero nuestros goles**: `'27-22'`. La web marca sola G (ganado), P (perdido) o E (empate).
 - Sin hora, dice "Hora a confirmar". El partido más cercano aparece arriba de todo, con la cuenta regresiva y un botón para agendarlo en el calendario del celular.
+- En el Fixture, la lista muestra solo los **próximos 4** partidos y actividades. Los demás se ven en el calendario: tocando un día aparece lo de ese día, también los resultados de los partidos que ya se jugaron. Cargá igual todos los partidos de la temporada: la web elige sola cuáles mostrar.
 
 ### Otra actividad (prueba abierta, jornada, reunión)
 
