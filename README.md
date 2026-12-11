@@ -6,18 +6,18 @@ La web de **Universitario VM Handball**, el equipo de handball de la Universidad
 
 > Mientras la web esté en modo ejemplo, el plantel, los resultados y las noticias son **inventados**, y las "fotos" son ilustraciones que ocupan el lugar de las reales. El fixture también es inventado: una fecha cada domingo, desde septiembre de 2026 hasta marzo de 2027, contra localidades de Córdoba (las dos ramas juegan el mismo día).
 
-![La web en el teléfono: inicio, fixture, plantel y Sumate](capturas/web-telefono.jpg)
+![La web en el teléfono: inicio, fixture, plantel, categorías inferiores y Sumate](capturas/web-telefono.jpg)
 
 ## La web
 
-Un interruptor arriba de todo (Todo · Fem · Masc) filtra la página entera por rama. Las secciones:
+Tiene dos páginas: el **inicio** y el **plantel**. Un interruptor arriba de todo (Todo · Fem · Masc) filtra la página entera por rama, y en la franja de más arriba están Instagram, Facebook y el botón del **modo claro** (la web es oscura salvo que alguien elija la clara, y cada navegador se acuerda). Las secciones:
 
 - **Inicio**: el próximo partido, con cuenta regresiva y un botón para agendarlo en el calendario del celular.
 - **Novedades** (e): la última nota destacada y las anteriores en lista, con enlace al posteo si lo hay.
 - **Fixture** (a): calendario del mes con partidos y actividades, resultados (G, P o E) y "Lo próximo" cuando un mes no tiene partidos.
-- **Plantel** (d y f): jugadoras y jugadores de cada rama, con número y posición, y el cuerpo técnico.
 - **Galería** (c): un álbum por partido, con visor de fotos (se pasa con el dedo o con las flechas).
-- **Sumate** (b): días, horarios y lugar de entrenamiento, y un formulario que abre WhatsApp con el mensaje listo para el número del equipo.
+- **Sumate** (b): días, horarios y lugar de entrenamiento, las categorías por edad y un formulario que abre WhatsApp con el mensaje listo para el número del equipo.
+- **Plantel** (d y f), en su propia página: jugadoras y jugadores de primera de cada rama, con número y posición, el cuerpo técnico y las **categorías inferiores**: Mini (8 a 10 años), Infantiles (11 a 12), Menores (13 a 14), Cadetes (15 a 16) y Juveniles (17 a 18). Sus planteles se suman cuando estén.
 
 ![La web en la computadora](capturas/web-escritorio.jpg)
 
@@ -27,7 +27,7 @@ Descargá el repositorio (botón verde *Code* → *Download ZIP*), descomprimilo
 
 ### Actualizarla
 
-Todo el contenido (fixture, plantel, novedades, fotos, horarios y contacto) está en un solo archivo, [`web/js/datos.js`](web/js/datos.js), y el diseño se acomoda solo. La guía paso a paso, con ejemplos para copiar, está en [`web/LEEME.md`](web/LEEME.md). Si algo queda mal escrito, la página muestra el resto igual y avisa qué renglón revisar.
+Todo el contenido (fixture, plantel, categorías, novedades, fotos, horarios y contacto) está en un solo archivo, [`web/js/datos.js`](web/js/datos.js), y el diseño se acomoda solo. La guía paso a paso, con ejemplos para copiar, está en [`web/LEEME.md`](web/LEEME.md). Si algo queda mal escrito, la página muestra el resto igual y avisa qué renglón revisar.
 
 ### Publicarla
 
@@ -37,10 +37,11 @@ Se publica sola con GitHub Pages: cada cambio que llega a `web/` en la rama prin
 
 Ya están el nombre (**Universitario VM Handball**, como en Instagram), el escudo, el WhatsApp del formulario y la publicación. Falta:
 
-- Plantel de cada rama: nombre, apellido, número y posición (por ahora son nombres inventados).
+- Plantel de cada rama: nombre, apellido, número y posición (por ahora son nombres inventados). Y, cuando estén, los planteles de las categorías inferiores.
 - Fixture real (sirve un Excel, PDF o captura), y los días, horarios y lugar de entrenamiento reales.
 - Fotos reales, ordenadas por partido, con permiso de quienes aparecen.
 - Confirmar que se puede usar el escudo de la UNVM en la web (es de la universidad).
+- Los dibujos de los jugadores salen de los íconos que eligió el equipo: si son de un banco de íconos (como Flaticon), poner el crédito que pida su licencia.
 - Quién va a cargar las novedades y cada cuánto.
 
 ## El escudo

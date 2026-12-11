@@ -32,6 +32,7 @@ window.DATOS = {
   /* Redes y contacto. Lo que quede vacío no se muestra. */
   contacto: {
     instagram: 'https://www.instagram.com/universitariovmhandball',
+    facebook: 'https://www.facebook.com/universitariovmhandball/',
     whatsapp: '+54 9 353 481-7360',   // con código de país (54), el 9 de celular y el código de área, sin el 15
     email: '',
   },
@@ -47,7 +48,7 @@ window.DATOS = {
     porSemana: 3,   // el número grande de "prácticas por semana"
   },
 
-  /* Plantel. Posiciones: AR arquera/o · CE central · LI lateral izquierda/o
+  /* Plantel de primera. Posiciones: AR arquera/o · CE central · LI lateral izquierda/o
      LD lateral derecha/o · EI extremo izquierda/o · ED extremo derecha/o · PI pivote.
      carrera es opcional. El orden de la lista es el orden en la web. */
   plantel: {
@@ -95,6 +96,18 @@ window.DATOS = {
       { nombre: 'Paula Rojas', rol: 'Preparación física' },
     ],
   },
+
+  /* Categorías inferiores (las de primera son el plantel de arriba). Por ahora van el
+     nombre y las edades; cuando estén los planteles, se cargan igual que los de primera:
+     { nombre: 'Cadetes', edades: '15 a 16 años', femenino: [ ... ], masculino: [ ... ] },
+     El orden de la lista es el orden en la web. */
+  categorias: [
+    { nombre: 'Mini', edades: '8 a 10 años' },
+    { nombre: 'Infantiles', edades: '11 a 12 años' },
+    { nombre: 'Menores', edades: '13 a 14 años' },
+    { nombre: 'Cadetes', edades: '15 a 16 años' },
+    { nombre: 'Juveniles', edades: '17 a 18 años' },
+  ],
 
   /* Partidos (por ahora inventados: una fecha cada domingo). rama: 'femenino' o 'masculino'.
      local: true si jugamos en casa · lugar: dónde se juega · fecha: número de fecha del torneo (opcional).

@@ -24,6 +24,9 @@
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="icono-180.png">
 <script>
+  /* Modo claro: si la persona lo eligió, se aplica antes de pintar la página (así no parpadea).
+     Sin elegir nada, la web es oscura. */
+  try { if (localStorage.getItem('hb-tema') === 'claro') document.documentElement.dataset.tema = 'claro'; } catch (e) {}
   /* Las dos letras principales se piden antes, solo con la web publicada
      (abriendo el archivo con doble clic el navegador no lo permite y llena la consola de errores) */
   if (/^https?:$/.test(location.protocol)) ['big-shoulders-display-latin-900', 'barlow-latin-400'].forEach(function (f) {
@@ -38,7 +41,13 @@
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 
 <div class="site site-a">
-  <p class="a-demo" data-demo hidden>Versión de prueba · Los datos son de ejemplo</p>
+  <div class="a-util">
+    <p class="a-demo" data-demo hidden><span>Versión de prueba<span class="a-demo-mas"> · Los datos son de ejemplo</span></span></p>
+    <div class="a-util-r">
+      <span class="a-redes" data-redes></span>
+      <button type="button" class="a-tema" aria-label="Modo claro" aria-pressed="false" data-boton-tema><i data-ic="sol" class="a-ic-sol"></i><i data-ic="luna" class="a-ic-luna"></i></button>
+    </div>
+  </div>
 
   <header class="a-top">
     <a class="a-logo" href="#inicio" aria-label="Universitario VM Handball, ir al inicio">
@@ -46,7 +55,7 @@
       <span class="a-wm"><b data-wm1>Universitario</b><span data-wm2>VM Handball</span></span>
     </a>
     <nav class="a-dnav" aria-label="Secciones">
-      <a href="#novedades">Novedades</a><a href="#fixture">Fixture</a><a href="#plantel">Plantel</a><a href="#galeria">Galería</a><a href="#sumate">Sumate</a>
+      <a href="#novedades">Novedades</a><a href="#fixture">Fixture</a><a href="plantel.html">Plantel</a><a href="#galeria">Galería</a><a href="#sumate">Sumate</a>
     </nav>
     <div class="a-switch" role="radiogroup" aria-label="Rama" data-switch>
       <button type="button" role="radio" aria-checked="true" data-rama="todos">Todo</button>
@@ -57,13 +66,13 @@
     <nav class="a-menu" id="menu" aria-label="Secciones" data-menu hidden>
       <a href="#novedades"><span>01</span>Novedades</a>
       <a href="#fixture"><span>02</span>Fixture</a>
-      <a href="#plantel"><span>03</span>Plantel</a>
-      <a href="#galeria"><span>04</span>Galería</a>
-      <a href="#sumate"><span>05</span>Sumate</a>
+      <a href="plantel.html"><span><i data-ic="arrowR"></i></span>Plantel</a>
+      <a href="#galeria"><span>03</span>Galería</a>
+      <a href="#sumate"><span>04</span>Sumate</a>
     </nav>
   </header>
 
-  <noscript><p class="a-noscript">Para ver el fixture, el plantel y las fotos, activá JavaScript en el navegador.</p></noscript>
+  <noscript><p class="a-noscript">Para ver el fixture, las novedades y las fotos, activá JavaScript en el navegador.</p></noscript>
 
   <main id="contenido">
     <section class="a-hero" id="inicio" data-sec="inicio">
@@ -95,36 +104,20 @@
       <div class="a-cal" data-cal></div>
     </section>
 
-    <section class="a-sec" id="plantel" data-sec="plantel">
-      <header class="a-sec-head"><span class="a-num">03</span><h2>Plantel</h2><p>Jugadoras, jugadores y cuerpo técnico</p></header>
-      <div class="a-team">
-        <div class="a-team-art" data-art="team"></div>
-        <div class="a-team-body">
-          <p class="a-team-txt">Estudiantes de distintas carreras que entrenan juntos todo el año. Hay lugar para quien recién empieza y para quien ya juega federado.</p>
-          <div class="a-stats" data-stats></div>
-        </div>
-      </div>
-      <div class="a-seg" role="radiogroup" aria-label="Rama del plantel" data-seg>
-        <button type="button" role="radio" aria-checked="true" data-rama="todos">Todo</button>
-        <button type="button" role="radio" aria-checked="false" data-rama="fem">Femenino</button>
-        <button type="button" role="radio" aria-checked="false" data-rama="masc">Masculino</button>
-      </div>
-      <div data-roster></div>
-    </section>
-
     <section class="a-sec" id="galeria" data-sec="galeria">
-      <header class="a-sec-head"><span class="a-num">04</span><h2>Galería</h2><p>Un álbum por partido</p>
+      <header class="a-sec-head"><span class="a-num">03</span><h2>Galería</h2><p>Un álbum por partido</p>
         <div class="a-slide" data-slide hidden><button type="button" class="a-sq" data-desliza="-1" aria-label="Álbumes anteriores"><i data-ic="chevL"></i></button><button type="button" class="a-sq" data-desliza="1" aria-label="Más álbumes"><i data-ic="chevR"></i></button></div>
       </header>
       <div class="a-albums" data-albums></div>
     </section>
 
     <section class="a-sec a-join" id="sumate" data-sec="sumate">
-      <header class="a-sec-head"><span class="a-num">05</span><h2>Sumate</h2><p>Entrená con nosotros</p></header>
+      <header class="a-sec-head"><span class="a-num">04</span><h2>Sumate</h2><p>Entrená con nosotros</p></header>
       <div class="a-join-grid">
         <div class="a-join-side">
           <p class="a-join-lead">¿Querés jugar? <em>No hace falta experiencia.</em></p>
           <ul class="a-info" data-entrena></ul>
+          <p class="a-join-cats" data-join-cats hidden></p>
         </div>
         <form class="a-form" data-form>
           <label class="a-field"><span>Nombre y apellido</span><input name="nombre" autocomplete="name" required placeholder="Cómo te llamás"></label>
@@ -168,6 +161,7 @@
 </div>
 
 <script src="js/datos.js"></script>
+<script src="js/figuras.js"></script>
 <script src="js/base.js"></script>
 <script src="js/sitio.js"></script>
 </body>

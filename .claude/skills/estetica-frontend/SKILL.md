@@ -41,7 +41,7 @@ Interpret creatively and make unexpected choices that feel genuinely designed fo
 - Siempre con licencia libre (SIL OFL). Los `.woff2` van en `propuestas/src/fonts/` con su LICENSE y se declaran en `FUENTES` de `propuestas/build.py`; las variables llevan el rango de peso y de ancho.
 
 **Color.** Los colores del equipo son rojo, blanco y azul (los pidió el equipo): toda propuesta los usa y lo que cambia es cuál domina. Un color que domina y uno o dos acentos filosos, definidos como variables CSS en la raíz de cada propuesta (`.site-a`, `.site-b`, `.site-c`):
-- A (la elegida): azul noche de fondo, rojo de acento y blanco para leer. Dos rojos: `--ac` para rellenos con letra blanca y `--ac-tx`, más claro, para letras y trazos sobre el azul. Los eventos institucionales van en azul vivo (`--hot`).
+- A (la elegida): azul noche de fondo, rojo de acento y blanco para leer. Dos rojos: `--ac` para rellenos con letra blanca y `--ac-tx`, más claro, para letras y trazos sobre el azul. Los eventos institucionales van en azul vivo (`--hot`). Tiene además un **modo claro** que pidió el equipo (botón arriba; por defecto, oscuro): fondo `#f4f6fc`, letra azul `#0b1638` y los mismos rojos. Todo color va como variable con su valor en los dos modos.
 - B: papel claro, tinta azul marino (`--ink`) y rojo de imprenta (`--red`).
 - C: azul dominante, blanco de base y rojo de acento: rama femenina, arqueros, la pelota y lo de hoy. Lo elegido o confirmado va en azul, no en rojo, que se lee como error.
 - Rojo y azul igual de intensos, pegados, vibran: separalos con un borde o con blanco.
@@ -52,4 +52,6 @@ Interpret creatively and make unexpected choices that feel genuinely designed fo
 
 **Fondos.** Nada de colores planos: B tiene papel con grano (`var(--grano)`) y bordes tostados; C, pizarra táctica de puntos y líneas de cancha en SVG; A, luces de estadio (azul arriba, rojo abajo) y líneas de velocidad.
 
-**Antes de dar algo por terminado.** En la web final, correr `node .claude/skills/web-contraataque/scripts/probar.js` (pruebas y capturas con `--capturas`). En las propuestas, correr `python3 propuestas/build.py` y mirar capturas en 390×844 (teléfono), 320 px (teléfono chico) y 1440×900 (computadora, con "Ver a pantalla completa"). Revisar que nada se salga de la pantalla y que no haya errores en la consola.
+**Ilustraciones de la web final.** Las figuras de jugadores salen de los íconos que eligió el equipo (`web/js/figuras.js`): relleno rojo con líneas blancas, o relleno blanco con líneas rojas. El equipo no quiere figuras de palitos.
+
+**Antes de dar algo por terminado.** En la web final, correr `node .claude/skills/web-contraataque/scripts/probar.js` (pruebas y capturas con `--capturas`) y mirar las dos páginas en los dos modos, oscuro y claro. En las propuestas, correr `python3 propuestas/build.py` y mirar capturas en 390×844 (teléfono), 320 px (teléfono chico) y 1440×900 (computadora, con "Ver a pantalla completa"). Revisar que nada se salga de la pantalla y que no haya errores en la consola.

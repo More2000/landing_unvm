@@ -6,6 +6,7 @@
 // Necesita Playwright con Chromium (npm i -D playwright && npx playwright install chromium).
 // Levanta su propio servidor para web/, así que no hace falta nada más.
 //
+// Revisa las dos páginas: el inicio (index.html) y el plantel (plantel.html).
 // Casi todas las pruebas usan datos-prueba.js (copia fija de los datos de ejemplo)
 // y una fecha fija: miércoles 10/12/2026, 15 h en Córdoba. Así dan siempre lo mismo
 // aunque el equipo cambie web/js/datos.js o pase el tiempo. Al final se revisan los
@@ -35,7 +36,7 @@ const servidor = http.createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': TIPOS[path.extname(archivo).toLowerCase()] || 'application/octet-stream' });
   fs.createReadStream(archivo).pipe(res);
 });
-let BASE = '';
+let BASE = '', PLANTEL = '';
 
 let fallas = 0;
 const ok = (cond, msg, extra) => { console.log((cond ? 'OK    ' : 'FALLA ') + msg + (extra !== undefined && !cond ? '  → ' + JSON.stringify(extra) : '')); if (!cond) fallas++; };
@@ -44,7 +45,7 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
 /* Datos fijos con cambios: se modifica el objeto antes de que lo lea base.js */
 const conCambios = js => FIJOS + `\n;(function(){ const D = window.DATOS; ${js} })();\n`;
 
-/* o: { w, h, touch, reducido, hash, pausa, init, datos (texto | 404), real (datos.js del equipo y fecha de hoy) } */
+/* o: { w, h, touch, reducido, pagina ('plantel' para plantel.html), hash, pausa, init, datos (texto | 404), real (datos.js del equipo y fecha de hoy), rutas } */
 async function abrir(browser, o = {}) {
   const ctx = await browser.newContext({
     viewport: { width: o.w || 390, height: o.h || 844 }, deviceScaleFactor: 1,
@@ -62,8 +63,9 @@ async function abrir(browser, o = {}) {
     const datos = o.datos === undefined ? FIJOS : o.datos;
     await page.route('**/js/datos.js', r => datos === 404 ? r.fulfill({ status: 404, body: '' }) : r.fulfill({ contentType: 'application/javascript', body: datos }));
   }
+  if (o.rutas) for (const [patron, f] of o.rutas) await page.route(patron, f);
   if (o.init) await page.addInitScript(o.init);
-  await page.goto(BASE + (o.hash || ''), { waitUntil: 'load' });
+  await page.goto((o.pagina === 'plantel' ? PLANTEL : BASE) + (o.hash || ''), { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
   await espera(o.pausa || 250);
   return { ctx, page, logs };
@@ -85,6 +87,7 @@ const fueraDePantalla = page => page.evaluate(() => {
 (async () => {
   await new Promise(r => servidor.listen(0, '127.0.0.1', r));
   BASE = `http://127.0.0.1:${servidor.address().port}/index.html`;
+  PLANTEL = BASE.replace('index.html', 'plantel.html');
   const browser = await chromium.launch();
 
   /* ---------- 1. Teléfono, datos de ejemplo ---------- */
@@ -92,7 +95,20 @@ const fueraDePantalla = page => page.evaluate(() => {
     const { ctx, page, logs } = await abrir(browser, { touch: true });
     ok(errores(logs).length === 0 && avisos(logs).length === 0, 'teléfono: sin errores ni avisos en la consola', logs);
     ok(await page.isVisible('[data-demo]'), 'se ve el aviso de datos de ejemplo');
-    ok((await page.textContent('[data-stats]')).replace(/\s+/g, ' ').includes('28jugadores'.replace('28', '28')), 'estadísticas: 28 jugadores', await page.textContent('[data-stats]'));
+    /* Barra de arriba: Instagram y Facebook (de datos.js) y el botón del modo claro */
+    const arriba = await page.$$eval('[data-redes] a', l => l.map(a => [a.getAttribute('aria-label'), a.getAttribute('href'), a.target]));
+    ok(JSON.stringify(arriba) === JSON.stringify([['Instagram', 'https://www.instagram.com/universitariovmhandball', '_blank'], ['Facebook', 'https://www.facebook.com/universitariovmhandball/', '_blank']]), 'arriba: Instagram y Facebook, en otra pestaña', arriba);
+    ok(await page.isVisible('[data-boton-tema]') && (await page.getAttribute('[data-boton-tema]', 'aria-pressed')) === 'false', 'arriba: botón del modo claro, apagado (la web empieza oscura)');
+    ok((await page.$$eval('[data-social] a', l => l.map(a => a.getAttribute('aria-label')))).join() === 'Instagram,Facebook', 'pie: Instagram y Facebook');
+    ok((await page.$$('.a-sec')).length === 4 && !(await page.$('#plantel')), 'inicio: 4 secciones, el plantel ya no está acá');
+    ok((await page.getAttribute('.a-dnav a:nth-child(3)', 'href')) === 'plantel.html' && (await page.getAttribute('[data-menu] a:nth-child(3)', 'href')) === 'plantel.html', 'menús: "Plantel" lleva a su página');
+    ok((await page.$$eval('.a-num', n => n.map(x => x.textContent))).join() === '01,02,03,04', 'inicio: secciones numeradas 01 a 04');
+    const cats = (await page.textContent('[data-join-cats]')).replace(/\s+/g, ' ').trim();
+    ok(/^Hay lugar desde los 8 años: Mini, Infantiles, Menores, Cadetes, Juveniles y Primera\. Ver las categorías$/.test(cats) && (await page.getAttribute('[data-join-cats] a', 'href')) === 'plantel.html#inferiores', 'sumate: las categorías y el enlace a verlas', cats);
+    ok((await page.textContent('[data-join-cats]')).includes('8\u00a0años'), 'sumate: "8 años" no se separa en dos renglones');
+    /* Dibujos de los jugadores (figuras.js): la portada y las tapas de los álbumes */
+    const figs = await page.evaluate(() => ({ portada: document.querySelectorAll('[data-art="hero"] .fig-c').length, pelota: document.querySelectorAll('[data-art="hero"] .ball').length, tapas: document.querySelectorAll('.a-album .fig-c').length, albumes: document.querySelectorAll('.a-album').length }));
+    ok(figs.portada === 1 && figs.pelota === 1 && figs.tapas === figs.albumes && figs.albumes > 0, 'dibujos: jugador en la portada y en cada tapa de álbum', figs);
     const prox = (await page.textContent('[data-nextmatch]')).replace(/\s+/g, ' ');
     ok(/UNRC vs Universitario VM/.test(prox) && /Femenino/.test(prox), 'próximo partido: UNRC vs Universitario VM (femenino, visitante: el local primero)', prox);
     const marca = await page.evaluate(() => ({ img: (document.querySelector('.a-top img.a-mark') || {}).naturalWidth, pie: (document.querySelector('.a-foot-logo') || {}).naturalWidth, wm: document.querySelector('.a-wm').innerText.replace(/\s+/g, ' '), label: document.querySelector('.a-logo').getAttribute('aria-label') }));
@@ -110,22 +126,20 @@ const fueraDePantalla = page => page.evaluate(() => {
     await page.mouse.click(200, 500);
     ok(!(await page.isVisible('[data-menu]')), 'menú: tocar afuera lo cierra');
     await page.click('[data-burger]');
-    await page.click('[data-menu] a[href="#plantel"]');
+    await page.click('[data-menu] a[href="#galeria"]');
     await espera(1300);
-    const tp = await topSec(page, 'plantel');
-    ok(!(await page.isVisible('[data-menu]')) && Math.abs(tp - 57) <= 3, 'menú: el enlace cierra el menú y deja Plantel justo debajo de la barra', tp);
-    ok(page.url().endsWith('#plantel'), 'la dirección queda con #plantel', page.url());
+    const tp = await topSec(page, 'galeria');
+    ok(!(await page.isVisible('[data-menu]')) && Math.abs(tp - 57) <= 3, 'menú: el enlace cierra el menú y deja Galería justo debajo de la barra', tp);
+    ok(page.url().endsWith('#galeria'), 'la dirección queda con #galeria', page.url());
 
     // Rama
     await page.evaluate(() => scrollTo(0, 0)); await espera(200);
     await page.click('[data-switch] [data-rama="masc"]');
-    ok((await page.getAttribute('[data-seg] [data-rama="masc"]', 'aria-checked')) === 'true', 'rama: el interruptor de arriba sincroniza el del plantel');
-    ok((await page.$$('.a-squad')).length === 1 && /Masculino/.test(await page.textContent('.a-squad-t')), 'rama: el plantel muestra solo masculino');
     ok((await page.$$('.a-match .a-rama.fem')).length === 0, 'rama: el fixture no muestra partidos femeninos');
     ok((await page.$$('.a-album .a-rama.fem')).length === 0, 'rama: la galería no muestra álbumes femeninos');
     ok(/Masculino/.test(await page.textContent('[data-nextmatch]')), 'rama: el próximo partido es masculino');
-    await page.click('[data-seg] [data-rama="todos"]');
-    ok((await page.getAttribute('[data-switch] [data-rama="todos"]', 'aria-checked')) === 'true' && (await page.$$('.a-squad')).length === 2, 'rama: volver a Todo desde el plantel');
+    await page.click('[data-switch] [data-rama="todos"]');
+    ok((await page.getAttribute('[data-switch] [data-rama="todos"]', 'aria-checked')) === 'true' && (await page.$$('.a-match .a-rama.fem')).length > 0, 'rama: volver a Todo');
 
     // Calendario
     const titulo = () => page.textContent('.a-cal-title');
@@ -209,11 +223,111 @@ const fueraDePantalla = page => page.evaluate(() => {
     await ctx.close();
   }
 
-  /* ---------- 2. Anchos chicos: nada se sale de la pantalla ---------- */
-  for (const w of [320, 360, 414, 819, 820, 1024, 1280, 1920]) {
-    const { ctx, page } = await abrir(browser, { w, h: 800, reducido: true, touch: w < 820 });
+  /* ---------- 1b. Página del plantel (teléfono) ---------- */
+  {
+    const { ctx, page, logs } = await abrir(browser, { touch: true, pagina: 'plantel' });
+    ok(errores(logs).length === 0 && avisos(logs).length === 0, 'plantel: sin errores ni avisos en la consola', logs);
+    ok((await page.title()) === 'Plantel · Universitario VM Handball' && (await page.textContent('h1')).trim() === 'Plantel', 'plantel: su título');
+    ok(/Primera femenina y masculina, y categorías inferiores desde los 8\u00a0años\./.test(await page.textContent('[data-plantel-intro]')), 'plantel: la bajada nombra primera e inferiores', await page.textContent('[data-plantel-intro]'));
+    const stats = (await page.$$eval('[data-stats] div', d => d.map(x => x.innerText.replace(/\s+/g, ' ').trim()))).join(' | ');
+    ok(/^28 jugadores \| 6 categorías \| 3 prácticas por semana$/i.test(stats), 'plantel: 28 jugadores, 6 categorías y 3 prácticas', stats);
+    ok((await page.$$('[data-art="team"] .fig-c')).length === 3 && await page.$('[data-art="team"] svg[role="img"]'), 'plantel: ilustración con tres jugadores');
+    ok((await page.getAttribute('.a-dnav a[href="plantel.html"]', 'aria-current')) === 'page' && (await page.getAttribute('[data-menu] a[href="plantel.html"]', 'aria-current')) === 'page', 'plantel: los menús marcan Plantel');
+    ok((await page.getAttribute('.a-logo', 'href')) === 'index.html', 'plantel: el logo vuelve al inicio');
+    // Primera: los dos selectores de rama sincronizados
+    ok((await page.$$('[data-roster] .a-squad')).length === 2, 'primera: femenino y masculino');
+    await page.click('[data-switch] [data-rama="masc"]');
+    ok((await page.getAttribute('[data-seg] [data-rama="masc"]', 'aria-checked')) === 'true', 'primera: el interruptor de arriba sincroniza el del plantel');
+    ok((await page.$$('[data-roster] .a-squad')).length === 1 && /Masculino/.test(await page.textContent('[data-roster] .a-squad-t')), 'primera: muestra solo masculino');
+    await page.click('[data-seg] [data-rama="todos"]');
+    ok((await page.getAttribute('[data-switch] [data-rama="todos"]', 'aria-checked')) === 'true' && (await page.$$('[data-roster] .a-squad')).length === 2, 'primera: volver a Todo desde el selector del plantel');
+    // Categorías inferiores
+    const tarjetas = (await page.$$eval('.a-cat', cs => cs.map(c => [(c.querySelector('.a-cat-ed b') || c.querySelector('.a-cat-ed-tx') || {}).textContent, c.querySelector('h3').textContent, c.querySelector('.a-cat-pl').textContent.trim()].join(' / ')))).join(' | ');
+    ok(tarjetas === '8–10 / Mini / Plantel: pronto | 11–12 / Infantiles / Plantel: pronto | 13–14 / Menores / Plantel: pronto | 15–16 / Cadetes / Plantel: pronto | 17–18 / Juveniles / Plantel: pronto', 'inferiores: las 5 categorías con sus edades, en orden', tarjetas);
+    ok((await page.$$eval('.a-cat .a-sr', l => l.map(x => x.textContent))).join() === '8 a 10 años,11 a 12 años,13 a 14 años,15 a 16 años,17 a 18 años', 'inferiores: las edades se leen completas con lector de pantalla');
+    ok(/Hay lugar desde los 8\u00a0años\./.test(await page.textContent('.a-fin')) && (await page.getAttribute('.a-fin a', 'href')) === 'index.html#sumate', 'plantel: cierre "Hay lugar desde los 8 años" con el botón para sumarse');
+    /* Números de camiseta: el número grande no pisa el nombre */
+    const pisa = await page.$$eval('.a-pl', pl => pl.filter(p => { const n = p.querySelector('.a-pl-n'), f = p.querySelector('.a-pl-f'); return n && n.getBoundingClientRect().bottom > f.getBoundingClientRect().top + 1; }).length);
+    ok(pisa === 0, 'plantel: el número de camiseta no pisa el nombre', pisa);
+    // Del menú del plantel a una sección del inicio
+    await page.click('[data-burger]');
+    await Promise.all([page.waitForNavigation(), page.click('[data-menu] a[href="index.html#fixture"]')]);
+    await page.evaluate(() => document.fonts.ready); await espera(900);
+    ok(page.url().endsWith('/index.html#fixture') && Math.abs((await topSec(page, 'fixture')) - 57) <= 3, 'plantel → inicio: "Fixture" abre el inicio con el fixture debajo de la barra', page.url());
+    ok(errores(logs).length === 0, 'plantel: sin errores después de usarla', errores(logs));
+    await ctx.close();
+  }
+
+  /* ---------- 1c. Una categoría con su plantel cargado (y datos mal escritos) ---------- */
+  {
+    const datos = conCambios(`
+      const c = D.categorias.find(x => x.nombre === 'Cadetes');
+      c.femenino = [{ numero: 4, nombre: 'Ana', apellido: 'Paz', posicion: 'CE' }, { numero: 9, nombre: 'Eva', apellido: 'Sol', posicion: 'PI' }];
+      c.masculino = [{ numero: 1, nombre: 'Juan', apellido: 'Ríos', posicion: 'AR' }];
+      D.categorias.push({ nombre: 'Escuelita', edades: 'Desde los 6' });
+      D.categorias.push({ edades: '5 a 7 años' });`);
+    const { ctx, page, logs } = await abrir(browser, { datos, pagina: 'plantel', touch: true });
+    ok(errores(logs).length === 0, 'categoría con plantel: sin errores', errores(logs));
+    ok(avisos(logs).some(l => /categorias, renglón 7: falta el nombre/.test(l.x)), 'categoría sin nombre: avisa en la consola', avisos(logs));
+    const tarj = await page.$$eval('.a-cat', cs => cs.map(c => [(c.querySelector('.a-cat-ed b') || c.querySelector('.a-cat-ed-tx') || {}).textContent, c.querySelector('h3').textContent, c.querySelector('.a-cat-pl').textContent.trim()].join(' / ')));
+    ok(tarj.length === 6 && tarj[3] === '15–16 / Cadetes / 2 jugadoras · 1 jugador' && (await page.getAttribute('.a-cat:nth-child(4) a.a-cat-pl', 'href')) === '#cat-cadetes', 'categoría con plantel: la tarjeta cuenta jugadoras y jugadores y lleva a la lista', tarj);
+    ok(tarj[5] === 'Desde los 6 / Escuelita / Plantel: pronto', 'edades sin "8 a 10": se muestra el texto tal cual', tarj[5]);
+    ok((await page.$$('#cat-cadetes .a-squad')).length === 2 && /Cadetes · Femenino/.test(await page.textContent('#cat-cadetes')), 'categoría con plantel: su lista, por rama', await page.textContent('#cat-cadetes .a-squad-t'));
+    ok(/^31 jugadores/i.test((await page.innerText('[data-stats]')).replace(/\s+/g, ' ')) && /7\s*categorías/i.test(await page.innerText('[data-stats]')), 'estadísticas: suman los de las categorías', await page.innerText('[data-stats]'));
+    await page.click('.a-cat:nth-child(4) a.a-cat-pl'); await espera(1300);
+    const tc = await page.$eval('#cat-cadetes', e => Math.round(e.getBoundingClientRect().top));
+    ok(tc >= 57 && tc <= 80, 'categoría con plantel: el enlace lleva a su lista, debajo de la barra', tc);
+    await page.click('[data-switch] [data-rama="fem"]');
+    ok((await page.$$('#cat-cadetes .a-squad')).length === 1 && (await page.$$('[data-roster] .a-squad')).length === 1, 'categoría con plantel: el filtro de rama también la filtra');
+    await ctx.close();
+  }
+
+  /* ---------- 1d. Modo claro: el botón de arriba, y queda guardado para la otra página ---------- */
+  {
+    const { ctx, page, logs } = await abrir(browser, { w: 390, h: 844 });
+    const fondo = () => page.evaluate(() => getComputedStyle(document.querySelector('.site-a')).backgroundColor);
+    ok((await fondo()) === 'rgb(8, 18, 48)' && !(await page.evaluate(() => document.documentElement.dataset.tema)), 'tema: empieza oscuro', await fondo());
+    await page.click('[data-boton-tema]');
+    const claro = await page.evaluate(() => ({ tema: document.documentElement.dataset.tema, guardado: localStorage.getItem('hb-tema'), meta: document.querySelector('meta[name="theme-color"]').content, h2: getComputedStyle(document.querySelector('.a-sec-head h2')).color, tapa: getComputedStyle(document.querySelector('.a-album-t')).color }));
+    ok(claro.tema === 'claro' && claro.guardado === 'claro' && claro.meta === '#f4f6fc' && (await page.getAttribute('[data-boton-tema]', 'aria-pressed')) === 'true', 'tema: el botón pasa a claro y lo guarda', claro);
+    ok((await fondo()) === 'rgb(244, 246, 252)' && claro.h2 === 'rgb(11, 22, 56)', 'tema claro: fondo claro y letras azules', { fondo: await fondo(), h2: claro.h2 });
+    ok(claro.tapa === 'rgb(244, 246, 252)', 'tema claro: las tapas de los álbumes siguen oscuras con letra blanca', claro.tapa);
+    await page.goto(PLANTEL, { waitUntil: 'load' }); await espera(200);
+    ok((await page.evaluate(() => document.documentElement.dataset.tema)) === 'claro' && (await page.getAttribute('[data-boton-tema]', 'aria-pressed')) === 'true', 'tema: en la página del plantel sigue claro');
+    await page.click('.a-ph1'); await page.click('.a-lead');
+    ok((await page.evaluate(() => document.documentElement.dataset.tema)) === 'claro', 'tema: entrando ya en claro, tocar otra parte de la página no cambia el tema');
+    await page.click('[data-boton-tema]');
+    ok(!(await page.evaluate(() => document.documentElement.dataset.tema)) && (await page.evaluate(() => localStorage.getItem('hb-tema'))) === 'oscuro' && (await fondo()) === 'rgb(8, 18, 48)', 'tema: el botón vuelve a oscuro');
+    ok(errores(logs).length === 0, 'tema: sin errores', errores(logs));
+    await ctx.close();
+  }
+
+  /* ---------- 1e. Sin figuras.js: la página anda igual, sin dibujos ---------- */
+  {
+    const { ctx, page, logs } = await abrir(browser, { rutas: [['**/js/figuras.js', r => r.fulfill({ status: 404, body: '' })]] });
+    ok(errores(logs).filter(l => !/figuras\.js/.test(l.x) && !/Failed to load resource.*404/.test(l.x)).length === 0 && (await page.$$('.a-album')).length > 0 && (await page.$$('.fig-c')).length === 0, 'sin figuras.js: sin errores y sin dibujos', errores(logs));
+    await ctx.close();
+  }
+
+  /* ---------- 2. Anchos chicos: nada se sale de la pantalla (en las dos páginas) ---------- */
+  for (const pagina of ['inicio', 'plantel']) for (const w of [320, 360, 414, 819, 820, 1024, 1280, 1920]) {
+    const { ctx, page } = await abrir(browser, { w, h: 800, reducido: true, touch: w < 820, pagina });
     const r = await fueraDePantalla(page);
-    ok(r.sw <= w && r.malos.length === 0, `ancho ${w}: nada se sale de la pantalla`, r);
+    ok(r.sw <= w && r.malos.length === 0, `${pagina} ${w}: nada se sale de la pantalla`, r);
+    /* Textos grandes de más de un renglón: con aire entre renglones (las tildes y la Ñ no tocan el renglón de arriba) */
+    const apretados = await page.$$eval('.a-h1, .a-ph1, .a-join-lead, .a-next-teams, .a-match h4, .a-feat h3, .a-album-t, .a-pl-l, .a-cat-tx h3, .a-sec-head h2, .a-squad-t', els => els.filter(e => { const cs = getComputedStyle(e); return parseFloat(cs.lineHeight) / parseFloat(cs.fontSize) < (e.matches('.a-h1, .a-ph1') ? 0.85 : 0.94); }).map(e => e.className || e.tagName));
+    ok(apretados.length === 0, `${pagina} ${w}: los títulos tienen aire entre renglones`, apretados);
+    /* Apellidos, nombres de categorías y títulos de una sola palabra: nunca se parten por la mitad */
+    const partidas = await page.$$eval('.a-pl-l, .a-cat-tx h3, .a-ph1, .a-sec-head h2, .a-squad-t', els => els.filter(e => {
+      const palabras = e.firstChild && e.firstChild.nodeType === 3 ? e.firstChild.textContent.trim().split(/\s+/) : [e.textContent.trim()];
+      const r = document.createRange(); r.selectNodeContents(e.firstChild || e);
+      const renglones = new Set([...r.getClientRects()].map(c => Math.round(c.top))).size;
+      return renglones > palabras.length;
+    }).map(e => e.textContent.trim()));
+    ok(partidas.length === 0, `${pagina} ${w}: ninguna palabra se parte por la mitad`, partidas);
+    /* Pie: el texto de la universidad entra en dos renglones como mucho */
+    const pie = await page.$eval('.a-foot-id p', p => Math.round(p.getBoundingClientRect().height / parseFloat(getComputedStyle(p).lineHeight)));
+    ok(pie <= 2, `${pagina} ${w}: el pie no se aprieta`, pie);
     await ctx.close();
   }
 
@@ -229,6 +343,14 @@ const fueraDePantalla = page => page.evaluate(() => {
       return { pisadas, nombre: vis(wm), cortado: vis(wm) && [...wm.querySelectorAll('b, span')].some(x => x.scrollWidth > x.clientWidth + 1), menu: vis(b) ? Math.round(b.getBoundingClientRect().width) : null, borde: Math.round(innerWidth - cajas[cajas.length - 1].right) };
     });
     ok(r.pisadas === 0 && !r.cortado && r.nombre === (w >= 340) && (w >= 820 || r.menu === 40) && r.borde >= 10, `barra (${w}): ${w >= 340 ? 'escudo y nombre' : 'solo el escudo'}, sin cortes ni superposiciones`, r);
+    /* Franja de arriba: el aviso de prueba, las redes y el botón del modo claro, en un renglón y sin pisarse */
+    const u = await page.evaluate(() => {
+      const caja = s => document.querySelector(s).getBoundingClientRect();
+      const demo = caja('.a-demo'), der = caja('.a-util-r'), util = caja('.a-util');
+      const botones = [...document.querySelectorAll('.a-util-r a, .a-util-r button')].map(b => b.getBoundingClientRect());
+      return { alto: Math.round(util.height), aire: Math.round(der.left - demo.right), borde: Math.round(innerWidth - der.right), botones: botones.length, chicos: botones.filter(b => b.width < 32 || b.height < 32).length, textoAlto: Math.round(document.querySelector('.a-demo > span').getBoundingClientRect().height) };
+    });
+    ok(u.alto <= 46 && u.aire >= 8 && u.borde >= 8 && u.botones === 3 && u.chicos === 0 && u.textoAlto <= 20, `franja de arriba (${w}): aviso, redes y modo claro en un renglón, con botones de buen tamaño`, u);
     if (w < 820 && w >= 360) {
       /* En el fixture, nuestro nombre nunca se parte en dos renglones */
       const partidos = await page.$$eval('.a-match h4 > span', ss => ss.filter(s => /Universitario VM/.test(s.textContent) && s.getBoundingClientRect().height > parseFloat(getComputedStyle(s).fontSize) * 1.5).length);
@@ -250,11 +372,12 @@ const fueraDePantalla = page => page.evaluate(() => {
   {
     const { ctx, page, logs } = await abrir(browser, { w: 1440, h: 900 });
     ok(errores(logs).length === 0 && avisos(logs).length === 0, 'escritorio: sin errores ni avisos', logs);
-    await page.click('.a-dnav a[href="#plantel"]'); await espera(1300);
-    ok((await page.getAttribute('.a-dnav a[href="#plantel"]', 'aria-current')) === 'true', 'escritorio: la navegación marca Plantel');
-    ok(Math.abs((await topSec(page, 'plantel')) - 57) <= 3, 'escritorio: Plantel queda justo debajo de la barra', await topSec(page, 'plantel'));
+    await page.click('.a-dnav a[href="#novedades"]'); await espera(1300);
+    ok((await page.getAttribute('.a-dnav a[href="#novedades"]', 'aria-current')) === 'true', 'escritorio: la navegación marca Novedades');
+    ok(Math.abs((await topSec(page, 'novedades')) - 57) <= 3, 'escritorio: Novedades queda justo debajo de la barra', await topSec(page, 'novedades'));
     await page.click('.a-dnav a[href="#fixture"]'); await espera(1300);
-    ok((await page.getAttribute('.a-dnav a[href="#fixture"]', 'aria-current')) === 'true' && !(await page.getAttribute('.a-dnav a[href="#plantel"]', 'aria-current')), 'escritorio: la navegación cambia a Fixture');
+    ok((await page.getAttribute('.a-dnav a[href="#fixture"]', 'aria-current')) === 'true' && !(await page.getAttribute('.a-dnav a[href="#novedades"]', 'aria-current')), 'escritorio: la navegación cambia a Fixture');
+    ok(!(await page.getAttribute('.a-dnav a[href="plantel.html"]', 'aria-current')), 'escritorio: en el inicio, el enlace al plantel nunca queda marcado');
     const y0 = await page.evaluate(() => scrollY);
     await page.click('.a-d[data-day="2026-12-26"]'); await espera(500);
     ok((await page.evaluate(() => scrollY)) === y0 && (await page.$$('.a-match.hl')).length === 1, 'escritorio: tocar un día marca el partido sin mover la página');
@@ -290,21 +413,28 @@ const fueraDePantalla = page => page.evaluate(() => {
     ok(Math.abs(t1 - t0) <= 2, `ancla (${w}): mirando la galería, cambiar a Fem no mueve la página`, { t0, t1 });
     await page.click('[data-switch] [data-rama="todos"]'); await espera(300);
     ok(Math.abs((await topSec(page, 'galeria')) - t0) <= 2, `ancla (${w}): volver a Todo tampoco`);
-    // Selector del plantel en el medio de la pantalla, con el fixture visible arriba
+    ok(errores(logs).length === 0, `ancla (${w}): sin errores`, errores(logs));
+    await ctx.close();
+  }
+
+  /* ---------- 3c. En la página del plantel, cambiar de rama tampoco hace saltar la página ---------- */
+  for (const [w, h] of [[1440, 900], [390, 844]]) {
+    const { ctx, page, logs } = await abrir(browser, { w, h, pagina: 'plantel', touch: w < 820, pausa: 600 });
+    // Selector del plantel en el medio de la pantalla, con el equipo visible arriba
     await page.evaluate(() => { const s = document.querySelector('[data-seg]'); scrollTo(0, s.getBoundingClientRect().top + scrollY - innerHeight / 2); });
     await espera(300);
     const s0 = await page.$eval('[data-seg]', s => Math.round(s.getBoundingClientRect().top));
     await page.click('[data-seg] [data-rama="masc"]'); await espera(300);
     const s1 = await page.$eval('[data-seg]', s => Math.round(s.getBoundingClientRect().top));
-    ok(Math.abs(s1 - s0) <= 2, `ancla (${w}): el selector del plantel queda debajo del dedo`, { s0, s1 });
+    ok(Math.abs(s1 - s0) <= 2, `ancla plantel (${w}): el selector queda debajo del dedo`, { s0, s1 });
     // Mirando los últimos jugadores masculinos y pasando a Fem desde arriba
     await page.click('[data-seg] [data-rama="todos"]'); await espera(200);
-    await page.evaluate(() => { const l = [...document.querySelectorAll('.a-pl')].pop(); scrollTo(0, l.getBoundingClientRect().top + scrollY - 200); });
+    await page.evaluate(() => { const l = [...document.querySelectorAll('[data-roster] .a-pl')].pop(); scrollTo(0, l.getBoundingClientRect().top + scrollY - 200); });
     await espera(300);
     await page.click('[data-switch] [data-rama="fem"]'); await espera(300);
     const vis = await page.$eval('[data-roster]', r => { const b = r.getBoundingClientRect(); return [Math.round(b.top), Math.round(b.bottom), innerHeight]; });
-    ok(vis[1] > 120 && vis[0] < vis[2], `ancla (${w}): si el plantel queda más corto, se sigue viendo el plantel`, vis);
-    ok(errores(logs).length === 0, `ancla (${w}): sin errores`, errores(logs));
+    ok(vis[1] > 120 && vis[0] < vis[2], `ancla plantel (${w}): si el plantel queda más corto, se sigue viendo el plantel`, vis);
+    ok(errores(logs).length === 0, `ancla plantel (${w}): sin errores`, errores(logs));
     await ctx.close();
   }
 
@@ -341,11 +471,14 @@ const fueraDePantalla = page => page.evaluate(() => {
     const w = avisos(logs).map(l => l.x).join('\n');
     ok(errores(logs).length === 0, 'datos con errores: la página no se rompe', errores(logs));
     ok(/Revisá datos\.js/.test(w) && /2026-13-40/.test(w) && /25:00/.test(w) && /mixto/.test(w) && /ganamos/.test(w) && /XX/.test(w) && /ayer/.test(w) && /otra/.test(w), 'datos con errores: avisa cada problema en la consola', w);
-    ok((await page.textContent('[data-roster]')).includes('Jugadora'), 'datos con errores: la jugadora con posición mal escrita se muestra igual');
     await page.click('[data-mes="1"]'); await page.click('[data-mes="-1"]');
     const cal = await page.textContent('[data-cal]');
     ok(/Hora mala/.test(cal) && /Hora a confirmar/.test(cal) && /Hora con punto/.test(cal) && /17:30 h/.test(cal) && !/Rama mala/.test(cal), 'datos con errores: hora mala queda "a confirmar", "17.30 h" se entiende, rama mala no se muestra', cal.replace(/\s+/g, ' ').slice(0, 400));
     await ctx.close();
+    const pl = await abrir(browser, { datos, pagina: 'plantel' });
+    ok(errores(pl.logs).length === 0, 'datos con errores: la página del plantel no se rompe', errores(pl.logs));
+    ok((await pl.page.textContent('[data-roster]')).includes('Jugadora'), 'datos con errores: la jugadora con posición mal escrita se muestra igual');
+    await pl.ctx.close();
   }
 
   /* ---------- 7. Sin datos: vacío, sin archivo y con un error de escritura ---------- */
@@ -358,11 +491,16 @@ const fueraDePantalla = page => page.evaluate(() => {
     ok(errs.length === 0, `${nombre}: sin errores de la página`, errs);
     if (vacio) ok(logs.some(l => l.t === 'error' && /No se pudo leer datos\.js.*coma o una comilla/.test(l.x)), `${nombre}: la consola explica en castellano qué pasó`, logs);
     const t = (await page.textContent('main')).replace(/\s+/g, ' ');
-    ok(/Todavía no hay partidos programados/.test(t) && /Pronto vas a encontrar acá las novedades/.test(t) && /Pronto vas a encontrar acá el plantel/.test(t) && /Pronto vas a encontrar acá las fotos/.test(t) && /No hay partidos este mes/.test(t), `${nombre}: cada sección muestra su mensaje de "pronto"`, t.slice(0, 300));
+    ok(/Todavía no hay partidos programados/.test(t) && /Pronto vas a encontrar acá las novedades/.test(t) && /Pronto vas a encontrar acá las fotos/.test(t) && /No hay partidos este mes/.test(t), `${nombre}: cada sección muestra su mensaje de "pronto"`, t.slice(0, 300));
     ok((await page.isHidden('[data-demo]')) === !vacio, `${nombre}: aviso de ejemplo ${vacio ? 'visible (no hay datos)' : 'oculto'}`);
-    ok(await page.isHidden('[data-entrena]') && (await page.$$('[data-social] a')).length === 0 && (await page.textContent('[data-stats]')) === '', `${nombre}: sin horarios, redes ni números`);
+    ok(await page.isHidden('[data-entrena]') && await page.isHidden('[data-join-cats]') && (await page.$$('[data-social] a, [data-redes] a')).length === 0, `${nombre}: sin horarios, categorías ni redes`);
     if (CAPTURAS && datos === 404) await page.screenshot({ path: `${CAPTURAS}/sin-datos.png`, fullPage: true });
     await ctx.close();
+    const pl = await abrir(browser, { datos, pagina: 'plantel' });
+    const errsPl = errores(pl.logs).filter(l => !(vacio && ruido(l)));
+    const tp = (await pl.page.textContent('main')).replace(/\s+/g, ' ');
+    ok(errsPl.length === 0 && /Pronto vas a encontrar acá el plantel/.test(tp) && await pl.page.isHidden('#inferiores') && (await pl.page.textContent('[data-stats]')) === '' && /No hace falta experiencia/.test(tp), `${nombre}: el plantel dice "pronto", sin inferiores ni números`, { errsPl, tp: tp.slice(0, 300) });
+    await pl.ctx.close();
   }
 
   /* ---------- 8. Fotos reales, notas con enlace y más de 5 notas ---------- */
@@ -378,7 +516,6 @@ const fueraDePantalla = page => page.evaluate(() => {
     const { ctx, page, logs } = await abrir(browser, { datos });
     ok(errores(logs).length === 0, 'fotos reales: sin errores', errores(logs));
     ok(await page.isHidden('[data-demo]'), 'ejemplo: false oculta el aviso');
-    ok(await page.$('[data-art="team"] img.foto[src="compartir.jpg"]'), 'foto del plantel');
     ok((await page.$$('.a-album')).length === 1, 'sin modo ejemplo, los álbumes sin fotos no se muestran', (await page.$$('.a-album')).length);
     ok(await page.$('.a-album img.foto'), 'portada del álbum con foto real');
     ok(await page.$('.a-feat-art img.foto') && (await page.getAttribute('.a-feat h3 a', 'href')) === 'https://example.com/nota' && (await page.getAttribute('.a-feat h3 a', 'target')) === '_blank', 'nota destacada con foto y enlace');
@@ -398,6 +535,9 @@ const fueraDePantalla = page => page.evaluate(() => {
     const rotas = await page.$$eval('img', im => im.filter(i => !i.naturalWidth).map(i => i.src));
     ok(rotas.length === 0, 'ninguna imagen rota', rotas);
     await ctx.close();
+    const pl = await abrir(browser, { datos, pagina: 'plantel' });
+    ok(await pl.page.$('[data-art="team"] img.foto[src="compartir.jpg"]') && errores(pl.logs).length === 0, 'foto del plantel (en su página)', errores(pl.logs));
+    await pl.ctx.close();
   }
 
   /* ---------- 9. Formulario con WhatsApp ---------- */
@@ -519,24 +659,27 @@ const fueraDePantalla = page => page.evaluate(() => {
     const logs = [];
     page.on('console', m => logs.push({ t: m.type(), x: m.text() }));
     page.on('pageerror', e => logs.push({ t: 'pageerror', x: String(e) }));
-    await page.goto('file://' + path.join(WEB, 'index.html') + '#plantel');
+    await page.goto('file://' + path.join(WEB, 'index.html') + '#galeria');
     await espera(1200);
     ok(logs.filter(l => l.t === 'error' || l.t === 'pageerror').length === 0, 'doble clic (file://): sin errores en la consola', logs);
-    ok((await page.$$('.a-sec')).length === 5 && await page.evaluate(() => document.fonts.check('900 20px "Big Shoulders Display"')), 'doble clic (file://): se arma la página con sus letras');
+    ok((await page.$$('.a-sec')).length === 4 && (await page.$$('.fig-c')).length > 0 && await page.evaluate(() => document.fonts.check('900 20px "Big Shoulders Display"')), 'doble clic (file://): se arma la página con sus letras y dibujos');
+    await page.click('[data-burger]'); await page.click('[data-menu] a[href="plantel.html"]'); await page.waitForLoadState('load'); await espera(800);
+    ok(page.url().endsWith('/plantel.html') && (await page.$$('.a-pl')).length > 0 && (await page.$$('.a-cat')).length === 5, 'doble clic (file://): el menú lleva a la página del plantel y se arma', page.url());
+    ok(logs.filter(l => l.t === 'error' || l.t === 'pageerror').length === 0, 'doble clic (file://): el plantel sin errores', logs);
     await ctx.close();
   }
 
   /* ---------- 16. Los datos reales del equipo (web/js/datos.js), con la fecha de hoy ---------- */
-  for (const [w, h] of [[320, 700], [390, 844], [1440, 900]]) {
-    const { ctx, page, logs } = await abrir(browser, { w, h, real: true, reducido: true, touch: w < 820 });
+  for (const pagina of ['inicio', 'plantel']) for (const [w, h] of [[320, 700], [390, 844], [1440, 900]]) {
+    const { ctx, page, logs } = await abrir(browser, { w, h, real: true, reducido: true, touch: w < 820, pagina });
     if (w === 390) {
       const avs = avisos(logs).map(l => l.x);
-      ok(avs.length === 0, 'datos reales: datos.js sin problemas (si falla, el aviso dice qué renglón revisar)', avs);
+      ok(avs.length === 0, `datos reales (${pagina}): datos.js sin problemas (si falla, el aviso dice qué renglón revisar)`, avs);
     }
-    ok(errores(logs).length === 0, `datos reales (${w}): sin errores`, errores(logs));
+    ok(errores(logs).length === 0, `datos reales (${pagina} ${w}): sin errores`, errores(logs));
     const r = await fueraDePantalla(page);
-    ok(r.sw <= w && r.malos.length === 0, `datos reales (${w}): nada se sale de la pantalla`, r);
-    if (CAPTURAS) await page.screenshot({ path: `${CAPTURAS}/real-${w}.png`, fullPage: true });
+    ok(r.sw <= w && r.malos.length === 0, `datos reales (${pagina} ${w}): nada se sale de la pantalla`, r);
+    if (CAPTURAS) await page.screenshot({ path: `${CAPTURAS}/real-${pagina}-${w}.png`, fullPage: true });
     await ctx.close();
   }
 

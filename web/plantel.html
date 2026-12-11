@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plantel · Universitario VM Handball</title>
+<meta name="description" content="Plantel de Universitario VM Handball: primera femenina y masculina, cuerpo técnico y categorías inferiores desde los 8 años.">
+<meta name="theme-color" content="#081230">
+<!-- Vista previa al compartir el enlace (WhatsApp, redes). Si cambia el nombre del equipo,
+     cambialo también acá y en <title>: estos textos no salen de datos.js.
+     og:url y og:image llevan la dirección completa de la web publicada (GitHub Pages):
+     si la web se muda a otra dirección, cambiá las dos. -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://more2000.github.io/landing_unvm/plantel.html">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Universitario VM Handball">
+<meta property="og:title" content="Plantel · Universitario VM Handball">
+<meta property="og:description" content="Primera femenina y masculina y categorías inferiores, desde los 8 años.">
+<meta property="og:image" content="https://more2000.github.io/landing_unvm/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Escudo y nombre de Universitario VM Handball: somos la UNVM en la cancha">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<script>
+  /* Modo claro: si la persona lo eligió, se aplica antes de pintar la página (así no parpadea).
+     Sin elegir nada, la web es oscura. */
+  try { if (localStorage.getItem('hb-tema') === 'claro') document.documentElement.dataset.tema = 'claro'; } catch (e) {}
+  /* Las dos letras principales se piden antes, solo con la web publicada
+     (abriendo el archivo con doble clic el navegador no lo permite y llena la consola de errores) */
+  if (/^https?:$/.test(location.protocol)) ['big-shoulders-display-latin-900', 'barlow-latin-400'].forEach(function (f) {
+    var l = document.createElement('link');
+    l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous'; l.href = 'fuentes/' + f + '-normal.woff2';
+    document.head.appendChild(l);
+  });
+</script>
+<link rel="stylesheet" href="css/sitio.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<!-- Página del plantel. La barra de arriba, el menú y el pie son los mismos del inicio
+     (index.html): si se cambia algo de esas partes, hay que cambiarlo en las dos páginas. -->
+<div class="site site-a">
+  <div class="a-util">
+    <p class="a-demo" data-demo hidden><span>Versión de prueba<span class="a-demo-mas"> · Los datos son de ejemplo</span></span></p>
+    <div class="a-util-r">
+      <span class="a-redes" data-redes></span>
+      <button type="button" class="a-tema" aria-label="Modo claro" aria-pressed="false" data-boton-tema><i data-ic="sol" class="a-ic-sol"></i><i data-ic="luna" class="a-ic-luna"></i></button>
+    </div>
+  </div>
+
+  <header class="a-top">
+    <a class="a-logo" href="index.html" aria-label="Universitario VM Handball, ir al inicio">
+      <img class="a-mark" src="img/escudo.png" alt="" width="207" height="240" data-logo>
+      <span class="a-wm"><b data-wm1>Universitario</b><span data-wm2>VM Handball</span></span>
+    </a>
+    <nav class="a-dnav" aria-label="Secciones">
+      <a href="index.html#novedades">Novedades</a><a href="index.html#fixture">Fixture</a><a href="plantel.html" aria-current="page">Plantel</a><a href="index.html#galeria">Galería</a><a href="index.html#sumate">Sumate</a>
+    </nav>
+    <div class="a-switch" role="radiogroup" aria-label="Rama" data-switch>
+      <button type="button" role="radio" aria-checked="true" data-rama="todos">Todo</button>
+      <button type="button" role="radio" aria-checked="false" data-rama="fem">Fem</button>
+      <button type="button" role="radio" aria-checked="false" data-rama="masc">Masc</button>
+    </div>
+    <button type="button" class="a-burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu" data-burger><i data-ic="menu"></i></button>
+    <nav class="a-menu" id="menu" aria-label="Secciones" data-menu hidden>
+      <a href="index.html#novedades"><span>01</span>Novedades</a>
+      <a href="index.html#fixture"><span>02</span>Fixture</a>
+      <a href="plantel.html" aria-current="page"><span><i data-ic="arrowR"></i></span>Plantel</a>
+      <a href="index.html#galeria"><span>03</span>Galería</a>
+      <a href="index.html#sumate"><span>04</span>Sumate</a>
+    </nav>
+  </header>
+
+  <noscript><p class="a-noscript">Para ver el plantel, activá JavaScript en el navegador.</p></noscript>
+
+  <main id="contenido">
+    <section class="a-phead" id="inicio" data-sec="inicio">
+      <p class="a-kicker"><span class="a-pulse"></span><span>Temporada <span data-year></span><span data-torneo></span></span></p>
+      <h1 class="a-ph1">Plantel</h1>
+      <p class="a-lead" data-plantel-intro>Primera femenina y masculina, y categorías inferiores.</p>
+      <div class="a-team">
+        <div class="a-team-art" data-art="team"></div>
+        <div class="a-team-body">
+          <p class="a-team-txt">Estudiantes de distintas carreras que entrenan juntos todo el año. Hay lugar para quien recién empieza y para quien ya juega federado.</p>
+          <div class="a-stats" data-stats></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="a-sec" id="primera" data-sec="primera">
+      <header class="a-sec-head a-sin-num"><h2>Primera</h2><p>Jugadoras, jugadores y cuerpo técnico</p></header>
+      <div class="a-seg" role="radiogroup" aria-label="Rama del plantel" data-seg>
+        <button type="button" role="radio" aria-checked="true" data-rama="todos">Todo</button>
+        <button type="button" role="radio" aria-checked="false" data-rama="fem">Femenino</button>
+        <button type="button" role="radio" aria-checked="false" data-rama="masc">Masculino</button>
+      </div>
+      <div data-roster></div>
+    </section>
+
+    <section class="a-sec" id="inferiores" data-sec="inferiores">
+      <header class="a-sec-head a-sin-num"><h2>Inferiores</h2><p>Las categorías formativas, por edad</p></header>
+      <div class="a-cats" data-cats></div>
+      <div data-cat-roster></div>
+    </section>
+
+    <section class="a-sec a-fin">
+      <p class="a-join-lead">¿Querés jugar? <em data-lugar-edad>No hace falta experiencia.</em></p>
+      <a class="a-btn a-btn-on" href="index.html#sumate">Sumate <i data-ic="arrowR"></i></a>
+    </section>
+  </main>
+
+  <footer class="a-foot">
+    <p class="a-foot-big" aria-hidden="true" data-sigla>UNVM</p>
+    <div class="a-foot-row">
+      <div class="a-foot-id">
+        <img class="a-foot-logo" src="img/escudo.png" alt="" width="207" height="240" data-logo>
+        <p>Equipo de handball de la<br><span data-universidad>Universidad Nacional de Villa María</span></p>
+      </div>
+      <div class="a-social" data-social></div>
+    </div>
+    <p class="a-copy">© <span data-year></span> <span data-nombre>Universitario VM Handball</span></p>
+  </footer>
+</div>
+
+<script src="js/datos.js"></script>
+<script src="js/figuras.js"></script>
+<script src="js/base.js"></script>
+<script src="js/sitio.js"></script>
+</body>
+</html>

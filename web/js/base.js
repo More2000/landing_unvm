@@ -105,9 +105,10 @@
     if (!/^549\d{10}$/.test(n)) aviso('contacto.whatsapp', `revisá el número "${texto(v)}": tiene que ser como '+54 9 353 481-7360' (54, el 9 de celular y el código de área, sin el 0 ni el 15).`);
     return n;
   }
-  const CONTACTO = Object.assign({ instagram: '', whatsapp: '', email: '' }, D.contacto || {});
+  const CONTACTO = Object.assign({ instagram: '', facebook: '', whatsapp: '', email: '' }, D.contacto || {});
   CONTACTO.whatsapp = leerWhatsapp(CONTACTO.whatsapp);
   CONTACTO.instagram = texto(CONTACTO.instagram);
+  CONTACTO.facebook = texto(CONTACTO.facebook);
   CONTACTO.email = texto(CONTACTO.email);
   const ENTRENA = Object.assign({ lugar: '', femenino: '', masculino: '', porSemana: '' }, D.entrenamientos || {});
   const EJEMPLO = D.ejemplo !== false;
@@ -116,18 +117,39 @@
   const POS = { AR: ['Arquera', 'Arquero'], CE: 'Central', LI: 'Lateral izq.', LD: 'Lateral der.', EI: 'Extremo izq.', ED: 'Extremo der.', PI: 'Pivote' };
   const posicion = (rama, cod) => { const p = POS[cod]; return Array.isArray(p) ? p[rama === 'fem' ? 0 : 1] : (p || ''); };
   const ramaNombre = r => ({ fem: 'Femenino', masc: 'Masculino', ambas: 'Ambas ramas', todos: 'Todo' }[r]);
+  /* Lista de jugadores de una rama (la de primera o la de una categoría) */
+  function leerJugadores(v, donde) {
+    const out = [];
+    lista(v).forEach((j, i) => {
+      const aca = `${donde}, jugador ${i + 1}`;
+      const nombre = texto(j.nombre), apellido = texto(j.apellido);
+      if (!nombre && !apellido) return aviso(aca, 'falta el nombre. No se muestra.');
+      const pos = texto(j.posicion).toUpperCase();
+      if (pos && !POS[pos]) aviso(aca, `la posición "${pos}" tiene que ser AR, CE, LI, LD, EI, ED o PI.`);
+      out.push({ num: texto(j.numero), nombre, apellido, pos: POS[pos] ? pos : '', carrera: texto(j.carrera) });
+    });
+    return out;
+  }
   const PLANTEL = { fem: [], masc: [] }, CUERPO_TECNICO = { fem: [], masc: [] };
   for (const [clave, r] of [['femenino', 'fem'], ['masculino', 'masc']]) {
-    lista((D.plantel || {})[clave]).forEach((j, i) => {
-      const donde = `plantel.${clave}, jugador ${i + 1}`;
-      const nombre = texto(j.nombre), apellido = texto(j.apellido);
-      if (!nombre && !apellido) return aviso(donde, 'falta el nombre. No se muestra.');
-      const pos = texto(j.posicion).toUpperCase();
-      if (pos && !POS[pos]) aviso(donde, `la posición "${pos}" tiene que ser AR, CE, LI, LD, EI, ED o PI.`);
-      PLANTEL[r].push({ num: texto(j.numero), nombre, apellido, pos: POS[pos] ? pos : '', carrera: texto(j.carrera) });
-    });
+    PLANTEL[r] = leerJugadores((D.plantel || {})[clave], `plantel.${clave}`);
     lista((D.cuerpoTecnico || {})[clave]).forEach(s => { if (texto(s.nombre)) CUERPO_TECNICO[r].push({ nombre: texto(s.nombre), rol: texto(s.rol) }); });
   }
+
+  /* Categorías inferiores: nombre, edades y (cuando estén) sus planteles */
+  const sinTildes = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const CATEGORIAS = [];
+  lista(D.categorias).forEach((c, i) => {
+    const donde = `categorias, renglón ${i + 1}`;
+    const nombre = texto(c.nombre);
+    if (!nombre) return aviso(donde, 'falta el nombre. No se muestra.');
+    const edades = texto(c.edades), m = /(\d+)\D+(\d+)/.exec(edades);
+    CATEGORIAS.push({
+      id: 'cat-' + sinTildes(nombre).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+      nombre, edades, desde: m ? +m[1] : null, hasta: m ? +m[2] : null,
+      plantel: { fem: leerJugadores(c.femenino, `categorias, ${nombre}, femenino`), masc: leerJugadores(c.masculino, `categorias, ${nombre}, masculino`) },
+    });
+  });
 
   /* ---------- Partidos y actividades ---------- */
   const EVENTOS = [];
@@ -193,7 +215,7 @@
   NOTICIAS.sort((a, b) => b.date - a.date || a.orden - b.orden);
 
   /* ---------- Álbumes ---------- */
-  const POSES_ALBUM = ['salto', 'pique', 'arquero', 'pase', 'festejo', 'grupo'];
+  const POSES_ALBUM = ['salto', 'pique', 'arquero', 'pase', 'tiro', 'festejo'];
   const ALBUMES = [];
   lista(D.albumes).forEach((a, i) => {
     const donde = `albumes, renglón ${i + 1}`;
@@ -207,35 +229,39 @@
   });
   ALBUMES.sort((a, b) => b.date - a.date || a.orden - b.orden);
 
-  /* ---------- Ilustraciones: pictogramas de handball en SVG ----------
-     Ocupan el lugar de las fotos mientras no haya reales. */
-  const POSES = {
-    salto: { h: [53, 15], b: [67, 5.5], l: [[[51, 24], [46, 50]], [[50, 28], [60, 22], [64, 10]], [[50, 29], [39, 35], [31, 31]], [[46, 50], [57, 57], [53, 70]], [[46, 50], [40, 63], [32, 71]]] },
-    arquero: { h: [50, 16], l: [[[50, 25], [50, 50]], [[50, 28], [37, 21], [27, 11]], [[50, 28], [63, 21], [73, 11]], [[50, 50], [40, 65], [31, 79]], [[50, 50], [60, 65], [69, 79]]] },
-    pique: { h: [45, 16], b: [64, 61], l: [[[46, 25], [52, 49]], [[47, 28], [58, 38], [62, 49]], [[47, 29], [37, 37], [33, 46]], [[52, 49], [61, 61], [58, 76]], [[52, 49], [44, 61], [35, 68]]] },
-    pase: { h: [43, 15], b: [73, 24], l: [[[44, 24], [47, 50]], [[45, 28], [57, 29], [68, 26]], [[45, 29], [35, 36], [30, 43]], [[47, 50], [54, 64], [57, 79]], [[47, 50], [40, 64], [35, 78]]] },
-    festejo: { h: [50, 15], l: [[[50, 24], [50, 49]], [[50, 27], [42, 16], [38, 4]], [[50, 27], [58, 16], [62, 4]], [[50, 49], [45, 65], [43, 80]], [[50, 49], [55, 65], [57, 80]]] },
-  };
+  /* ---------- Ilustraciones: jugadores de handball en SVG ----------
+     Ocupan el lugar de las fotos mientras no haya reales. Los dibujos están en figuras.js. */
+  const FIGURAS = window.HB_FIGURAS || {};
+  /* Cada pose: [dibujo, lleva la pelota, lado de las líneas de velocidad (-1 izquierda, 1 derecha, 0 ninguno)].
+     El festejo es el salto del arquero, sin la pelota */
+  const POSES = { salto: ['salto', true, 1], tiro: ['tiro', true, 1], pique: ['pique', true, -1], pase: ['pase', true, -1], arquero: ['arquero', true, 0], festejo: ['arquero', false, 0] };
+  /* El grupo (foto del plantel): [pose, corrimiento x, corrimiento y, tamaño, espejado]. El del medio va último, adelante */
+  const GRUPO = [['festejo', -31, 5, 0.5, false], ['festejo', 32, 5, 0.5, true], ['tiro', 1, 0, 0.66, false]];
+  const ESCALA = 72 / 512; // el cuadro de 512 de cada dibujo ocupa 72 de los 100 de la ilustración
   let artN = 0;
-  function figura(p, fg, ac, sw) {
-    const P = POSES[p] || POSES.salto;
-    const d = P.l.map(seg => 'M' + seg.map(pt => pt.join(' ')).join('L')).join('');
-    let g = `<path d="${d}" fill="none" stroke="${fg}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
-    g += `<circle cx="${P.h[0]}" cy="${P.h[1]}" r="${(sw * 0.98).toFixed(2)}" fill="${fg}"/>`;
-    if (P.b) g += `<circle class="ball" cx="${P.b[0]}" cy="${P.b[1]}" r="4.4" fill="${ac}"/>`;
+  function figura(pose, fg, tr, ac) {
+    const [dibujo, conPelota] = POSES[pose] || POSES.salto;
+    const f = FIGURAS[dibujo];
+    if (!f) return '';
+    let g = `<path class="fig-c" d="${f.cuerpo}" fill="${fg}"/><path class="fig-t" d="${f.trazos}" fill="${tr}"/>`;
+    if (conPelota && f.pelota) {
+      const [x, y, r, w] = f.pelota;
+      g += `<circle class="ball" cx="${x}" cy="${y}" r="${r}" fill="${ac}" stroke="${ac}" stroke-width="${w + 1}"/>`;
+    }
     return g;
   }
-  /* o: { pose, seed, bg:[c1,c2]|null, fg, ac, ln, speed, court, scale, tx, ty, flip, label } */
+  /* o: { pose, seed, bg:[c1,c2]|null, fg: relleno del jugador, tr: sus líneas, ac: la pelota,
+          ln: líneas de la cancha, speed, court, scale, tx, ty, flip, label } */
   function arte(o) {
     o = o || {};
     const id = 'hb' + (++artN);
     const r = rng((o.seed || 1) * 9301 + 49297);
     const pose = o.pose || 'salto';
-    const fg = o.fg || '#fff', ac = o.ac || fg, ln = o.ln || 'rgba(255,255,255,.3)';
+    const fg = o.fg || '#f4f6fc', tr = o.tr || '#081230', ac = o.ac || tr, ln = o.ln || 'rgba(255,255,255,.3)';
     const flip = o.flip === undefined ? r() > 0.5 : o.flip;
-    const sc = o.scale || 0.86 + r() * 0.3;
-    const tx = o.tx === undefined ? (r() - 0.5) * 18 : o.tx;
-    const ty = o.ty === undefined ? (r() - 0.35) * 10 : o.ty;
+    const sc = o.scale || 0.9 + r() * 0.2;
+    const tx = o.tx === undefined ? (r() - 0.5) * 12 : o.tx;
+    const ty = o.ty === undefined ? (r() - 0.35) * 8 : o.ty;
     let s = `<svg class="art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" ${o.label ? `role="img" aria-label="${esc(o.label)}"` : 'aria-hidden="true"'}>`;
     if (o.bg) s += `<defs><linearGradient id="${id}g" x1="0" y1="0" x2="${(r() * 0.6 + 0.2).toFixed(2)}" y2="1"><stop offset="0" stop-color="${o.bg[0]}"/><stop offset="1" stop-color="${o.bg[1]}"/></linearGradient></defs><rect width="100" height="100" fill="url(#${id}g)"/>`;
     if (o.court !== false) {
@@ -243,11 +269,13 @@
       if (r() > 0.5) s += '<path d="M34 0V9H66V0"/>';
       s += '</g>';
     }
-    if (o.speed && pose !== 'grupo') s += `<g stroke="${ac}" stroke-width="1.4" stroke-linecap="round" opacity=".6"><path d="M8 34h16M3 42h22M10 50h12"/></g>`;
-    const figs = pose === 'grupo' ? [['festejo', -27, 7, 0.7], ['salto', 0, -3, 0.8], ['festejo', 27, 7, 0.7]] : [[pose, 0, 0, 1]];
-    for (const [p, dx, dy, k] of figs) {
-      const kk = sc * k;
-      s += `<g transform="translate(${(50 + tx + dx).toFixed(1)} ${(50 + ty + dy).toFixed(1)}) scale(${((flip ? -1 : 1) * kk).toFixed(3)} ${kk.toFixed(3)}) translate(-50 -50)">${figura(p, fg, ac, o.sw || 6.4)}</g>`;
+    /* Líneas de velocidad, detrás del jugador (del lado contrario hacia donde va) */
+    const atras = pose === 'grupo' ? 0 : (POSES[pose] || POSES.salto)[2] * (flip ? -1 : 1);
+    if (o.speed && atras) s += `<g stroke="${ac}" stroke-width="1.4" stroke-linecap="round" opacity=".6"><path d="${atras > 0 ? 'M76 34h16M75 42h22M78 50h12' : 'M8 34h16M3 42h22M10 50h12'}"/></g>`;
+    const figs = pose === 'grupo' ? GRUPO : [[pose, 0, 0, 1, false]];
+    for (const [p, dx, dy, k, espejo] of figs) {
+      const kk = sc * k * ESCALA, fl = flip !== espejo;
+      s += `<g transform="translate(${(50 + tx + dx).toFixed(1)} ${(50 + ty + dy).toFixed(1)}) scale(${((fl ? -1 : 1) * kk).toFixed(4)} ${kk.toFixed(4)}) translate(-256 -256)">${figura(p, fg, tr, ac)}</g>`;
     }
     return s + '</svg>';
   }
@@ -273,6 +301,9 @@
     cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
     insta: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".7" fill="currentColor"/>',
+    face: '<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M16.5 7.5H15a2.5 2.5 0 0 0-2.5 2.5v11M9.5 13h6"/>',
+    sol: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+    luna: '<path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/>',
     mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
     chat: '<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/>',
     ball: '<circle cx="12" cy="12" r="9"/><path d="M4.4 8.2c4.4 1.7 10.8 1.7 15.2 0M4.4 15.8c4.4-1.7 10.8-1.7 15.2 0M12.5 3c-2.6 2.6-3.9 5.6-3.9 9s1.3 6.4 3.9 9"/>',
@@ -437,7 +468,7 @@
   window.HB = {
     HOY, AHORA, MESES, MES3, DIAS, DIA3, LETRAS, pad, cap, esc, fmt, rng, addDays, sameDay, dayKey,
     EJEMPLO, EQUIPO, CONTACTO, ENTRENA, AVISOS,
-    PLANTEL, CUERPO_TECNICO, posicion, ramaNombre, EVENTOS, NOTICIAS, ALBUMES,
+    PLANTEL, CUERPO_TECNICO, CATEGORIAS, posicion, ramaNombre, EVENTOS, NOTICIAS, ALBUMES,
     eventosMes, proximoPartido, proximoEvento, cuentaRegresiva, matrizMes,
     arte, foto, icono, iconos, irA, mostrar, enlaces, seccionInicial, aparecer, seccionActiva, album, datosDe, agendar, reducido,
   };

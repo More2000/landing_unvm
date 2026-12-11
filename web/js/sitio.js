@@ -1,5 +1,7 @@
 /* ==========================================================================
-   Universitario VM Handball · sitio.js — comportamiento de la página (estilo Contraataque)
+   Universitario VM Handball · sitio.js — comportamiento de las páginas (estilo Contraataque)
+   Sirve para las dos páginas: el inicio (index.html) y el plantel (plantel.html).
+   Cada parte se arma solo si está en la página que se abrió.
    Un interruptor general (arriba) filtra fixture, plantel y fotos por rama.
    El contenido sale de datos.js (a través de base.js).
    ========================================================================== */
@@ -9,13 +11,14 @@
 
   /* Ilustraciones de ejemplo de los álbumes (cuando todavía no hay fotos) */
   const FONDOS = [['#16275e', '#081230'], ['#1c2f6e', '#0a1538'], ['#0f1c48', '#24387e'], ['#0b1638', '#1d2f70']];
-  const POSES = ['salto', 'pique', 'arquero', 'pase', 'festejo', 'grupo'];
-  const POSES_NOTA = ['grupo', 'pase', 'salto', 'pique', 'arquero'];
+  const POSES = ['salto', 'pique', 'arquero', 'pase', 'tiro', 'festejo'];
+  const POSES_NOTA = ['tiro', 'pase', 'salto', 'pique', 'arquero'];
   const arteAlbum = (a, i) => {
     const k = i + a.seed;
     return {
-      pose: i === 0 ? a.pose : POSES[k % POSES.length], seed: a.seed + i * 13, bg: FONDOS[k % FONDOS.length],
-      fg: k % 3 === 0 ? '#f4f6fc' : '#d60e18', ac: k % 3 === 0 ? '#d60e18' : '#f4f6fc', ln: 'rgba(255,255,255,.13)', speed: i % 4 === 1,
+      pose: i === 0 ? a.pose : POSES[k % POSES.length], seed: a.seed + i * 13, bg: FONDOS[k % FONDOS.length], ty: -9,
+      /* Jugador rojo con líneas blancas o blanco con líneas rojas; la pelota, del color de las líneas */
+      fg: k % 3 === 0 ? '#f4f6fc' : '#d60e18', tr: k % 3 === 0 ? '#d60e18' : '#f4f6fc', ln: 'rgba(255,255,255,.13)', speed: i % 4 === 1,
       label: `Ilustración ${i + 1} del álbum ${a.title}`,
     };
   };
@@ -26,6 +29,10 @@
     ? `<span>${esc(p.rival)} <small>vs</small></span> <span>${esc(EQ.corto)}</span>`
     : `<span>${esc(EQ.corto)}</span> <span><small>vs</small> ${esc(p.rival)}</span>`;
   const hora = e => e.time ? `${e.time} h` : 'Hora a confirmar';
+  const cuantos = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+  /* "Mini, Infantiles y Cadetes" */
+  const enumerar = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1] : (l[0] || '');
+  const edadMinima = () => { const e = H.CATEGORIAS.map(c => c.desde).filter(n => n !== null); return e.length ? Math.min(...e) : null; };
 
   function init(site) {
     const st = { rama: 'todos', y: H.HOY.getFullYear(), m: H.HOY.getMonth(), sel: null, todasLasNotas: false };
@@ -55,13 +62,37 @@
     });
     /* Torneo en la portada: el del próximo partido o, si no hay, el del último */
     const conTorneo = [H.proximoPartido('todos'), ...H.EVENTOS.filter(e => e.type === 'partido').reverse()].find(e => e && e.torneo);
-    $('[data-torneo]').textContent = conTorneo ? ' · ' + conTorneo.torneo : '';
+    site.querySelectorAll('[data-torneo]').forEach(el => { el.textContent = conTorneo ? ' · ' + conTorneo.torneo : ''; });
 
-    $('[data-art="hero"]').innerHTML = H.arte({ pose: 'salto', seed: 4, bg: null, fg: '#17275a', ac: '#d60e18', ln: 'rgba(130,160,255,.16)', scale: 1, flip: false, tx: 0, ty: 4 });
-    $('[data-art="team"]').innerHTML = EQ.foto ? H.foto(EQ.foto, `Plantel de ${EQ.nombre}`)
-      : H.arte({ pose: 'grupo', seed: 12, bg: ['#17285f', '#081230'], fg: '#d60e18', ac: '#f4f6fc', ln: 'rgba(255,255,255,.14)', scale: 1.08, flip: false, tx: 0, ty: 8, label: 'Ilustración del plantel festejando' });
+    const artePortada = $('[data-art="hero"]'), artePlantel = $('[data-art="team"]');
+    if (artePortada) artePortada.innerHTML = H.arte({ pose: 'tiro', seed: 4, bg: null, fg: '#17275a', tr: '#24387e', ac: '#d60e18', ln: 'rgba(130,160,255,.16)', scale: 1.12, flip: false, tx: 0, ty: 2 });
+    if (artePlantel) artePlantel.innerHTML = EQ.foto ? H.foto(EQ.foto, `Plantel de ${EQ.nombre}`)
+      : H.arte({ pose: 'grupo', seed: 12, bg: ['#17285f', '#081230'], fg: '#d60e18', tr: '#f4f6fc', ln: 'rgba(255,255,255,.14)', scale: 1.08, flip: false, tx: 0, ty: 0, label: 'Ilustración del plantel festejando' });
 
-    /* Menú del teléfono */
+    /* ---- Barra de arriba: redes y modo claro ---- */
+    const redes = (cls) => [
+      C.instagram && `<a href="${esc(C.instagram)}" target="_blank" rel="noopener" aria-label="Instagram"${cls}>${H.icono('insta')}</a>`,
+      C.facebook && `<a href="${esc(C.facebook)}" target="_blank" rel="noopener" aria-label="Facebook"${cls}>${H.icono('face')}</a>`,
+    ].filter(Boolean).join('');
+    $('[data-redes]').innerHTML = redes('');
+    /* Modo claro: se guarda en el navegador de cada persona. Sin elegir nada, la web es oscura */
+    const raiz = document.documentElement, botonTema = $('[data-boton-tema]');
+    const mostrarTema = () => {
+      const claro = raiz.dataset.tema === 'claro';
+      botonTema.setAttribute('aria-pressed', String(claro));
+      botonTema.title = claro ? 'Volver al modo oscuro' : 'Pasar al modo claro';
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = claro ? '#f4f6fc' : '#081230';
+    };
+    botonTema.addEventListener('click', () => {
+      const claro = raiz.dataset.tema !== 'claro';
+      if (claro) raiz.dataset.tema = 'claro'; else delete raiz.dataset.tema;
+      try { localStorage.setItem('hb-tema', claro ? 'claro' : 'oscuro'); } catch (e) { /* navegador sin almacenamiento */ }
+      mostrarTema();
+    });
+    mostrarTema();
+
+    /* ---- Menú del teléfono ---- */
     const burger = $('[data-burger]'), menu = $('[data-menu]');
     const cerrarMenu = () => { menu.hidden = true; burger.setAttribute('aria-expanded', 'false'); };
     burger.addEventListener('click', () => { const abrir = menu.hidden; menu.hidden = !abrir; burger.setAttribute('aria-expanded', String(abrir)); });
@@ -69,9 +100,9 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { cerrarMenu(); burger.focus(); } });
     document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest('[data-menu], [data-burger]')) cerrarMenu(); });
 
-    /* Navegación de escritorio: marca la sección que se está viendo */
-    const links = Array.from(site.querySelectorAll('.a-dnav a'));
-    H.seccionActiva(site, sec => links.forEach(a => {
+    /* Navegación de escritorio: marca la sección que se está viendo (los enlaces a la otra página no cambian) */
+    const links = Array.from(site.querySelectorAll('.a-dnav a[href^="#"]'));
+    if (links.length) H.seccionActiva(site, sec => links.forEach(a => {
       if (a.getAttribute('href') === '#' + sec) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     }));
 
@@ -85,7 +116,7 @@
       const antes = ancla && ancla.getBoundingClientRect().top;
       st.rama = r;
       site.querySelectorAll('[data-switch] [data-rama], [data-seg] [data-rama]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.rama === r)));
-      proximo(); calendario(); plantel(); albumes();
+      proximo(); calendario(); plantel(); plantelCategorias(); albumes();
       if (!ancla) return;
       const d = ancla.getBoundingClientRect().top - antes;
       if (Math.abs(d) >= 1) window.scrollTo(0, window.scrollY + d);
@@ -94,9 +125,10 @@
     }
     site.querySelectorAll('[data-switch], [data-seg]').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('[data-rama]'); if (b) setRama(b.dataset.rama, b); }));
 
-    /* ---- Próximo partido ---- */
+    /* ---- Próximo partido (inicio) ---- */
     function proximo() {
       const box = $('[data-nextmatch]');
+      if (!box) return;
       const p = H.proximoPartido(st.rama);
       /* Solo se vuelve a dibujar si cambió algo (así no se pierde el foco del botón) */
       const c0 = p && H.cuentaRegresiva(p), clave = p ? `${st.rama}|${p.id}|${c0.d}|${c0.h}` : st.rama;
@@ -124,18 +156,19 @@
       if (b) H.agendar(H.EVENTOS.find(x => x.id === b.dataset.agendar));
     });
 
-    /* ---- Novedades ---- */
+    /* ---- Novedades (inicio) ---- */
     const arteNota = (n, i, extra) => n.foto ? H.foto(n.foto, n.title)
       : H.arte(Object.assign({ pose: POSES_NOTA[i % POSES_NOTA.length], seed: 21 + i * 7 }, extra));
+    const cajaNotas = $('[data-news]');
     function novedades() {
-      const box = $('[data-news]');
-      if (!H.NOTICIAS.length) { box.innerHTML = '<p class="a-empty">Pronto vas a encontrar acá las novedades del equipo.</p>'; return; }
+      if (!cajaNotas) return;
+      if (!H.NOTICIAS.length) { cajaNotas.innerHTML = '<p class="a-empty">Pronto vas a encontrar acá las novedades del equipo.</p>'; return; }
       const [f, ...resto] = H.NOTICIAS;
       const visibles = st.todasLasNotas ? resto : resto.slice(0, 4);
       const destino = n => n.enlace ? ` href="${esc(n.enlace)}" target="_blank" rel="noopener"` : '';
-      box.innerHTML = `
+      cajaNotas.innerHTML = `
         <article class="a-feat">
-          <div class="a-feat-art">${arteNota(f, 0, { bg: ['#1a2c66', '#081230'], fg: '#f4f6fc', ac: '#d60e18', ln: 'rgba(255,255,255,.16)', speed: true, label: 'Ilustración de la nota: ' + f.title })}</div>
+          <div class="a-feat-art">${arteNota(f, 0, { bg: ['#1a2c66', '#081230'], fg: '#f4f6fc', tr: '#d60e18', ln: 'rgba(255,255,255,.16)', speed: true, label: 'Ilustración de la nota: ' + f.title })}</div>
           <div class="a-feat-body">
             <span class="a-tag">${esc(f.cat)}</span>
             <h3>${f.enlace ? `<a${destino(f)}>${esc(f.title)}</a>` : esc(f.title)}</h3>
@@ -153,13 +186,13 @@
             : C.instagram ? `<a class="a-more" href="${esc(C.instagram)}" target="_blank" rel="noopener">Más en Instagram ${H.icono('arrowR')}</a>` : ''}
         </div>`;
     }
-    $('[data-news]').addEventListener('click', e => {
+    if (cajaNotas) cajaNotas.addEventListener('click', e => {
       if (!e.target.closest('[data-mas-notas]')) return;
       st.todasLasNotas = !st.todasLasNotas; novedades();
       $('[data-mas-notas]').focus({ preventScroll: true });
     });
 
-    /* ---- Fixture y calendario ---- */
+    /* ---- Fixture y calendario (inicio) ---- */
     function tarjeta(e) {
       const d = e.date, paso = d < H.HOY;
       let lado;
@@ -178,7 +211,9 @@
       </article>`;
     }
 
+    const cajaCal = $('[data-cal]');
     function calendario() {
+      if (!cajaCal) return;
       const evs = H.eventosMes(st.y, st.m, st.rama);
       const porDia = {};
       evs.forEach(e => { (porDia[H.dayKey(e.date)] = porDia[H.dayKey(e.date)] || []).push(e); });
@@ -194,7 +229,7 @@
       const prox = H.proximoEvento(new Date(st.y, st.m + 1, 1), st.rama);
       const vacio = `<div class="a-empty"><p>No hay partidos este mes${st.rama !== 'todos' ? ' para ' + H.ramaNombre(st.rama).toLowerCase() : ''}.</p>${prox
         ? `<button type="button" data-ir-mes="${prox.date.getFullYear()}-${prox.date.getMonth()}">Lo próximo: ${H.fmt.corto(prox.date)} · ${esc(prox.title)} ${H.icono('arrowR')}</button>` : ''}</div>`;
-      $('[data-cal]').innerHTML = `
+      cajaCal.innerHTML = `
         <div class="a-cal-side">
           <div class="a-cal-head">
             <button type="button" class="a-sq" data-mes="-1" aria-label="Mes anterior">${H.icono('chevL')}</button>
@@ -206,7 +241,7 @@
         </div>
         <div class="a-fx">${evs.length ? evs.map(tarjeta).join('') : vacio}</div>`;
     }
-    $('[data-cal]').addEventListener('click', e => {
+    if (cajaCal) cajaCal.addEventListener('click', e => {
       const nav = e.target.closest('[data-mes]');
       if (nav) {
         const d = new Date(st.y, st.m + +nav.dataset.mes, 1);
@@ -227,31 +262,79 @@
       if (cards[0] && window.innerWidth < 820) H.mostrar(site, cards[0], 120);
     });
 
-    /* ---- Plantel ---- */
-    function plantel() {
-      const ramas = (st.rama === 'todos' ? ['fem', 'masc'] : [st.rama]).filter(r => H.PLANTEL[r].length || H.CUERPO_TECNICO[r].length);
-      $('[data-roster]').innerHTML = ramas.length ? ramas.map(r => `
+    /* ---- Plantel de primera y categorías inferiores (página del plantel) ---- */
+    const jugadores = (r, lista) => lista.map(j => `
+            <article class="a-pl">${j.num ? `<b class="a-pl-n" aria-hidden="true">${esc(j.num)}</b>` : ''}<p class="a-pl-f">${esc(j.nombre)}${j.num ? ' · ' + esc(j.num) : ''}</p><p class="a-pl-l">${esc(j.apellido)}</p>${j.pos ? `<p class="a-pl-p">${H.posicion(r, j.pos)}</p>` : ''}</article>`).join('');
+    const bloque = (titulo, r, lista, staff) => `
         <div class="a-squad">
-          <h3 class="a-squad-t">${H.ramaNombre(r)} <span>${H.PLANTEL[r].length} ${r === 'fem' ? 'jugadoras' : 'jugadores'}</span></h3>
-          <div class="a-players">${H.PLANTEL[r].map(j => `
-            <article class="a-pl">${j.num ? `<b class="a-pl-n" aria-hidden="true">${esc(j.num)}</b>` : ''}<p class="a-pl-f">${esc(j.nombre)}${j.num ? ' · ' + esc(j.num) : ''}</p><p class="a-pl-l">${esc(j.apellido)}</p>${j.pos ? `<p class="a-pl-p">${H.posicion(r, j.pos)}</p>` : ''}</article>`).join('')}
+          <h3 class="a-squad-t">${titulo} <span>${cuantos(lista.length, r === 'fem' ? 'jugadora' : 'jugador', r === 'fem' ? 'jugadoras' : 'jugadores')}</span></h3>
+          <div class="a-players">${jugadores(r, lista)}
           </div>
-          ${H.CUERPO_TECNICO[r].length ? `<div class="a-staff">${H.CUERPO_TECNICO[r].map(s => `<p>${esc(s.nombre)}<span>${esc(s.rol)}</span></p>`).join('')}</div>` : ''}
-        </div>`).join('') : '<p class="a-empty">Pronto vas a encontrar acá el plantel.</p>';
+          ${staff.length ? `<div class="a-staff">${staff.map(s => `<p>${esc(s.nombre)}<span>${esc(s.rol)}</span></p>`).join('')}</div>` : ''}
+        </div>`;
+    const ramasVisibles = () => st.rama === 'todos' ? ['fem', 'masc'] : [st.rama];
+    function plantel() {
+      const box = $('[data-roster]');
+      if (!box) return;
+      const ramas = ramasVisibles().filter(r => H.PLANTEL[r].length || H.CUERPO_TECNICO[r].length);
+      box.innerHTML = ramas.length ? ramas.map(r => bloque(H.ramaNombre(r), r, H.PLANTEL[r], H.CUERPO_TECNICO[r])).join('')
+        : '<p class="a-empty">Pronto vas a encontrar acá el plantel.</p>';
+    }
+    function categorias() {
+      const box = $('[data-cats]');
+      if (!box) return;
+      box.closest('[data-sec]').hidden = !H.CATEGORIAS.length;
+      box.innerHTML = H.CATEGORIAS.map(c => {
+        const n = { fem: c.plantel.fem.length, masc: c.plantel.masc.length };
+        const estado = [n.fem && cuantos(n.fem, 'jugadora', 'jugadoras'), n.masc && cuantos(n.masc, 'jugador', 'jugadores')].filter(Boolean).join(' · ');
+        const edad = c.desde !== null
+          ? `<p class="a-cat-ed"><b aria-hidden="true">${c.desde}<i>–</i>${c.hasta}</b><span aria-hidden="true">años</span><span class="a-sr">${esc(c.edades)}</span></p>`
+          : c.edades ? `<p class="a-cat-ed a-cat-ed-tx">${esc(c.edades)}</p>` : '';
+        return `<article class="a-cat">${edad}<div class="a-cat-tx"><h3>${esc(c.nombre)}</h3>${estado
+          ? `<a class="a-cat-pl" href="#${c.id}">${estado} ${H.icono('arrowR')}</a>` : '<p class="a-cat-pl">Plantel: pronto</p>'}</div></article>`;
+      }).join('');
+    }
+    /* Cuando una categoría tenga cargado su plantel, se muestra abajo de las tarjetas */
+    function plantelCategorias() {
+      const box = $('[data-cat-roster]');
+      if (!box) return;
+      box.innerHTML = H.CATEGORIAS.map(c => {
+        const ramas = ramasVisibles().filter(r => c.plantel[r].length);
+        return ramas.length ? `<div class="a-cat-squad" id="${c.id}" data-sec="${c.id}">${ramas.map(r => bloque(`${esc(c.nombre)} · ${H.ramaNombre(r)}`, r, c.plantel[r], [])).join('')}</div>` : '';
+      }).join('');
     }
     function estadisticas() {
-      const total = H.PLANTEL.fem.length + H.PLANTEL.masc.length;
-      const ramas = ['fem', 'masc'].filter(r => H.PLANTEL[r].length).length;
-      const datos = [[total, total === 1 ? 'jugador' : 'jugadores'], [ramas, ramas === 1 ? 'rama' : 'ramas']];
+      const box = $('[data-stats]');
+      if (!box) return;
+      const planteles = [H.PLANTEL, ...H.CATEGORIAS.map(c => c.plantel)];
+      const total = planteles.reduce((n, p) => n + p.fem.length + p.masc.length, 0);
+      const ramas = ['fem', 'masc'].filter(r => planteles.some(p => p[r].length)).length;
+      const datos = [[total, total === 1 ? 'jugador' : 'jugadores'], H.CATEGORIAS.length
+        ? [H.CATEGORIAS.length + 1, 'categorías'] : [ramas, ramas === 1 ? 'rama' : 'ramas']];
       if (H.ENTRENA.porSemana) datos.push([H.ENTRENA.porSemana, 'prácticas por semana']);
-      $('[data-stats]').innerHTML = total ? datos.map(([n, t]) => `<div><b>${esc(n)}</b><span>${t}</span></div>`).join('') : '';
-      $('[data-stats]').style.gridTemplateColumns = `repeat(${datos.length}, 1fr)`;
+      box.innerHTML = total ? datos.map(([n, t]) => `<div><b>${esc(n)}</b><span>${t}</span></div>`).join('') : '';
+      box.style.gridTemplateColumns = `repeat(${datos.length}, 1fr)`;
+    }
+    /* Textos que dependen de las categorías: el de arriba del plantel, el del final y el de "Sumate" */
+    const desde = edadMinima(), nombresCat = H.CATEGORIAS.map(c => c.nombre);
+    const intro = $('[data-plantel-intro]');
+    if (intro) intro.textContent = H.CATEGORIAS.length
+      ? `Primera femenina y masculina, y categorías inferiores${desde !== null ? ` desde los ${desde}\u00a0años` : ''}.`
+      : 'Jugadoras, jugadores y cuerpo técnico de primera.';
+    const lugar = $('[data-lugar-edad]');
+    if (lugar) lugar.textContent = desde !== null ? `Hay lugar desde los ${desde}\u00a0años.` : 'No hace falta experiencia.';
+    const joinCats = $('[data-join-cats]');
+    if (joinCats && H.CATEGORIAS.length) {
+      joinCats.innerHTML = `${desde !== null ? `Hay lugar desde los ${desde}\u00a0años` : 'Hay lugar para todas las edades'}: ${esc(enumerar([...nombresCat, 'Primera']))}. <a href="plantel.html#inferiores">Ver las categorías ${H.icono('arrowR')}</a>`;
+      joinCats.hidden = false;
     }
 
-    /* ---- Galería ---- */
+    /* ---- Galería (inicio) ---- */
+    const carril = $('[data-albums]'), slide = $('[data-slide]');
     function albumes() {
+      if (!carril) return;
       const lista = H.ALBUMES.filter(a => st.rama === 'todos' || a.rama === 'ambas' || a.rama === st.rama);
-      $('[data-albums]').innerHTML = lista.length ? lista.map(a => `
+      carril.innerHTML = lista.length ? lista.map(a => `
         <button type="button" class="a-album" data-album="${a.id}" aria-label="Abrir el álbum ${esc(a.title)}, ${a.n} fotos">
           ${a.fotos.length ? H.foto(a.fotos[0], '') : H.arte(arteAlbum(a, 0))}
           <span class="a-rama ${a.rama}">${ramaCorta(a.rama)}</span>
@@ -261,80 +344,86 @@
             <span class="a-album-m">${H.cap(H.fmt.corto(a.date))} · ${a.n} fotos <b>Ver ${H.icono('arrowR')}</b></span>
           </span>
         </button>`).join('') : '<p class="a-empty">Pronto vas a encontrar acá las fotos de los partidos.</p>';
-      $('[data-albums]').scrollLeft = 0;
+      carril.scrollLeft = 0;
       flechas();
     }
-    $('[data-albums]').addEventListener('click', e => {
-      const b = e.target.closest('[data-album]');
-      if (b) H.album(H.ALBUMES.find(x => x.id === b.dataset.album), 'a', arteAlbum, b);
-    });
     /* Flechas del carrusel (se ven solo con mouse): avanzan de a tantos álbumes como entran en pantalla */
-    const carril = $('[data-albums]'), slide = $('[data-slide]');
-    const [atras, adelante] = slide.querySelectorAll('[data-desliza]');
+    const [atras, adelante] = slide ? slide.querySelectorAll('[data-desliza]') : [];
     function flechas() {
+      if (!carril) return;
       const max = carril.scrollWidth - carril.clientWidth;
       slide.hidden = max < 4;
       atras.disabled = carril.scrollLeft < 4;
       adelante.disabled = carril.scrollLeft > max - 4;
     }
-    slide.addEventListener('click', e => {
-      const b = e.target.closest('[data-desliza]'), [a1, a2] = carril.querySelectorAll('.a-album');
-      if (!b || !a2) return;
-      const paso = a2.offsetLeft - a1.offsetLeft;
-      const entran = Math.max(1, Math.floor((carril.clientWidth - 2 * parseFloat(getComputedStyle(carril).paddingLeft) + 12) / paso));
-      carril.scrollBy({ left: +b.dataset.desliza * entran * paso, behavior: H.reducido() ? 'auto' : 'smooth' });
-    });
-    let rafFlechas = 0;
-    carril.addEventListener('scroll', () => { if (!rafFlechas) rafFlechas = requestAnimationFrame(() => { rafFlechas = 0; flechas(); }); }, { passive: true });
-    window.addEventListener('resize', flechas);
+    if (carril) {
+      carril.addEventListener('click', e => {
+        const b = e.target.closest('[data-album]');
+        if (b) H.album(H.ALBUMES.find(x => x.id === b.dataset.album), 'a', arteAlbum, b);
+      });
+      slide.addEventListener('click', e => {
+        const b = e.target.closest('[data-desliza]'), [a1, a2] = carril.querySelectorAll('.a-album');
+        if (!b || !a2) return;
+        const paso = a2.offsetLeft - a1.offsetLeft;
+        const entran = Math.max(1, Math.floor((carril.clientWidth - 2 * parseFloat(getComputedStyle(carril).paddingLeft) + 12) / paso));
+        carril.scrollBy({ left: +b.dataset.desliza * entran * paso, behavior: H.reducido() ? 'auto' : 'smooth' });
+      });
+      let rafFlechas = 0;
+      carril.addEventListener('scroll', () => { if (!rafFlechas) rafFlechas = requestAnimationFrame(() => { rafFlechas = 0; flechas(); }); }, { passive: true });
+      window.addEventListener('resize', flechas);
+    }
 
-    /* ---- Sumate: horarios y formulario ---- */
-    const info = [['Femenino', H.ENTRENA.femenino], ['Masculino', H.ENTRENA.masculino], ['Dónde', H.ENTRENA.lugar]].filter(([, v]) => v);
-    $('[data-entrena]').innerHTML = info.map(([k, v]) => `<li><b>${k}</b><span>${esc(v)}</span></li>`).join('');
-    $('[data-entrena]').hidden = !info.length;
+    /* ---- Sumate: horarios y formulario (inicio) ---- */
+    const entrena = $('[data-entrena]');
+    if (entrena) {
+      const info = [['Femenino', H.ENTRENA.femenino], ['Masculino', H.ENTRENA.masculino], ['Dónde', H.ENTRENA.lugar]].filter(([, v]) => v);
+      entrena.innerHTML = info.map(([k, v]) => `<li><b>${k}</b><span>${esc(v)}</span></li>`).join('');
+      entrena.hidden = !info.length;
+    }
 
     const form = $('[data-form]');
-    const destino = C.whatsapp ? 'whatsapp' : C.email ? 'email' : null;
-    $('[data-form-nota]').textContent = destino === 'whatsapp' ? 'Al enviarlo se abre WhatsApp con tu mensaje listo: solo tenés que mandarlo.'
-      : destino === 'email' ? 'Al enviarlo se abre tu correo con el mensaje listo: solo tenés que mandarlo.'
-      : 'Formulario de prueba: todavía no envía datos.';
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      const d = H.datosDe(form);
-      const nombre = (d.nombre || '').split(/\s+/)[0];
-      const lineas = [`¡Hola! Quiero sumarme a ${EQ.nombre}.`, `Nombre: ${d.nombre}`, `WhatsApp: ${d.tel}`, d.email && `Email: ${d.email}`,
-        `Rama: ${d.rama}`, `Experiencia: ${d.exp}`, `¿Estudio en la universidad?: ${d.estudia}`, d.msg && `Mensaje: ${d.msg}`].filter(Boolean);
-      let txt;
-      if (destino === 'whatsapp') {
-        const url = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(lineas.join('\n'))}`;
-        const w = window.open(url, '_blank');
-        if (w) w.opener = null; else location.href = url;
-        txt = 'Se abrió WhatsApp con tu mensaje: mandalo y te respondemos para invitarte a una práctica.';
-      } else if (destino === 'email') {
-        location.href = `mailto:${C.email}?subject=${encodeURIComponent('Quiero sumarme al equipo')}&body=${encodeURIComponent(lineas.join('\n'))}`;
-        txt = 'Se abrió tu correo con el mensaje: mandalo y te respondemos para invitarte a una práctica.';
-      } else txt = 'Te escribimos por WhatsApp para invitarte a una práctica. <br><small>(Prueba: el formulario todavía no envía datos.)</small>';
-      const ok = document.createElement('div');
-      ok.className = 'a-ok';
-      ok.setAttribute('role', 'status');
-      ok.innerHTML = `<b>¡Listo${nombre ? ', ' + esc(nombre) : ''}!</b><p>${txt}</p><button type="button">Enviar otra respuesta</button>`;
-      form.hidden = true; form.after(ok);
-      ok.querySelector('button').addEventListener('click', () => { ok.remove(); form.reset(); form.hidden = false; form.querySelector('input').focus(); });
-    });
+    if (form) {
+      const destino = C.whatsapp ? 'whatsapp' : C.email ? 'email' : null;
+      $('[data-form-nota]').textContent = destino === 'whatsapp' ? 'Al enviarlo se abre WhatsApp con tu mensaje listo: solo tenés que mandarlo.'
+        : destino === 'email' ? 'Al enviarlo se abre tu correo con el mensaje listo: solo tenés que mandarlo.'
+        : 'Formulario de prueba: todavía no envía datos.';
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const d = H.datosDe(form);
+        const nombre = (d.nombre || '').split(/\s+/)[0];
+        const lineas = [`¡Hola! Quiero sumarme a ${EQ.nombre}.`, `Nombre: ${d.nombre}`, `WhatsApp: ${d.tel}`, d.email && `Email: ${d.email}`,
+          `Rama: ${d.rama}`, `Experiencia: ${d.exp}`, `¿Estudio en la universidad?: ${d.estudia}`, d.msg && `Mensaje: ${d.msg}`].filter(Boolean);
+        let txt;
+        if (destino === 'whatsapp') {
+          const url = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(lineas.join('\n'))}`;
+          const w = window.open(url, '_blank');
+          if (w) w.opener = null; else location.href = url;
+          txt = 'Se abrió WhatsApp con tu mensaje: mandalo y te respondemos para invitarte a una práctica.';
+        } else if (destino === 'email') {
+          location.href = `mailto:${C.email}?subject=${encodeURIComponent('Quiero sumarme al equipo')}&body=${encodeURIComponent(lineas.join('\n'))}`;
+          txt = 'Se abrió tu correo con el mensaje: mandalo y te respondemos para invitarte a una práctica.';
+        } else txt = 'Te escribimos por WhatsApp para invitarte a una práctica. <br><small>(Prueba: el formulario todavía no envía datos.)</small>';
+        const ok = document.createElement('div');
+        ok.className = 'a-ok';
+        ok.setAttribute('role', 'status');
+        ok.innerHTML = `<b>¡Listo${nombre ? ', ' + esc(nombre) : ''}!</b><p>${txt}</p><button type="button">Enviar otra respuesta</button>`;
+        form.hidden = true; form.after(ok);
+        ok.querySelector('button').addEventListener('click', () => { ok.remove(); form.reset(); form.hidden = false; form.querySelector('input').focus(); });
+      });
+    }
 
     /* ---- Redes del pie ---- */
-    const redes = [
-      C.instagram && `<a href="${esc(C.instagram)}" target="_blank" rel="noopener" aria-label="Instagram">${H.icono('insta')}</a>`,
+    $('[data-social]').innerHTML = [
+      redes(''),
       C.email && `<a href="mailto:${esc(C.email)}" aria-label="Email">${H.icono('mail')}</a>`,
       C.whatsapp && `<a href="https://wa.me/${C.whatsapp}" target="_blank" rel="noopener" aria-label="WhatsApp">${H.icono('chat')}</a>`,
-    ].filter(Boolean);
-    $('[data-social]').innerHTML = redes.join('');
+    ].filter(Boolean).join('');
 
-    novedades(); proximo(); calendario(); plantel(); estadisticas(); albumes();
+    novedades(); proximo(); calendario(); plantel(); categorias(); plantelCategorias(); estadisticas(); albumes();
     H.seccionInicial(site);
-    H.aparecer(site, '.a-sec-head, .a-feat, .a-news-list li, .a-team, .a-pl, .a-album, .a-join-side');
+    H.aparecer(site, '.a-sec-head, .a-feat, .a-news-list li, .a-team, .a-pl, .a-cat, .a-album, .a-join-side, .a-fin');
     /* La cuenta regresiva se actualiza sola si la página queda abierta */
-    setInterval(proximo, 60 * 1000);
+    if ($('[data-nextmatch]')) setInterval(proximo, 60 * 1000);
   }
 
   document.querySelectorAll('.site-a').forEach(init);

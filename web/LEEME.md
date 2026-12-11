@@ -1,6 +1,6 @@
 # La web del equipo · cómo usarla y actualizarla
 
-Esta carpeta es la web completa de **Universitario VM Handball**, con el estilo **Contraataque**. Se publica sola, tal cual, en **https://more2000.github.io/landing_unvm/**: no hace falta instalar ni "compilar" nada.
+Esta carpeta es la web completa de **Universitario VM Handball**, con el estilo **Contraataque**. Tiene dos páginas: el **inicio** (novedades, fixture, galería y Sumate) y el **plantel** (primera y categorías inferiores). Se publica sola, tal cual, en **https://more2000.github.io/landing_unvm/**: no hace falta instalar ni "compilar" nada.
 
 > Mientras `ejemplo: true` esté en `js/datos.js`, todo lo que se ve (nombres, rivales, resultados, noticias) es **inventado** y arriba de la página aparece el aviso "Los datos son de ejemplo".
 
@@ -8,11 +8,13 @@ Esta carpeta es la web completa de **Universitario VM Handball**, con el estilo 
 
 | Archivo | Para qué | ¿Se toca? |
 |---|---|---|
-| `js/datos.js` | **Todo el contenido**: fixture, plantel, novedades, fotos, horarios y contacto | **Sí, es el único** |
+| `js/datos.js` | **Todo el contenido**: fixture, plantel, categorías, novedades, fotos, horarios y contacto | **Sí, es el único** |
 | `fotos/` | Las fotos de los álbumes, de las novedades y del plantel | Sí, se agregan fotos |
-| `index.html` | La página | No hace falta |
-| `css/sitio.css` | El diseño: colores, letras, tamaños | Solo para cambiar el diseño |
-| `js/base.js`, `js/sitio.js` | El funcionamiento (calendario, filtros, galería, formulario) | No |
+| `index.html` | La página de inicio | No hace falta |
+| `plantel.html` | La página del plantel: primera y categorías inferiores | No hace falta |
+| `css/sitio.css` | El diseño: colores (del modo oscuro y del claro), letras, tamaños | Solo para cambiar el diseño |
+| `js/base.js`, `js/sitio.js` | El funcionamiento (calendario, filtros, galería, formulario, modo claro) | No |
+| `js/figuras.js` | Los dibujos de los jugadores, hechos a partir de los íconos que eligió el equipo | No |
 | `fuentes/` | Las tipografías, con licencia libre (SIL OFL) | No |
 | `img/escudo.png` | El escudo, con su placa blanca (arriba y en el pie) | Solo si cambia el escudo |
 | `favicon.png`, `icono-180.png` | El ícono de la pestaña y el del celular (el escudo) | Solo si cambia el escudo |
@@ -20,7 +22,7 @@ Esta carpeta es la web completa de **Universitario VM Handball**, con el estilo 
 
 ## Verla en la computadora
 
-Abrí `index.html` con doble clic. Funciona sin internet. Cada vez que cambies `js/datos.js`, guardá y recargá la página (F5).
+Abrí `index.html` con doble clic. Funciona sin internet, y el plantel se abre desde el menú. Cada vez que cambies `js/datos.js`, guardá y recargá la página (F5).
 
 En el celular se ve en **https://more2000.github.io/landing_unvm/** (ver [Publicarla](#publicarla)).
 
@@ -80,11 +82,41 @@ Va en la lista `eventos` y se ve en el calendario en azul, para las dos ramas.
 
 ### El plantel y el cuerpo técnico
 
+Se ven en su propia página, **Plantel** (`plantel.html`), separados por rama.
+
 ```js
 { numero: 7, nombre: 'Lucía', apellido: 'Fernández', posicion: 'CE', carrera: 'Sistemas' },
 ```
 
 Posiciones: `AR` arquera/o · `CE` central · `LI` lateral izquierda/o · `LD` lateral derecha/o · `EI` extremo izquierda/o · `ED` extremo derecha/o · `PI` pivote. La web escribe "Arquera" o "Arquero" según la rama. La carrera es opcional (hoy no se muestra en la página).
+
+### Las categorías inferiores
+
+```js
+categorias: [
+  { nombre: 'Mini', edades: '8 a 10 años' },
+  { nombre: 'Infantiles', edades: '11 a 12 años' },
+  { nombre: 'Menores', edades: '13 a 14 años' },
+  { nombre: 'Cadetes', edades: '15 a 16 años' },
+  { nombre: 'Juveniles', edades: '17 a 18 años' },
+],
+```
+
+- Se ven en la página del plantel, como tarjetas, en el orden de la lista. También se nombran en **Sumate** del inicio (*Hay lugar desde los 8 años: Mini, Infantiles…*): la edad más chica sale de acá.
+- `edades`: escrito como `'8 a 10 años'`, la web muestra grande **8–10**. Escrito de otra forma (`'Desde los 6'`), lo muestra tal cual.
+- Mientras una categoría no tenga plantel, su tarjeta dice "Plantel: pronto". Cuando lo tenga, se carga igual que el de primera, dentro de la categoría:
+
+```js
+{ nombre: 'Cadetes', edades: '15 a 16 años',
+  femenino: [
+    { numero: 4, nombre: 'Julieta', apellido: 'Paz', posicion: 'CE' },
+  ],
+  masculino: [
+    { numero: 9, nombre: 'Tomás', apellido: 'Vera', posicion: 'PI' },
+  ] },
+```
+
+La tarjeta pasa a decir cuántas jugadoras y jugadores hay y lleva a la lista, que aparece debajo de las tarjetas y respeta el filtro de rama.
 
 ### Nombre, escudo, contacto y horarios
 
@@ -94,9 +126,9 @@ Están al principio del archivo:
 - `equipo.corto`: el que se usa en los partidos (*Universitario VM vs Alta Gracia*).
 - `equipo.sigla`: la de la universidad (*Somos la UNVM en la cancha*, *¿Estudiás en la UNVM?*).
 - `equipo.logo`: el escudo, `img/escudo.png`. Lleva una placa blanca alrededor porque el azul del escudo no se ve sobre el fondo azul de la web. Si se deja vacío, arriba aparece una pelota.
-- `contacto`: Instagram, WhatsApp y email. `entrenamientos`: lugar, días y horarios de cada rama. Lo que quede vacío no se muestra.
+- `contacto`: Instagram, Facebook, WhatsApp y email. Instagram y Facebook aparecen arriba de todo y en el pie; WhatsApp y email, en el pie (y el formulario los usa para mandar el mensaje). `entrenamientos`: lugar, días y horarios de cada rama. Lo que quede vacío no se muestra.
 
-El nombre de la pestaña del navegador y el de la vista previa al compartir están en `index.html`, arriba de todo, porque esos no salen de `datos.js`: si cambia el nombre, cambialo también ahí.
+El nombre de la pestaña del navegador y el de la vista previa al compartir están arriba de todo en `index.html` y en `plantel.html`, porque esos no salen de `datos.js`: si cambia el nombre, cambialo también en los dos.
 
 ### Si algo no aparece
 
@@ -131,7 +163,8 @@ El número va así: `'+54 9 353 481-7360'`, con el 54 de Argentina, el 9 de los 
 
 La web ya está publicada, con el aviso "Versión de prueba" arriba de todo. Antes de compartirla como la web oficial del equipo:
 
-- [ ] Plantel, cuerpo técnico, fixture, horarios y novedades reales.
+- [ ] Plantel, cuerpo técnico, categorías, fixture, horarios y novedades reales.
+- [ ] Si los íconos de los dibujos salen de un banco de íconos (como Flaticon), poner el crédito que pida su licencia.
 - [ ] Probar el formulario desde un celular: tiene que abrir WhatsApp con el mensaje listo para el número de `contacto`.
 - [ ] Fotos con permiso, achicadas.
 - [ ] `ejemplo: false` en `js/datos.js` (saca el aviso de prueba).
@@ -148,16 +181,22 @@ La web se publica sola con **GitHub Pages** en **https://more2000.github.io/land
 
 Otras opciones, si algún día hacen falta:
 
-- **Una dirección propia** (por ejemplo `universitariovmhandball.com.ar`, se registra en NIC Argentina) se suma en **Settings → Pages → Custom domain**. Si cambia la dirección, cambiá también `og:url` y `og:image` en `index.html`, arriba de todo, para que la vista previa al compartir siga funcionando. También se puede consultar a la universidad si la publica bajo su dominio.
+- **Una dirección propia** (por ejemplo `universitariovmhandball.com.ar`, se registra en NIC Argentina) se suma en **Settings → Pages → Custom domain**. Si cambia la dirección, cambiá también `og:url` y `og:image` arriba de todo en `index.html` y en `plantel.html`, para que la vista previa al compartir siga funcionando. También se puede consultar a la universidad si la publica bajo su dominio.
 - **Netlify Drop** ([app.netlify.com/drop](https://app.netlify.com/drop)): arrastrás la carpeta `web` y te da una dirección en segundos. Para actualizar, la volvés a arrastrar.
+
+## Modo claro y modo oscuro
+
+La web es oscura (azul) salvo que la persona toque el sol, arriba a la derecha: ahí pasa a clara, con fondo blanco. Con la luna vuelve a oscura. Cada navegador se acuerda de lo que eligió, también al pasar a la página del plantel. Las tapas de los álbumes y el visor de fotos quedan oscuros en los dos modos, para que las fotos luzcan.
 
 ## Cambiar colores o letras
 
-Los colores están como variables al principio de `css/sitio.css` (`--bg` el azul de fondo, `--ac` el rojo, etc.). Hay **dos rojos** a propósito: `--ac`, el mismo rojo del escudo (`#d60e18`), para fondos con letra blanca, y `--ac-tx`, más claro, para letras rojas sobre el azul (así se leen bien).
+Los colores están como variables al principio de `css/sitio.css` (`--bg` el azul de fondo, `--ac` el rojo, etc.). Hay **dos rojos** a propósito: `--ac`, el mismo rojo del escudo (`#d60e18`), para fondos con letra blanca, y `--ac-tx`, más claro, para letras rojas sobre el azul (así se leen bien). Los del modo claro están más abajo, en el bloque `html[data-tema="claro"]`: son las mismas variables con otros valores.
 
 ## Para quien programa
 
 - Sin paso de compilación: HTML, CSS y JavaScript comunes. Celular primero; desde 820 px de ancho se arma la versión de computadora.
-- Pruebas automáticas (necesitan Node y Playwright): `node .claude/skills/web-contraataque/scripts/probar.js` desde la raíz del repositorio. Revisan el menú, los filtros, el calendario, la galería, el formulario, los enlaces, los anchos de 320 a 1920 px y que `js/datos.js` no tenga errores.
+- Dos páginas, `index.html` y `plantel.html`, con el mismo `js/sitio.js`: cada parte se arma solo si su caja está en la página. La franja de arriba, la barra, el menú y el pie están repetidos en los dos archivos: si se cambia uno, hay que cambiar el otro.
+- Los dibujos de los jugadores están en `js/figuras.js`: se vectorizaron a partir de los íconos que eligió el equipo, y `HB.arte()` (en `js/base.js`) los pinta con los colores de cada lugar. Si falta ese archivo, la web anda igual, sin dibujos.
+- Pruebas automáticas (necesitan Node y Playwright): `node .claude/skills/web-contraataque/scripts/probar.js` desde la raíz del repositorio. Revisan las dos páginas: el menú, los filtros, el calendario, la galería, las categorías, el modo claro, el formulario, los enlaces, los anchos de 320 a 1920 px y que `js/datos.js` no tenga errores.
 - La publicación la hace `.github/workflows/publicar-web.yml`: sube la carpeta `web/` tal cual a GitHub Pages. Todas las rutas de la web son relativas, así que funciona dentro de `/landing_unvm/`.
 - Las decisiones de diseño y cómo trabajar sobre la web están en [`.claude/skills/web-contraataque/SKILL.md`](../.claude/skills/web-contraataque/SKILL.md).
