@@ -10,17 +10,19 @@ window.DATOS = {
   ejemplo: true,
 
   equipo: {
-    nombre: 'Handball UNVM',                       // nombre completo (pestaña del navegador, pie, avisos)
-    sigla: 'UNVM',                                 // la palabra grande del logo y de los partidos: UNVM vs ...
+    nombre: 'Universitario VM Handball',          // nombre completo: pestaña del navegador, pie, mensajes
+    corto: 'Universitario VM',                    // en los partidos: Universitario VM vs ...
+    sigla: 'UNVM',                                // la universidad: "Somos la UNVM en la cancha"
     universidad: 'Universidad Nacional de Villa María',
     ciudad: 'Villa María',
-    foto: '',                                      // foto del plantel completo (opcional), por ejemplo 'fotos/plantel.jpg'
+    logo: 'img/escudo.png',                       // escudo con su placa blanca
+    foto: '',                                     // foto del plantel completo (opcional), por ejemplo 'fotos/plantel.jpg'
   },
 
   /* Redes y contacto. Lo que quede vacío no se muestra. */
   contacto: {
     instagram: 'https://www.instagram.com/universitariovmhandball',
-    whatsapp: '',   // número con código de país y de área, solo dígitos. Ej.: 5493534123456
+    whatsapp: '',   // con código de país (54), el 9 de celular y el código de área. Ej.: '+54 9 353 412-3456'
     email: '',
   },
 

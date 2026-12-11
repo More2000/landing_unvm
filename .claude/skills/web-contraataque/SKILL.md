@@ -1,11 +1,13 @@
 ---
 name: web-contraataque
-description: Cómo trabajar sobre la web final de Handball UNVM (carpeta web/, estilo Contraataque, el que eligió el equipo). Sistema de diseño (colores, tipografías, componentes), contenido en web/js/datos.js, comportamientos que no hay que romper y pruebas automáticas. Usala siempre que se cambie algo dentro de web/ (contenido, fotos, una sección nueva, estilos, el formulario) y antes de publicar.
+description: Cómo trabajar sobre la web final de Universitario VM Handball, el equipo de la UNVM (carpeta web/, estilo Contraataque, el que eligió el equipo). Sistema de diseño (colores, tipografías, componentes), contenido en web/js/datos.js, comportamientos que no hay que romper y pruebas automáticas. Usala siempre que se cambie algo dentro de web/ (contenido, fotos, una sección nueva, estilos, el formulario) y antes de publicar.
 ---
 
 # Web final · estilo Contraataque
 
 El equipo comparó las tres propuestas de `propuestas/` y eligió **A · Contraataque** entera ("Me encanta todo lo de contraataque"). La web real está en `web/`. Las propuestas quedan congeladas como registro: no se tocan.
+
+El nombre visible es **Universitario VM Handball** (como el Instagram, `universitariovmhandball`). En los partidos se usa el corto, **Universitario VM**; la sigla **UNVM** es la de la universidad ("Somos la UNVM en la cancha").
 
 Para la estética en general (tipografía, color, movimiento, fondos) vale además la skill `estetica-frontend`. Esta skill es lo específico de la web final.
 
@@ -27,7 +29,7 @@ Variables en `.site-a`, al principio de `css/sitio.css`:
 | `--s1`, `--s2` | `#0e1a3e`, `#15224b` | Superficies (tarjetas, celdas) |
 | `--line` | `#26356a` | Bordes |
 | `--tx`, `--soft`, `--mu` | `#f4f6fc`, `#c6cde3`, `#95a0c3` | Texto principal, secundario y apagado |
-| `--ac` | `#e3192b` | Rojo para **rellenos** con letra blanca (contraste 4,7:1) |
+| `--ac` | `#d60e18` | El rojo del escudo, para **rellenos** con letra blanca (contraste 5,3:1) |
 | `--ac-tx` | `#ff4352` | Rojo claro para **letras y trazos** sobre el azul |
 | `--ac-ink` | `#fff` | Letra sobre `--ac` |
 | `--hot` | `#5b86ff` | Azul vivo: actividades institucionales del calendario |
@@ -36,9 +38,12 @@ Variables en `.site-a`, al principio de `css/sitio.css`:
 
 - **Dos rojos, nunca al revés.** Letra blanca sobre `--ac`; letra roja sobre azul, siempre `--ac-tx`. Al pasar el mouse, los botones rojos se vuelven blancos con letra `var(--bg)`: si se toca un hover, que nunca quede letra blanca sobre blanco.
 - Rojo y azul intensos pegados vibran: separarlos con borde o con blanco.
-- Los tonos son aproximados hasta tener foto de la camiseta o el escudo: cambiar solo las variables.
+- `--ac` es el rojo medido en el escudo (`#d60e18`); el azul del escudo es `#013766`. Los azules de fondo siguen siendo más oscuros a propósito.
+- **Escudo:** sobre el fondo oscuro va **siempre con su placa blanca** (`web/img/escudo.png`): sin placa, el azul del escudo desaparece contra `--bg`. La versión sin fondo (`recursos/escudo-unvm-sin-fondo.png`) es para fondos claros (impresos, documentos). Arriba mide 38 px de alto (42 en computadora) y en el pie 54 px; si `equipo.logo` está vacío o el archivo no aparece, arriba queda la pelota (`svg.a-mark`) y en el pie nada.
 - **Letras:** Big Shoulders Display 900 (títulos, números, botones: `var(--disp)`, mayúsculas, interlineado .88) y Barlow 400/600/700 (texto, etiquetas en mayúsculas con `letter-spacing: .14em`). Son los únicos pesos cargados; un peso nuevo necesita su `.woff2` en `fuentes/` y su `@font-face`.
-- **Componentes** (prefijo `a-`): barra `a-top` con `a-switch` (rama) y `a-burger`/`a-menu`; secciones `a-sec` con encabezado `a-sec-head` (número `a-num` en recuadro rojo + `h2` gigante + bajada); botones `a-btn` / `a-btn-on` y cuadrados `a-sq`; etiquetas de rama `a-rama fem|masc|ambas`; tarjeta de partido `a-match` (fecha, torneo, título, hora y lugar, resultado `a-res w|l|e`); calendario `a-cal` / `a-d`; jugador `a-pl` con el número calado gigante; álbum `a-album` (4:5) y visor `lb lb-a`; formulario `a-form` con `a-field` y opciones `a-chip`; mensaje vacío `a-empty`; aviso de ejemplo `a-demo`.
+- **Componentes** (prefijo `a-`): barra `a-top` con el logo `a-logo` (escudo `a-mark` y nombre `a-wm` en dos renglones: la primera palabra de `equipo.nombre` grande y el resto chico), `a-switch` (rama) y `a-burger`/`a-menu`; secciones `a-sec` con encabezado `a-sec-head` (número `a-num` en recuadro rojo + `h2` gigante + bajada); botones `a-btn` / `a-btn-on` y cuadrados `a-sq`; etiquetas de rama `a-rama fem|masc|ambas`; tarjeta de partido `a-match` (fecha, torneo, título, hora y lugar, resultado `a-res w|l|e`); calendario `a-cal` / `a-d`; jugador `a-pl` con el número calado gigante; álbum `a-album` (4:5) y visor `lb lb-a`; formulario `a-form` con `a-field` y opciones `a-chip`; mensaje vacío `a-empty`; aviso de ejemplo `a-demo`.
+- **Barra en teléfonos angostos:** debajo de 400 px el interruptor se compacta y la letra del nombre se achica con el ancho (`clamp`); debajo de 340 px queda solo el escudo. El interruptor y el botón del menú nunca se achican (`flex: none`). Si cambia el nombre o se suma algo a la barra, medir de 320 a 414 px (lo prueba la sección 2b).
+- **Nombres de los equipos en los partidos:** cada equipo es un bloque (`span` en línea): si los dos no entran en un renglón, el segundo baja entero. El "vs" va siempre pegado al rival, así "Universitario VM" entra solo en su renglón. El local va primero; el resultado se escribe siempre con nuestros goles primero.
 - **Fondos con atmósfera:** luces de estadio (radiales azul arriba y rojo abajo), líneas de velocidad, grano (`var(--grano)`) y la cancha dibujada en las ilustraciones (`HB.arte`).
 - **Fotos e ilustraciones:** donde no hay foto real va un pictograma de `HB.arte` (poses `salto`, `pique`, `arquero`, `pase`, `festejo`, `grupo`). Las fotos se dibujan con `HB.foto(src, alt)` (`img.foto`, `object-fit: cover`); toda regla que afecte a `.art` en una tarjeta tiene que cubrir también `.foto`.
 
@@ -56,7 +61,8 @@ Variables en `.site-a`, al principio de `css/sitio.css`:
 - **Próximo partido:** cuenta regresiva (se actualiza cada minuto), "Hoy se juega" cuando falta menos de una hora, "Hora a confirmar" sin hora, y botón para agendar (`.ics` de 2 h, o de día completo si no hay hora).
 - **Calendario:** mes vacío con "Lo próximo: …" para saltar; tocar un día marca sus partidos y, en el celular, baja hasta ellos.
 - **Galería:** carrusel que llega a los bordes; flechas solo con mouse (`hover: hover` y `pointer: fine`), avanzan de a tantos álbumes como entran. El visor se maneja con flechas del teclado, deslizando y con Escape, y devuelve el foco al álbum.
-- **Formulario:** no guarda datos. Con `contacto.whatsapp` abre WhatsApp con el mensaje armado; si no, con `contacto.email` abre el correo; sin ninguno, es de prueba (y lo dice).
+- **Formulario:** no guarda datos. Con `contacto.whatsapp` abre WhatsApp con el mensaje armado; si no, con `contacto.email` abre el correo; sin ninguno, es de prueba (y lo dice). `leerWhatsapp` arma el número internacional: agrega el 54 y el 9 de celular si faltan, y avisa si quedó el 15 o algo raro.
+- **Portada:** "Temporada {año} · {torneo}", con el torneo del próximo partido (o del último, si ya no quedan).
 - **Cada sección tiene su mensaje vacío** ("Pronto vas a encontrar acá…"): la web tiene que verse bien con `window.DATOS = { ejemplo: false }`.
 - `ejemplo: true` muestra el aviso "Los datos son de ejemplo" y deja ilustraciones en los álbumes sin fotos; con `false`, esos álbumes no se muestran.
 
@@ -74,7 +80,7 @@ node .claude/skills/web-contraataque/scripts/probar.js
 
 - Levanta su propio servidor para `web/` (no hace falta otro). Necesita Playwright con Chromium.
 - Usa `scripts/datos-prueba.js` (copia fija de los datos de ejemplo) y la fecha fija del 10/12/2026 a las 15 h de Córdoba, así que da lo mismo aunque el equipo cambie los datos o pase el tiempo. Al final revisa los datos reales (`web/js/datos.js`) con la fecha de hoy.
-- Cubre: consola limpia, menú, rama y ancla, calendario, agendar, galería y visor, formulario (prueba, WhatsApp y email), enlaces y entrada con `#fixture` (también con letras lentas), anchos de 320 a 1920 px sin desbordes, movimiento reducido, datos con errores, sin datos, `datos.js` roto, fotos reales, más de 5 novedades, teclado, `file://` y que cada letra se pida una vez.
+- Cubre: consola limpia, escudo y nombre en la barra de 320 a 1440 px, escudo faltante, menú, rama y ancla, calendario, agendar, galería y visor, formulario (prueba, WhatsApp, números escritos de distintas formas y email), enlaces y entrada con `#fixture` (también con letras lentas), anchos de 320 a 1920 px sin desbordes, movimiento reducido, datos con errores, sin datos, `datos.js` roto, fotos reales, más de 5 novedades, teclado, `file://` y que cada letra se pida una vez.
 - Con `--capturas /ruta` guarda capturas de página completa de los datos reales (320, 390 y 1440) para mirarlas. Mirar siempre las capturas además de las pruebas: un desborde o un color mal puesto no siempre rompe una prueba.
 - Si un cambio de diseño es intencional y una prueba queda vieja, se corrige la prueba en el mismo cambio, explicando por qué.
 
@@ -84,4 +90,4 @@ Publicar o activar GitHub Pages es una acción hacia afuera: **preguntar antes**
 
 ## Pendiente del equipo
 
-Datos reales (plantel, fixture, horarios, novedades), fotos con permiso, WhatsApp o email para el formulario, escudo o foto de la camiseta para los tonos exactos, dónde publicar y si el nombre visible es "Handball UNVM" o "Universitario VM Handball" (así se llama el Instagram). El nombre y la sigla se cambian en `equipo` de `datos.js`; el `<title>` y las etiquetas `og:` de `index.html` se cambian a mano.
+Ya están: el nombre, el escudo y el WhatsApp del formulario. Faltan los datos reales (plantel y fixture por ahora son inventados a pedido del equipo: una fecha por domingo contra localidades de Córdoba), fotos con permiso, la confirmación de que se puede usar el escudo de la UNVM y dónde publicar. El nombre se cambia en `equipo` de `datos.js`; el `<title>`, las etiquetas `og:` de `index.html` y `compartir.jpg` se cambian a mano.

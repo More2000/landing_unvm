@@ -20,17 +20,19 @@ window.DATOS = {
   ejemplo: true,
 
   equipo: {
-    nombre: 'Handball UNVM',                       // nombre completo (pestaña del navegador, pie, avisos)
-    sigla: 'UNVM',                                 // la palabra grande del logo y de los partidos: UNVM vs ...
+    nombre: 'Universitario VM Handball',          // nombre completo: pestaña del navegador, pie, mensajes
+    corto: 'Universitario VM',                    // en el logo de arriba y en los partidos: Universitario VM vs ...
+    sigla: 'UNVM',                                // la universidad: "Somos la UNVM en la cancha", "¿Estudiás en la UNVM?"
     universidad: 'Universidad Nacional de Villa María',
     ciudad: 'Villa María',
-    foto: '',                                      // foto del plantel completo (opcional), por ejemplo 'fotos/plantel.jpg'
+    logo: 'img/escudo.png',                       // escudo (con su placa blanca, para el fondo oscuro)
+    foto: '',                                     // foto del plantel completo (opcional), por ejemplo 'fotos/plantel.jpg'
   },
 
   /* Redes y contacto. Lo que quede vacío no se muestra. */
   contacto: {
     instagram: 'https://www.instagram.com/universitariovmhandball',
-    whatsapp: '',   // número con código de país y de área, solo dígitos. Ej.: 5493534123456
+    whatsapp: '+54 9 353 481-7360',   // con código de país (54), el 9 de celular y el código de área, sin el 15
     email: '',
   },
 
@@ -94,45 +96,72 @@ window.DATOS = {
     ],
   },
 
-  /* Partidos. rama: 'femenino' o 'masculino' · local: true si jugamos en casa.
-     lugar: dónde se juega · fecha: número de fecha del torneo (opcional).
+  /* Partidos (por ahora inventados: una fecha cada domingo). rama: 'femenino' o 'masculino'.
+     local: true si jugamos en casa · lugar: dónde se juega · fecha: número de fecha del torneo (opcional).
      resultado: 'nuestros-de ellos', por ejemplo '27-22'. Vacío si todavía no se jugó. */
   partidos: [
-    { dia: '2026-09-05', hora: '17:00', rama: 'femenino', rival: 'UTN FRVM', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 1, resultado: '27-18' },
-    { dia: '2026-09-05', hora: '19:00', rama: 'masculino', rival: 'UTN FRVM', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 1, resultado: '25-27' },
-    { dia: '2026-09-19', hora: '16:00', rama: 'femenino', rival: 'Siglo 21', local: false, lugar: 'Córdoba', torneo: 'Liga Universitaria', fecha: 2, resultado: '23-21' },
-    { dia: '2026-09-19', hora: '18:00', rama: 'masculino', rival: 'Siglo 21', local: false, lugar: 'Córdoba', torneo: 'Liga Universitaria', fecha: 2, resultado: '28-19' },
-    { dia: '2026-09-26', hora: '17:30', rama: 'femenino', rival: 'UNC', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 3, resultado: '25-28' },
-    { dia: '2026-10-03', hora: '17:00', rama: 'femenino', rival: 'UCC', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 4, resultado: '25-22' },
-    { dia: '2026-10-03', hora: '19:00', rama: 'masculino', rival: 'UCC', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 4, resultado: '27-23' },
-    { dia: '2026-10-17', hora: '16:00', rama: 'femenino', rival: 'UBP', local: false, lugar: 'Córdoba', torneo: 'Liga Universitaria', fecha: 5, resultado: '27-20' },
-    { dia: '2026-10-17', hora: '18:00', rama: 'masculino', rival: 'UBP', local: false, lugar: 'Córdoba', torneo: 'Liga Universitaria', fecha: 5, resultado: '24-23' },
-    { dia: '2026-10-24', hora: '18:00', rama: 'masculino', rival: 'UNRC', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 6, resultado: '21-22' },
-    { dia: '2026-11-07', hora: '17:00', rama: 'femenino', rival: 'Siglo 21', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 7, resultado: '28-17' },
-    { dia: '2026-11-07', hora: '19:00', rama: 'masculino', rival: 'Siglo 21', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 7, resultado: '24-19' },
-    { dia: '2026-11-21', hora: '16:00', rama: 'femenino', rival: 'UNC', local: false, lugar: 'Córdoba', torneo: 'Liga Universitaria', fecha: 8, resultado: '21-18' },
-    { dia: '2026-11-21', hora: '18:00', rama: 'masculino', rival: 'UNC', local: false, lugar: 'Córdoba', torneo: 'Liga Universitaria', fecha: 8, resultado: '29-17' },
-    { dia: '2026-11-28', hora: '17:30', rama: 'femenino', rival: 'UTN FRVM', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 9, resultado: '20-22' },
-    { dia: '2026-12-05', hora: '17:00', rama: 'femenino', rival: 'UBP', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 10, resultado: '27-22' },
-    { dia: '2026-12-05', hora: '19:00', rama: 'masculino', rival: 'UBP', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 10, resultado: '22-18' },
-    { dia: '2026-12-19', hora: '16:00', rama: 'femenino', rival: 'UNRC', local: false, lugar: 'Río Cuarto', torneo: 'Liga Universitaria', fecha: 11, resultado: '' },
-    { dia: '2026-12-19', hora: '18:00', rama: 'masculino', rival: 'UNRC', local: false, lugar: 'Río Cuarto', torneo: 'Liga Universitaria', fecha: 11, resultado: '' },
-    { dia: '2026-12-26', hora: '18:00', rama: 'masculino', rival: 'UCC', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 12, resultado: '' },
-    { dia: '2027-01-02', hora: '17:00', rama: 'femenino', rival: 'UNC', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 13, resultado: '' },
-    { dia: '2027-01-02', hora: '19:00', rama: 'masculino', rival: 'UNC', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 13, resultado: '' },
-    { dia: '2027-01-16', hora: '16:00', rama: 'femenino', rival: 'UTN FRVM', local: false, lugar: 'Villa María', torneo: 'Liga Universitaria', fecha: 14, resultado: '' },
-    { dia: '2027-01-16', hora: '18:00', rama: 'masculino', rival: 'UTN FRVM', local: false, lugar: 'Villa María', torneo: 'Liga Universitaria', fecha: 14, resultado: '' },
-    { dia: '2027-01-23', hora: '17:30', rama: 'femenino', rival: 'Siglo 21', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 15, resultado: '' },
-    { dia: '2027-02-06', hora: '17:00', rama: 'femenino', rival: 'UNRC', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 16, resultado: '' },
-    { dia: '2027-02-06', hora: '19:00', rama: 'masculino', rival: 'UNRC', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 16, resultado: '' },
-    { dia: '2027-02-20', hora: '16:00', rama: 'femenino', rival: 'UCC', local: false, lugar: 'Córdoba', torneo: 'Liga Universitaria', fecha: 17, resultado: '' },
-    { dia: '2027-02-20', hora: '18:00', rama: 'masculino', rival: 'UCC', local: false, lugar: 'Córdoba', torneo: 'Liga Universitaria', fecha: 17, resultado: '' },
-    { dia: '2027-02-27', hora: '18:00', rama: 'masculino', rival: 'UBP', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 18, resultado: '' },
-    { dia: '2027-03-06', hora: '17:00', rama: 'femenino', rival: 'UTN FRVM', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 19, resultado: '' },
-    { dia: '2027-03-06', hora: '19:00', rama: 'masculino', rival: 'UTN FRVM', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 19, resultado: '' },
-    { dia: '2027-03-20', hora: '16:00', rama: 'femenino', rival: 'Siglo 21', local: false, lugar: 'Córdoba', torneo: 'Liga Universitaria', fecha: 20, resultado: '' },
-    { dia: '2027-03-20', hora: '18:00', rama: 'masculino', rival: 'Siglo 21', local: false, lugar: 'Córdoba', torneo: 'Liga Universitaria', fecha: 20, resultado: '' },
-    { dia: '2027-03-27', hora: '17:30', rama: 'femenino', rival: 'UNC', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 21, resultado: '' },
+    // Primera rueda
+    { dia: '2026-09-06', hora: '17:00', rama: 'femenino', rival: 'Alta Gracia', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 1, resultado: '20-22' },
+    { dia: '2026-09-06', hora: '19:00', rama: 'masculino', rival: 'Alta Gracia', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 1, resultado: '23-19' },
+    { dia: '2026-09-13', hora: '16:00', rama: 'femenino', rival: 'Río Tercero', local: false, lugar: 'Río Tercero', torneo: 'Liga Provincial', fecha: 2, resultado: '29-20' },
+    { dia: '2026-09-13', hora: '18:00', rama: 'masculino', rival: 'Río Tercero', local: false, lugar: 'Río Tercero', torneo: 'Liga Provincial', fecha: 2, resultado: '34-25' },
+    { dia: '2026-09-20', hora: '17:00', rama: 'femenino', rival: 'Bell Ville', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 3, resultado: '29-27' },
+    { dia: '2026-09-20', hora: '19:00', rama: 'masculino', rival: 'Bell Ville', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 3, resultado: '24-25' },
+    { dia: '2026-09-27', hora: '16:00', rama: 'femenino', rival: 'San Francisco', local: false, lugar: 'San Francisco', torneo: 'Liga Provincial', fecha: 4, resultado: '21-20' },
+    { dia: '2026-09-27', hora: '18:00', rama: 'masculino', rival: 'San Francisco', local: false, lugar: 'San Francisco', torneo: 'Liga Provincial', fecha: 4, resultado: '31-21' },
+    { dia: '2026-10-04', hora: '17:00', rama: 'femenino', rival: 'Río Cuarto', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 5, resultado: '23-19' },
+    { dia: '2026-10-04', hora: '19:00', rama: 'masculino', rival: 'Río Cuarto', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 5, resultado: '32-28' },
+    { dia: '2026-10-11', hora: '16:00', rama: 'femenino', rival: 'Jesús María', local: false, lugar: 'Jesús María', torneo: 'Liga Provincial', fecha: 6, resultado: '20-25' },
+    { dia: '2026-10-11', hora: '18:00', rama: 'masculino', rival: 'Jesús María', local: false, lugar: 'Jesús María', torneo: 'Liga Provincial', fecha: 6, resultado: '32-24' },
+    { dia: '2026-10-18', hora: '17:00', rama: 'femenino', rival: 'Villa Carlos Paz', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 7, resultado: '23-16' },
+    { dia: '2026-10-18', hora: '19:00', rama: 'masculino', rival: 'Villa Carlos Paz', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 7, resultado: '26-31' },
+    { dia: '2026-10-25', hora: '16:00', rama: 'femenino', rival: 'Marcos Juárez', local: false, lugar: 'Marcos Juárez', torneo: 'Liga Provincial', fecha: 8, resultado: '29-19' },
+    { dia: '2026-10-25', hora: '18:00', rama: 'masculino', rival: 'Marcos Juárez', local: false, lugar: 'Marcos Juárez', torneo: 'Liga Provincial', fecha: 8, resultado: '28-27' },
+    { dia: '2026-11-01', hora: '17:00', rama: 'femenino', rival: 'Oncativo', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 9, resultado: '22-17' },
+    { dia: '2026-11-01', hora: '19:00', rama: 'masculino', rival: 'Oncativo', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 9, resultado: '33-33' },
+    { dia: '2026-11-08', hora: '16:00', rama: 'femenino', rival: 'Oliva', local: false, lugar: 'Oliva', torneo: 'Liga Provincial', fecha: 10, resultado: '24-18' },
+    { dia: '2026-11-08', hora: '18:00', rama: 'masculino', rival: 'Oliva', local: false, lugar: 'Oliva', torneo: 'Liga Provincial', fecha: 10, resultado: '28-26' },
+    { dia: '2026-11-15', hora: '17:00', rama: 'femenino', rival: 'Hernando', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 11, resultado: '25-17' },
+    { dia: '2026-11-15', hora: '19:00', rama: 'masculino', rival: 'Hernando', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 11, resultado: '34-26' },
+    { dia: '2026-11-22', hora: '16:00', rama: 'femenino', rival: 'Arroyito', local: false, lugar: 'Arroyito', torneo: 'Liga Provincial', fecha: 12, resultado: '24-26' },
+    { dia: '2026-11-22', hora: '18:00', rama: 'masculino', rival: 'Arroyito', local: false, lugar: 'Arroyito', torneo: 'Liga Provincial', fecha: 12, resultado: '34-24' },
+    { dia: '2026-11-29', hora: '17:00', rama: 'femenino', rival: 'Cosquín', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 13, resultado: '28-16' },
+    { dia: '2026-11-29', hora: '19:00', rama: 'masculino', rival: 'Cosquín', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 13, resultado: '34-32' },
+    { dia: '2026-12-06', hora: '16:00', rama: 'femenino', rival: 'Laboulaye', local: false, lugar: 'Laboulaye', torneo: 'Liga Provincial', fecha: 14, resultado: '22-27' },
+    { dia: '2026-12-06', hora: '18:00', rama: 'masculino', rival: 'Laboulaye', local: false, lugar: 'Laboulaye', torneo: 'Liga Provincial', fecha: 14, resultado: '22-24' },
+    { dia: '2026-12-13', hora: '17:00', rama: 'femenino', rival: 'Villa Dolores', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 15, resultado: '' },
+    { dia: '2026-12-13', hora: '19:00', rama: 'masculino', rival: 'Villa Dolores', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 15, resultado: '' },
+    // Segunda rueda (se invierte la localía)
+    { dia: '2026-12-20', hora: '16:00', rama: 'femenino', rival: 'Alta Gracia', local: false, lugar: 'Alta Gracia', torneo: 'Liga Provincial', fecha: 16, resultado: '' },
+    { dia: '2026-12-20', hora: '18:00', rama: 'masculino', rival: 'Alta Gracia', local: false, lugar: 'Alta Gracia', torneo: 'Liga Provincial', fecha: 16, resultado: '' },
+    { dia: '2026-12-27', hora: '17:00', rama: 'femenino', rival: 'Río Tercero', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 17, resultado: '' },
+    { dia: '2026-12-27', hora: '19:00', rama: 'masculino', rival: 'Río Tercero', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 17, resultado: '' },
+    { dia: '2027-01-03', hora: '16:00', rama: 'femenino', rival: 'Bell Ville', local: false, lugar: 'Bell Ville', torneo: 'Liga Provincial', fecha: 18, resultado: '' },
+    { dia: '2027-01-03', hora: '18:00', rama: 'masculino', rival: 'Bell Ville', local: false, lugar: 'Bell Ville', torneo: 'Liga Provincial', fecha: 18, resultado: '' },
+    { dia: '2027-01-10', hora: '17:00', rama: 'femenino', rival: 'San Francisco', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 19, resultado: '' },
+    { dia: '2027-01-10', hora: '19:00', rama: 'masculino', rival: 'San Francisco', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 19, resultado: '' },
+    { dia: '2027-01-17', hora: '16:00', rama: 'femenino', rival: 'Río Cuarto', local: false, lugar: 'Río Cuarto', torneo: 'Liga Provincial', fecha: 20, resultado: '' },
+    { dia: '2027-01-17', hora: '18:00', rama: 'masculino', rival: 'Río Cuarto', local: false, lugar: 'Río Cuarto', torneo: 'Liga Provincial', fecha: 20, resultado: '' },
+    { dia: '2027-01-24', hora: '17:00', rama: 'femenino', rival: 'Jesús María', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 21, resultado: '' },
+    { dia: '2027-01-24', hora: '19:00', rama: 'masculino', rival: 'Jesús María', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 21, resultado: '' },
+    { dia: '2027-01-31', hora: '16:00', rama: 'femenino', rival: 'Villa Carlos Paz', local: false, lugar: 'Villa Carlos Paz', torneo: 'Liga Provincial', fecha: 22, resultado: '' },
+    { dia: '2027-01-31', hora: '18:00', rama: 'masculino', rival: 'Villa Carlos Paz', local: false, lugar: 'Villa Carlos Paz', torneo: 'Liga Provincial', fecha: 22, resultado: '' },
+    { dia: '2027-02-07', hora: '17:00', rama: 'femenino', rival: 'Marcos Juárez', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 23, resultado: '' },
+    { dia: '2027-02-07', hora: '19:00', rama: 'masculino', rival: 'Marcos Juárez', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 23, resultado: '' },
+    { dia: '2027-02-14', hora: '16:00', rama: 'femenino', rival: 'Oncativo', local: false, lugar: 'Oncativo', torneo: 'Liga Provincial', fecha: 24, resultado: '' },
+    { dia: '2027-02-14', hora: '18:00', rama: 'masculino', rival: 'Oncativo', local: false, lugar: 'Oncativo', torneo: 'Liga Provincial', fecha: 24, resultado: '' },
+    { dia: '2027-02-21', hora: '17:00', rama: 'femenino', rival: 'Oliva', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 25, resultado: '' },
+    { dia: '2027-02-21', hora: '19:00', rama: 'masculino', rival: 'Oliva', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 25, resultado: '' },
+    { dia: '2027-02-28', hora: '16:00', rama: 'femenino', rival: 'Hernando', local: false, lugar: 'Hernando', torneo: 'Liga Provincial', fecha: 26, resultado: '' },
+    { dia: '2027-02-28', hora: '18:00', rama: 'masculino', rival: 'Hernando', local: false, lugar: 'Hernando', torneo: 'Liga Provincial', fecha: 26, resultado: '' },
+    { dia: '2027-03-07', hora: '17:00', rama: 'femenino', rival: 'Arroyito', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 27, resultado: '' },
+    { dia: '2027-03-07', hora: '19:00', rama: 'masculino', rival: 'Arroyito', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 27, resultado: '' },
+    { dia: '2027-03-14', hora: '16:00', rama: 'femenino', rival: 'Cosquín', local: false, lugar: 'Cosquín', torneo: 'Liga Provincial', fecha: 28, resultado: '' },
+    { dia: '2027-03-14', hora: '18:00', rama: 'masculino', rival: 'Cosquín', local: false, lugar: 'Cosquín', torneo: 'Liga Provincial', fecha: 28, resultado: '' },
+    { dia: '2027-03-21', hora: '17:00', rama: 'femenino', rival: 'Laboulaye', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 29, resultado: '' },
+    { dia: '2027-03-21', hora: '19:00', rama: 'masculino', rival: 'Laboulaye', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Provincial', fecha: 29, resultado: '' },
+    { dia: '2027-03-28', hora: '16:00', rama: 'femenino', rival: 'Villa Dolores', local: false, lugar: 'Villa Dolores', torneo: 'Liga Provincial', fecha: 30, resultado: '' },
+    { dia: '2027-03-28', hora: '18:00', rama: 'masculino', rival: 'Villa Dolores', local: false, lugar: 'Villa Dolores', torneo: 'Liga Provincial', fecha: 30, resultado: '' },
   ],
 
   /* Otras actividades del calendario: pruebas, jornadas, reuniones. */
@@ -155,7 +184,7 @@ window.DATOS = {
     { dia: '2026-12-06', categoria: 'Institucional', titulo: 'Jornada de deporte universitario: inscripciones abiertas',
       bajada: 'Una tarde para conocer todas las disciplinas del campus. El handball tiene cancha propia con juegos para ingresantes.',
       foto: '', enlace: '' },
-    { dia: '2026-12-02', categoria: 'Partidos', titulo: 'Doble jornada en casa: la crónica del fin de semana',
+    { dia: '2026-11-30', categoria: 'Partidos', titulo: 'Doble jornada en casa: la crónica del fin de semana',
       bajada: 'Las dos ramas jugaron de local con la tribuna llena. Resultados, goleadoras y goleadores, y las mejores fotos.',
       foto: '', enlace: '' },
     { dia: '2026-11-28', categoria: 'Avisos', titulo: 'Nuevos horarios de entrenamiento para el receso',
@@ -167,15 +196,15 @@ window.DATOS = {
   ],
 
   /* Álbumes de fotos, uno por partido o actividad. rama: 'femenino', 'masculino' o 'ambas'.
-     fotos: lista de archivos dentro de fotos/, por ejemplo ['fotos/2026-12-05-ubp/01.jpg', ...].
+     fotos: lista de archivos dentro de fotos/, por ejemplo ['fotos/2026-12-06-fem-laboulaye/01.jpg', ...].
      La primera es la portada. Un álbum sin fotos muestra ilustraciones mientras ejemplo
      sea true; con ejemplo: false no aparece hasta que tenga fotos. */
   albumes: [
-    { titulo: 'Masculino vs UBP', dia: '2026-12-05', rama: 'masculino', detalle: 'Local · Fecha 10', fotos: [] },
-    { titulo: 'Femenino vs UBP', dia: '2026-12-05', rama: 'femenino', detalle: 'Local · Fecha 10', fotos: [] },
-    { titulo: 'Femenino vs UTN FRVM', dia: '2026-11-28', rama: 'femenino', detalle: 'Local · Fecha 9', fotos: [] },
-    { titulo: 'Masculino vs UNC', dia: '2026-11-21', rama: 'masculino', detalle: 'Visitante · Fecha 8', fotos: [] },
-    { titulo: 'Femenino vs UNC', dia: '2026-11-21', rama: 'femenino', detalle: 'Visitante · Fecha 8', fotos: [] },
+    { titulo: 'Masculino vs Laboulaye', dia: '2026-12-06', rama: 'masculino', detalle: 'Visitante · Fecha 14', fotos: [] },
+    { titulo: 'Femenino vs Laboulaye', dia: '2026-12-06', rama: 'femenino', detalle: 'Visitante · Fecha 14', fotos: [] },
+    { titulo: 'Femenino vs Cosquín', dia: '2026-11-29', rama: 'femenino', detalle: 'Local · Fecha 13', fotos: [] },
+    { titulo: 'Masculino vs Arroyito', dia: '2026-11-22', rama: 'masculino', detalle: 'Visitante · Fecha 12', fotos: [] },
+    { titulo: 'Femenino vs Arroyito', dia: '2026-11-22', rama: 'femenino', detalle: 'Visitante · Fecha 12', fotos: [] },
     { titulo: 'Prueba abierta', dia: '2026-11-11', rama: 'ambas', detalle: 'Convocatoria', fotos: [] },
   ],
 };

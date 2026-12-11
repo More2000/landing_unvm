@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Handball UNVM · base.js
+   Universitario VM Handball · base.js
    Lee datos.js y ofrece las utilidades de la página: fechas, íconos,
    ilustraciones, desplazamiento, visor de fotos y archivo de calendario.
    Para actualizar contenido no hace falta tocar este archivo: todo va en datos.js.
@@ -90,9 +90,23 @@
   }
   const siNo = v => v === true || /^(true|s[ií]|local)$/i.test(texto(v));
 
-  const EQUIPO = Object.assign({ nombre: 'Handball UNVM', sigla: 'UNVM', universidad: 'Universidad Nacional de Villa María', ciudad: 'Villa María', foto: '' }, D.equipo || {});
+  const EQUIPO = Object.assign({ nombre: 'Universitario VM Handball', corto: '', sigla: 'UNVM', universidad: 'Universidad Nacional de Villa María', ciudad: 'Villa María', logo: 'img/escudo.png', foto: '' }, D.equipo || {});
+  Object.keys(EQUIPO).forEach(k => { EQUIPO[k] = texto(EQUIPO[k]); });
+  EQUIPO.nombre = EQUIPO.nombre || 'Universitario VM Handball';
+  EQUIPO.sigla = EQUIPO.sigla || 'UNVM';
+  EQUIPO.corto = EQUIPO.corto || EQUIPO.sigla;
+  /* WhatsApp: el enlace necesita el número internacional. Para un celular de Argentina es
+     54, el 9 y el código de área, sin el 0 ni el 15: si falta el 54 o el 9, se agrega solo. */
+  function leerWhatsapp(v) {
+    let n = texto(v).replace(/\D/g, '');
+    if (!n) return '';
+    if (/^0?\d{10}$/.test(n)) n = '54' + n.slice(-10);
+    if (/^54(?!9)\d{10}$/.test(n)) n = '549' + n.slice(2);
+    if (!/^549\d{10}$/.test(n)) aviso('contacto.whatsapp', `revisá el número "${texto(v)}": tiene que ser como '+54 9 353 481-7360' (54, el 9 de celular y el código de área, sin el 0 ni el 15).`);
+    return n;
+  }
   const CONTACTO = Object.assign({ instagram: '', whatsapp: '', email: '' }, D.contacto || {});
-  CONTACTO.whatsapp = texto(CONTACTO.whatsapp).replace(/\D/g, '');
+  CONTACTO.whatsapp = leerWhatsapp(CONTACTO.whatsapp);
   CONTACTO.instagram = texto(CONTACTO.instagram);
   CONTACTO.email = texto(CONTACTO.email);
   const ENTRENA = Object.assign({ lugar: '', femenino: '', masculino: '', porSemana: '' }, D.entrenamientos || {});
@@ -125,10 +139,10 @@
     const local = p.local === undefined || texto(p.local) === '' ? null : siNo(p.local);
     const torneo = texto(p.torneo), fecha = texto(p.fecha);
     EVENTOS.push({
-      id: 'p' + (i + 1), type: 'partido', date, time: leerHora(p.hora, donde), rama, rival, local,
+      id: 'p' + (i + 1), type: 'partido', date, time: leerHora(p.hora, donde), rama, rival, local, torneo,
       lugar: texto(p.lugar) || (local ? texto(ENTRENA.lugar) : ''),
       comp: [torneo, fecha ? 'Fecha ' + fecha : ''].filter(Boolean).join(' · ') || 'Partido',
-      title: local === false ? `${rival} vs ${EQUIPO.sigla}` : `${EQUIPO.sigla} vs ${rival}`,
+      title: local === false ? `${rival} vs ${EQUIPO.corto}` : `${EQUIPO.corto} vs ${rival}`,
       result: leerResultado(p.resultado, donde),
     });
   });
@@ -404,7 +418,7 @@
       const fin = new Date(d); fin.setHours(h + 2, mi, 0, 0);
       cuando = [`DTSTART:${fd(d)}T${pad(h)}${pad(mi)}00`, `DTEND:${fd(fin)}T${pad(fin.getHours())}${pad(fin.getMinutes())}00`];
     } else cuando = [`DTSTART;VALUE=DATE:${fd(d)}`, `DTEND;VALUE=DATE:${fd(addDays(d, 1))}`];
-    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Handball UNVM//Web//ES', 'BEGIN:VEVENT',
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:-//${limpio(EQUIPO.nombre)}//Web//ES`, 'BEGIN:VEVENT',
       `UID:${e.id}-${dayKey(d)}@handball-unvm`, `DTSTAMP:${fd(new Date())}T${pad(new Date().getHours())}${pad(new Date().getMinutes())}00`,
       ...cuando, `SUMMARY:${limpio(titulo)}`, e.lugar ? `LOCATION:${limpio(e.lugar)}` : '', e.comp ? `DESCRIPTION:${limpio(e.comp)}` : '',
       'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n');

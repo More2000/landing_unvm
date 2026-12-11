@@ -1,9 +1,9 @@
 ---
 name: estetica-frontend
-description: Guía de estética para diseñar o cambiar la web de Handball UNVM (la web final en web/, estilo Contraataque, y las propuestas de propuestas/). Usala siempre que se cree o se modifique HTML o CSS del sitio, una sección nueva, una landing o un estilo, para no caer en el diseño genérico de IA. Cubre tipografías con carácter, una paleta con un color dominante y acentos, una entrada animada orquestada y fondos con atmósfera, más las decisiones que ya se tomaron en este proyecto.
+description: Guía de estética para diseñar o cambiar la web de Universitario VM Handball, el equipo de la UNVM (la web final en web/, estilo Contraataque, y las propuestas de propuestas/). Usala siempre que se cree o se modifique HTML o CSS del sitio, una sección nueva, una landing o un estilo, para no caer en el diseño genérico de IA. Cubre tipografías con carácter, una paleta con un color dominante y acentos, una entrada animada orquestada y fondos con atmósfera, más las decisiones que ya se tomaron en este proyecto.
 ---
 
-# Estética frontend · Handball UNVM
+# Estética frontend · Universitario VM Handball
 
 La guía original es del blog de Anthropic ([Improving frontend design through Skills](https://claude.com/blog/improving-frontend-design-through-skills)). Abajo va tal cual, y después cómo se aplica en este proyecto.
 
@@ -45,8 +45,8 @@ Interpret creatively and make unexpected choices that feel genuinely designed fo
 - B: papel claro, tinta azul marino (`--ink`) y rojo de imprenta (`--red`).
 - C: azul dominante, blanco de base y rojo de acento: rama femenina, arqueros, la pelota y lo de hoy. Lo elegido o confirmado va en azul, no en rojo, que se lee como error.
 - Rojo y azul igual de intensos, pegados, vibran: separalos con un borde o con blanco.
-- Contraste: letra blanca sobre rojo solo con rojos oscuros (`#e3192b` o más oscuro); letra roja sobre azul oscuro solo con el rojo claro.
-- Los tonos son aproximados hasta tener una foto de la camiseta o el escudo.
+- Contraste: letra blanca sobre rojo solo con rojos oscuros (el del escudo, `#d60e18`, o más oscuro); letra roja sobre azul oscuro solo con el rojo claro.
+- Los colores del escudo: rojo `#d60e18` y azul `#013766`. Sobre fondos oscuros, el escudo va con su placa blanca.
 
 **Movimiento.** Una sola entrada orquestada por propuesta, solo con CSS y `animation-delay` escalonado (ver los bloques "Entrada" de cada `design-*.css`). Usar `animation-fill-mode: backwards` para que la animación no pise los `:hover`. La regla de `prefers-reduced-motion` de `shell.css` anula duración y retrasos: no la rompas. Al hacer scroll alcanza con `HB.aparecer` (sobrio).
 

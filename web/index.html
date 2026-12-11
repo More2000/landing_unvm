@@ -3,23 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Handball UNVM · Equipo de la Universidad Nacional de Villa María</title>
+<title>Universitario VM Handball · Equipo de la Universidad Nacional de Villa María</title>
 <meta name="description" content="Handball universitario en Villa María. Femenino y masculino, de cero a federado: fixture, plantel, fotos, novedades y cómo sumarte al equipo.">
 <meta name="theme-color" content="#081230">
-<!-- Vista previa al compartir el enlace (WhatsApp, redes).
+<!-- Vista previa al compartir el enlace (WhatsApp, redes). Si cambia el nombre del equipo,
+     cambialo también acá y en <title>: estos textos no salen de datos.js.
      Cuando la web tenga su dirección definitiva, completá og:url y poné la dirección
      completa de la imagen en og:image, por ejemplo https://tu-direccion/compartir.jpg -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
-<meta property="og:site_name" content="Handball UNVM">
-<meta property="og:title" content="Handball UNVM · Somos la UNVM en la cancha">
+<meta property="og:site_name" content="Universitario VM Handball">
+<meta property="og:title" content="Universitario VM Handball · Somos la UNVM en la cancha">
 <meta property="og:description" content="Handball universitario en Villa María. Femenino y masculino, de cero a federado.">
 <meta property="og:image" content="compartir.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Somos la UNVM en la cancha: handball universitario en Villa María">
+<meta property="og:image:alt" content="Escudo y nombre de Universitario VM Handball: somos la UNVM en la cancha">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="icono-180.png">
 <script>
   /* Las dos letras principales se piden antes, solo con la web publicada
@@ -39,9 +40,9 @@
   <p class="a-demo" data-demo hidden>Versión de prueba · Los datos son de ejemplo</p>
 
   <header class="a-top">
-    <a class="a-logo" href="#inicio" aria-label="Handball UNVM, ir al inicio">
-      <i data-ic="ball" class="a-mark"></i>
-      <span class="a-wm"><b data-sigla>UNVM</b><span>Handball</span></span>
+    <a class="a-logo" href="#inicio" aria-label="Universitario VM Handball, ir al inicio">
+      <img class="a-mark" src="img/escudo.png" alt="" width="207" height="240" data-logo>
+      <span class="a-wm"><b data-wm1>Universitario</b><span data-wm2>VM Handball</span></span>
     </a>
     <nav class="a-dnav" aria-label="Secciones">
       <a href="#novedades">Novedades</a><a href="#fixture">Fixture</a><a href="#plantel">Plantel</a><a href="#galeria">Galería</a><a href="#sumate">Sumate</a>
@@ -66,7 +67,7 @@
   <main id="contenido">
     <section class="a-hero" id="inicio" data-sec="inicio">
       <div class="a-hero-art" data-art="hero" aria-hidden="true"></div>
-      <p class="a-kicker"><span class="a-pulse"></span>Temporada <span data-year></span> · Liga Universitaria</p>
+      <p class="a-kicker"><span class="a-pulse"></span><span>Temporada <span data-year></span><span data-torneo></span></span></p>
       <h1 class="a-h1"><span>Somos</span><span>la <em data-sigla>UNVM</em></span><span>en la</span><span>cancha.</span></h1>
       <p class="a-lead">Handball universitario en Villa María. Femenino y masculino, de cero a federado.</p>
       <div class="a-cta">
@@ -78,8 +79,8 @@
 
     <div class="a-marquee" aria-hidden="true">
       <div class="a-marquee-track">
-        <span data-nombre>Handball UNVM</span><span>Femenino</span><span>Masculino</span><span>Liga universitaria</span><span>Sumate</span>
-        <span data-nombre>Handball UNVM</span><span>Femenino</span><span>Masculino</span><span>Liga universitaria</span><span>Sumate</span>
+        <span data-nombre>Universitario VM Handball</span><span>Femenino</span><span>Masculino</span><span data-ciudad>Villa María</span><span>Sumate</span>
+        <span data-nombre>Universitario VM Handball</span><span>Femenino</span><span>Masculino</span><span data-ciudad>Villa María</span><span>Sumate</span>
       </div>
     </div>
 
@@ -155,10 +156,13 @@
   <footer class="a-foot">
     <p class="a-foot-big" aria-hidden="true" data-sigla>UNVM</p>
     <div class="a-foot-row">
-      <p>Equipo de Handball<br><span data-universidad>Universidad Nacional de Villa María</span></p>
+      <div class="a-foot-id">
+        <img class="a-foot-logo" src="img/escudo.png" alt="" width="207" height="240" data-logo>
+        <p>Equipo de handball de la<br><span data-universidad>Universidad Nacional de Villa María</span></p>
+      </div>
       <div class="a-social" data-social></div>
     </div>
-    <p class="a-copy">© <span data-year></span> <span data-nombre>Handball UNVM</span></p>
+    <p class="a-copy">© <span data-year></span> <span data-nombre>Universitario VM Handball</span></p>
   </footer>
 </div>
 

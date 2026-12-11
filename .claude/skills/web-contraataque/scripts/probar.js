@@ -94,7 +94,11 @@ const fueraDePantalla = page => page.evaluate(() => {
     ok(await page.isVisible('[data-demo]'), 'se ve el aviso de datos de ejemplo');
     ok((await page.textContent('[data-stats]')).replace(/\s+/g, ' ').includes('28jugadores'.replace('28', '28')), 'estadísticas: 28 jugadores', await page.textContent('[data-stats]'));
     const prox = (await page.textContent('[data-nextmatch]')).replace(/\s+/g, ' ');
-    ok(/UNRC vs UNVM/.test(prox) && /Femenino/.test(prox), 'próximo partido: UNRC vs UNVM (femenino, visitante)', prox);
+    ok(/UNRC vs Universitario VM/.test(prox) && /Femenino/.test(prox), 'próximo partido: UNRC vs Universitario VM (femenino, visitante: el local primero)', prox);
+    const marca = await page.evaluate(() => ({ img: (document.querySelector('.a-top img.a-mark') || {}).naturalWidth, pie: (document.querySelector('.a-foot-logo') || {}).naturalWidth, wm: document.querySelector('.a-wm').innerText.replace(/\s+/g, ' '), label: document.querySelector('.a-logo').getAttribute('aria-label') }));
+    ok(marca.img > 0 && marca.pie > 0, 'escudo: se carga arriba y en el pie', marca);
+    ok(/^UNIVERSITARIO VM HANDBALL$/i.test(marca.wm) && marca.label === 'Universitario VM Handball, ir al inicio', 'logo: el nombre en dos renglones y el enlace se anuncia con el nombre', marca);
+    ok(/Temporada 2026 · Liga Universitaria/.test(await page.textContent('.a-kicker')), 'portada: el torneo sale de los partidos', await page.textContent('.a-kicker'));
     ok(!(await page.isVisible('[data-slide]')), 'teléfono: sin flechas en la galería');
 
     // Menú
@@ -150,7 +154,7 @@ const fueraDePantalla = page => page.evaluate(() => {
     const [dl] = await Promise.all([page.waitForEvent('download'), page.click('[data-agendar]')]);
     const ics = fs.readFileSync(await dl.path(), 'utf8');
     ok(dl.suggestedFilename() === 'partido-2026-12-19.ics', 'agendar: nombre del archivo', dl.suggestedFilename());
-    ok(/DTSTART:20261219T160000/.test(ics) && /DTEND:20261219T180000/.test(ics) && /SUMMARY:Handball Femenino: UNRC vs UNVM/.test(ics) && /LOCATION:Río Cuarto/.test(ics), 'agendar: contenido del .ics', ics);
+    ok(/DTSTART:20261219T160000/.test(ics) && /DTEND:20261219T180000/.test(ics) && /SUMMARY:Handball Femenino: UNRC vs Universitario VM/.test(ics) && /PRODID:-\/\/Universitario VM Handball\/\//.test(ics) && /LOCATION:Río Cuarto/.test(ics), 'agendar: contenido del .ics', ics);
 
     // Galería
     const btn = await page.$('[data-album]');
@@ -210,6 +214,35 @@ const fueraDePantalla = page => page.evaluate(() => {
     const { ctx, page } = await abrir(browser, { w, h: 800, reducido: true, touch: w < 820 });
     const r = await fueraDePantalla(page);
     ok(r.sw <= w && r.malos.length === 0, `ancho ${w}: nada se sale de la pantalla`, r);
+    await ctx.close();
+  }
+
+  /* ---------- 2b. Barra de arriba: el escudo y el nombre entran sin pisarse ---------- */
+  for (const w of [320, 340, 360, 375, 390, 414, 820, 1024, 1440]) {
+    const { ctx, page } = await abrir(browser, { w, h: 700, reducido: true, touch: w < 820 });
+    const r = await page.evaluate(() => {
+      const vis = el => el && getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().width > 0;
+      const piezas = ['.a-top .a-mark', '.a-wm', '.a-dnav', '[data-switch]', '[data-burger]'].map(s => document.querySelector(s)).filter(vis);
+      const cajas = piezas.map(el => el.getBoundingClientRect());
+      const pisadas = cajas.slice(1).filter((c, i) => c.left < cajas[i].right + 4).length;
+      const wm = document.querySelector('.a-wm'), b = document.querySelector('[data-burger]');
+      return { pisadas, nombre: vis(wm), cortado: vis(wm) && [...wm.querySelectorAll('b, span')].some(x => x.scrollWidth > x.clientWidth + 1), menu: vis(b) ? Math.round(b.getBoundingClientRect().width) : null, borde: Math.round(innerWidth - cajas[cajas.length - 1].right) };
+    });
+    ok(r.pisadas === 0 && !r.cortado && r.nombre === (w >= 340) && (w >= 820 || r.menu === 40) && r.borde >= 10, `barra (${w}): ${w >= 340 ? 'escudo y nombre' : 'solo el escudo'}, sin cortes ni superposiciones`, r);
+    if (w < 820 && w >= 360) {
+      /* En el fixture, nuestro nombre nunca se parte en dos renglones */
+      const partidos = await page.$$eval('.a-match h4 > span', ss => ss.filter(s => /Universitario VM/.test(s.textContent) && s.getBoundingClientRect().height > parseFloat(getComputedStyle(s).fontSize) * 1.5).length);
+      ok(partidos === 0, `fixture (${w}): "Universitario VM" entra en un renglón`, partidos);
+    }
+    await ctx.close();
+  }
+
+  /* ---------- 2c. Sin escudo o con el archivo mal escrito: queda la pelota ---------- */
+  for (const [nombre, logo] of [['sin escudo', ''], ['escudo que no existe', 'img/no-existe.png']]) {
+    const { ctx, page, logs } = await abrir(browser, { datos: conCambios(`D.equipo.logo = '${logo}';`) });
+    const r = await page.evaluate(() => ({ pelota: !!document.querySelector('.a-top svg.a-mark'), img: document.querySelectorAll('img[data-logo]').length }));
+    ok(r.pelota && r.img === 0, `${nombre}: arriba queda la pelota y en el pie nada`, r);
+    ok(errores(logs).filter(l => !/no-existe\.png/.test(l.x) && !/Failed to load resource.*404/.test(l.x)).length === 0, `${nombre}: sin errores`, errores(logs));
     await ctx.close();
   }
 
@@ -384,9 +417,18 @@ const fueraDePantalla = page => page.evaluate(() => {
     const [[url, target]] = await page.evaluate(() => window.__abiertas);
     const txt = decodeURIComponent(url.split('?text=')[1] || '');
     ok(url.startsWith('https://wa.me/5493534123456?text=') && target === '_blank', 'WhatsApp: abre wa.me con el número', url.slice(0, 60));
-    ok(/Quiero sumarme a Handball UNVM/.test(txt) && /Nombre: Ana Gómez/.test(txt) && /Rama: Femenino/.test(txt) && /Experiencia: Juego federado/.test(txt) && /Mensaje: Juego de lateral & arquera/.test(txt), 'WhatsApp: mensaje completo', txt);
+    ok(/Quiero sumarme a Universitario VM Handball/.test(txt) && /Nombre: Ana Gómez/.test(txt) && /Rama: Femenino/.test(txt) && /Experiencia: Juego federado/.test(txt) && /Mensaje: Juego de lateral & arquera/.test(txt), 'WhatsApp: mensaje completo', txt);
     ok(/Se abrió WhatsApp/.test(await page.textContent('.a-ok')), 'WhatsApp: confirmación en la página');
     ok(errores(logs).length === 0, 'WhatsApp: sin errores', errores(logs));
+    await ctx.close();
+  }
+
+  /* ---------- 9b. Números de WhatsApp escritos de distintas formas ---------- */
+  for (const [numero, esperado, avisa] of [['+543534817360', '5493534817360', false], ['353 481-7360', '5493534817360', false], ['0353 4817360', '5493534817360', false], ['+54 9 353 481-7360', '5493534817360', false], ['353 15 481-7360', '353154817360', true]]) {
+    const { ctx, page, logs } = await abrir(browser, { datos: conCambios(`D.contacto.whatsapp = '${numero}';`) });
+    const href = await page.getAttribute('[data-social] a[aria-label="WhatsApp"]', 'href');
+    const aviso = avisos(logs).some(l => /contacto\.whatsapp/.test(l.x));
+    ok(href === 'https://wa.me/' + esperado && aviso === avisa, `WhatsApp "${numero}": ${avisa ? 'avisa en la consola que hay que revisarlo' : 'wa.me/' + esperado}`, { href, aviso });
     await ctx.close();
   }
 

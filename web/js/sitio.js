@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Handball UNVM · sitio.js — comportamiento de la página (estilo Contraataque)
+   Universitario VM Handball · sitio.js — comportamiento de la página (estilo Contraataque)
    Un interruptor general (arriba) filtra fixture, plantel y fotos por rama.
    El contenido sale de datos.js (a través de base.js).
    ========================================================================== */
@@ -15,11 +15,16 @@
     const k = i + a.seed;
     return {
       pose: i === 0 ? a.pose : POSES[k % POSES.length], seed: a.seed + i * 13, bg: FONDOS[k % FONDOS.length],
-      fg: k % 3 === 0 ? '#f4f6fc' : '#e3192b', ac: k % 3 === 0 ? '#e3192b' : '#f4f6fc', ln: 'rgba(255,255,255,.13)', speed: i % 4 === 1,
+      fg: k % 3 === 0 ? '#f4f6fc' : '#d60e18', ac: k % 3 === 0 ? '#d60e18' : '#f4f6fc', ln: 'rgba(255,255,255,.13)', speed: i % 4 === 1,
       label: `Ilustración ${i + 1} del álbum ${a.title}`,
     };
   };
   const ramaCorta = r => ({ fem: 'Fem', masc: 'Masc', ambas: 'Todos' }[r]);
+  /* Los dos equipos de un partido, uno por renglón en el teléfono (el local primero).
+     El "vs" va siempre con el rival, para que nuestro nombre entre entero en su renglón. */
+  const equipos = p => p.local === false
+    ? `<span>${esc(p.rival)} <small>vs</small></span> <span>${esc(EQ.corto)}</span>`
+    : `<span>${esc(EQ.corto)}</span> <span><small>vs</small> ${esc(p.rival)}</span>`;
   const hora = e => e.time ? `${e.time} h` : 'Hora a confirmar';
 
   function init(site) {
@@ -31,11 +36,30 @@
     site.querySelectorAll('[data-sigla]').forEach(el => { el.textContent = EQ.sigla; });
     site.querySelectorAll('[data-nombre]').forEach(el => { el.textContent = EQ.nombre; });
     site.querySelectorAll('[data-universidad]').forEach(el => { el.textContent = EQ.universidad; });
+    site.querySelectorAll('[data-ciudad]').forEach(el => { el.textContent = EQ.ciudad; });
     $('[data-demo]').hidden = !H.EJEMPLO;
 
-    $('[data-art="hero"]').innerHTML = H.arte({ pose: 'salto', seed: 4, bg: null, fg: '#17275a', ac: '#e3192b', ln: 'rgba(130,160,255,.16)', scale: 1, flip: false, tx: 0, ty: 4 });
+    /* Logo de arriba: el escudo y el nombre en dos renglones (la primera palabra grande, el resto abajo) */
+    const [wm1, ...wm2] = EQ.nombre.split(/\s+/);
+    $('[data-wm1]').textContent = wm1;
+    $('[data-wm2]').textContent = wm2.join(' ');
+    $('[data-wm2]').hidden = !wm2.length;
+    $('.a-logo').setAttribute('aria-label', `${EQ.nombre}, ir al inicio`);
+    /* Escudo: el de datos.js. Si no hay o el archivo no aparece, arriba queda una pelota y abajo nada */
+    site.querySelectorAll('[data-logo]').forEach(img => {
+      const sinEscudo = () => { if (img.classList.contains('a-mark')) img.outerHTML = H.icono('ball', 'a-mark'); else img.remove(); };
+      if (!EQ.logo) return sinEscudo();
+      img.addEventListener('error', sinEscudo, { once: true });
+      if (img.getAttribute('src') !== EQ.logo) img.src = EQ.logo;
+      else if (img.complete && !img.naturalWidth) sinEscudo();
+    });
+    /* Torneo en la portada: el del próximo partido o, si no hay, el del último */
+    const conTorneo = [H.proximoPartido('todos'), ...H.EVENTOS.filter(e => e.type === 'partido').reverse()].find(e => e && e.torneo);
+    $('[data-torneo]').textContent = conTorneo ? ' · ' + conTorneo.torneo : '';
+
+    $('[data-art="hero"]').innerHTML = H.arte({ pose: 'salto', seed: 4, bg: null, fg: '#17275a', ac: '#d60e18', ln: 'rgba(130,160,255,.16)', scale: 1, flip: false, tx: 0, ty: 4 });
     $('[data-art="team"]').innerHTML = EQ.foto ? H.foto(EQ.foto, `Plantel de ${EQ.nombre}`)
-      : H.arte({ pose: 'grupo', seed: 12, bg: ['#17285f', '#081230'], fg: '#e3192b', ac: '#f4f6fc', ln: 'rgba(255,255,255,.14)', scale: 1.08, flip: false, tx: 0, ty: 8, label: 'Ilustración del plantel festejando' });
+      : H.arte({ pose: 'grupo', seed: 12, bg: ['#17285f', '#081230'], fg: '#d60e18', ac: '#f4f6fc', ln: 'rgba(255,255,255,.14)', scale: 1.08, flip: false, tx: 0, ty: 8, label: 'Ilustración del plantel festejando' });
 
     /* Menú del teléfono */
     const burger = $('[data-burger]'), menu = $('[data-menu]');
@@ -83,8 +107,7 @@
         return;
       }
       const c = H.cuentaRegresiva(p);
-      const sig = esc(EQ.sigla), riv = esc(p.rival);
-      const eq = p.local === false ? `${riv} <small>vs</small> ${sig}` : `${sig} <small>vs</small> ${riv}`;
+      const eq = equipos(p);
       const cd = c.d === 0 && c.h === 0 ? '<span class="a-cd-hoy"><b>Hoy</b>se juega</span>'
         : `<span><b>${H.pad(c.d)}</b>${c.d === 1 ? 'día' : 'días'}</span><span><b>${H.pad(c.h)}</b>${c.h === 1 ? 'hora' : 'horas'}</span>`;
       box.innerHTML = `
@@ -112,7 +135,7 @@
       const destino = n => n.enlace ? ` href="${esc(n.enlace)}" target="_blank" rel="noopener"` : '';
       box.innerHTML = `
         <article class="a-feat">
-          <div class="a-feat-art">${arteNota(f, 0, { bg: ['#1a2c66', '#081230'], fg: '#f4f6fc', ac: '#e3192b', ln: 'rgba(255,255,255,.16)', speed: true, label: 'Ilustración de la nota: ' + f.title })}</div>
+          <div class="a-feat-art">${arteNota(f, 0, { bg: ['#1a2c66', '#081230'], fg: '#f4f6fc', ac: '#d60e18', ln: 'rgba(255,255,255,.16)', speed: true, label: 'Ilustración de la nota: ' + f.title })}</div>
           <div class="a-feat-body">
             <span class="a-tag">${esc(f.cat)}</span>
             <h3>${f.enlace ? `<a${destino(f)}>${esc(f.title)}</a>` : esc(f.title)}</h3>
@@ -150,7 +173,7 @@
       const comp = e.comp.split(' · ').reverse().join(' · ');
       return `<article class="a-match${paso ? ' past' : ''}" data-day="${H.dayKey(d)}">
         <div class="a-match-date">${H.DIA3[d.getDay()]}<b>${d.getDate()}</b>${H.MES3[d.getMonth()]}</div>
-        <div><p class="a-match-comp">${esc(comp)}</p><h4>${esc(e.title)}</h4><p class="a-match-meta"><span>${H.icono('clock')}${hora(e)}</span>${e.lugar ? `<span>${H.icono('pin')}${esc(e.lugar)}</span>` : ''}</p></div>
+        <div><p class="a-match-comp">${esc(comp)}</p><h4>${e.type === 'partido' ? equipos(e) : esc(e.title)}</h4><p class="a-match-meta"><span>${H.icono('clock')}${hora(e)}</span>${e.lugar ? `<span>${H.icono('pin')}${esc(e.lugar)}</span>` : ''}</p></div>
         <div class="a-match-side">${lado}</div>
       </article>`;
     }

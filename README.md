@@ -1,8 +1,8 @@
-# Handball UNVM · web del equipo
+# Universitario VM Handball · web del equipo
 
-La web del equipo de handball de la Universidad Nacional de Villa María. El equipo comparó tres propuestas de diseño y eligió **A · Contraataque**: la web está lista en [`web/`](web/), con datos de ejemplo hasta que se carguen los reales.
+La web de **Universitario VM Handball**, el equipo de handball de la Universidad Nacional de Villa María. El equipo comparó tres propuestas de diseño y eligió **A · Contraataque**: la web está lista en [`web/`](web/), con el escudo y el nombre del equipo, y con datos de ejemplo hasta que se carguen los reales.
 
-> Mientras la web esté en modo ejemplo, los nombres, resultados, fechas y noticias son **inventados** y las "fotos" son ilustraciones que ocupan el lugar de las reales.
+> Mientras la web esté en modo ejemplo, el plantel, los resultados y las noticias son **inventados**, y las "fotos" son ilustraciones que ocupan el lugar de las reales. El fixture también es inventado: una fecha cada domingo, desde septiembre de 2026 hasta marzo de 2027, contra localidades de Córdoba (las dos ramas juegan el mismo día).
 
 ![La web en el teléfono: inicio, fixture, plantel y Sumate](capturas/web-telefono.jpg)
 
@@ -15,7 +15,7 @@ Un interruptor arriba de todo (Todo · Fem · Masc) filtra la página entera por
 - **Fixture** (a): calendario del mes con partidos y actividades, resultados (G, P o E) y "Lo próximo" cuando un mes no tiene partidos.
 - **Plantel** (d y f): jugadoras y jugadores de cada rama, con número y posición, y el cuerpo técnico.
 - **Galería** (c): un álbum por partido, con visor de fotos (se pasa con el dedo o con las flechas).
-- **Sumate** (b): días, horarios y lugar de entrenamiento, y un formulario que llega al WhatsApp (o al correo) del equipo.
+- **Sumate** (b): días, horarios y lugar de entrenamiento, y un formulario que abre WhatsApp con el mensaje listo para el número del equipo.
 
 ![La web en la computadora](capturas/web-escritorio.jpg)
 
@@ -33,13 +33,22 @@ Falta elegir dónde. Lo más simple es GitHub Pages (gratis, porque el repositor
 
 ## Qué hace falta para publicarla
 
-- Plantel de cada rama: nombre, apellido, número y posición.
-- Fixture del año (sirve un Excel, PDF o captura), y los días, horarios y lugar de entrenamiento reales.
-- El WhatsApp o el mail del equipo, para que lleguen las inscripciones del formulario.
+Ya están el nombre (**Universitario VM Handball**, como en Instagram), el escudo y el WhatsApp del formulario. Falta:
+
+- Plantel de cada rama: nombre, apellido, número y posición (por ahora son nombres inventados).
+- Fixture real (sirve un Excel, PDF o captura), y los días, horarios y lugar de entrenamiento reales.
 - Fotos reales, ordenadas por partido, con permiso de quienes aparecen.
-- Escudo o logo, y una foto de la camiseta para ajustar los tonos exactos de rojo y azul (y saber si hay que respetar la identidad visual de la UNVM).
-- El nombre que se muestra: "Handball UNVM" o "Universitario VM Handball", como en Instagram.
+- Confirmar que se puede usar el escudo de la UNVM en la web (es de la universidad).
 - Quién va a cargar las novedades y cada cuánto.
+
+## El escudo
+
+El escudo que mandó el equipo, sin el fondo blanco, está en [`recursos/`](recursos/):
+
+- [`escudo-unvm-sin-fondo.png`](recursos/escudo-unvm-sin-fondo.png): fondo transparente, para usar sobre fondos claros (documentos, flyers, la camiseta blanca).
+- [`escudo-unvm-placa-blanca.png`](recursos/escudo-unvm-placa-blanca.png): con una placa blanca con forma de escudo alrededor, para fondos oscuros. Es la que usa la web: sin la placa, el azul del escudo no se ve sobre el azul de fondo.
+
+El rojo de la web es el mismo del escudo (`#d60e18`).
 
 ## Cómo se eligió: las tres propuestas
 
@@ -58,7 +67,7 @@ Todo funciona: los filtros Femenino/Masculino, el calendario, la galería (tocá
 
 ### Las tres
 
-Las tres usan los colores del equipo: rojo, blanco y azul. Lo que cambia es cuál manda: en A, el azul noche; en B, el papel con tinta azul; en C, el azul con blanco. Los tonos son aproximados: con una foto de la camiseta o del escudo se ajustan enseguida, porque cada propuesta los define como variables al principio de su CSS.
+Las tres usan los colores del equipo: rojo, blanco y azul. Lo que cambia es cuál manda: en A, el azul noche; en B, el papel con tinta azul; en C, el azul con blanco. Las propuestas usan tonos aproximados (son de antes del escudo); la web final ya usa el rojo del escudo.
 
 | | **A · Contraataque** (la elegida) | **B · Gaceta** | **C · Pique** |
 |---|---|---|---|
