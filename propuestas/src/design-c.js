@@ -5,12 +5,12 @@
 (function () {
   'use strict';
   const H = window.HB, esc = H.esc;
-  /* Ilustraciones: azul dominante, amarillo de acento; la pelota en coral o amarillo */
+  /* Ilustraciones con los colores del equipo: azul dominante, blanco y rojo; la pelota casi siempre roja */
   const PALETAS = [
-    { bg: ['#2f5bff', '#4d73ff'], fg: '#ffffff', ac: '#ffc83d', ln: 'rgba(255,255,255,.32)' },
-    { bg: ['#d6dfff', '#bccbff'], fg: '#12152b', ac: '#ff6b4a', ln: 'rgba(18,21,43,.2)' },
-    { bg: ['#ffc83d', '#ffb21f'], fg: '#12152b', ac: '#2f5bff', ln: 'rgba(18,21,43,.25)' },
-    { bg: ['#12152b', '#26326e'], fg: '#ffffff', ac: '#ff6b4a', ln: 'rgba(255,255,255,.2)' },
+    { bg: ['#2f5bff', '#4d73ff'], fg: '#ffffff', ac: '#ff4655', ln: 'rgba(255,255,255,.32)' },
+    { bg: ['#d6dfff', '#bccbff'], fg: '#12152b', ac: '#e3192b', ln: 'rgba(18,21,43,.2)' },
+    { bg: ['#e3192b', '#c8102e'], fg: '#ffffff', ac: '#12152b', ln: 'rgba(255,255,255,.28)' },
+    { bg: ['#12152b', '#26326e'], fg: '#ffffff', ac: '#ff4655', ln: 'rgba(255,255,255,.2)' },
   ];
   const POSES = ['salto', 'pique', 'arquero', 'pase', 'festejo', 'grupo'];
   const PROPORCIONES = ['1 / 1', '4 / 5', '3 / 4', '5 / 4', '4 / 5.4'];
@@ -25,7 +25,7 @@
     H.enlaces(site);
     site.querySelectorAll('[data-year]').forEach(el => { el.textContent = H.HOY.getFullYear(); });
     /* Portada: picando la pelota (la entrada la hace rebotar, ver design-c.css) */
-    $('[data-art="hero"]').innerHTML = H.arte({ pose: 'pique', seed: 5, bg: null, blob: '#ffc83d', blobX: 55, blobY: 52, blobR: 35, fg: '#ffffff', ac: '#ff6b4a', ln: 'rgba(255,255,255,.35)', sombra: 'rgba(18,21,43,.3)', scale: 1.02, flip: false, tx: -2, ty: 6 });
+    $('[data-art="hero"]').innerHTML = H.arte({ pose: 'pique', seed: 5, bg: null, blob: '#ffffff', blobX: 55, blobY: 52, blobR: 35, fg: '#12152b', ac: '#e3192b', ln: 'rgba(255,255,255,.35)', sombra: 'rgba(18,21,43,.3)', scale: 1.02, flip: false, tx: -2, ty: 6 });
 
     /* Barra de pestañas: marca la sección visible */
     const tabs = Array.from(site.querySelectorAll('.c-tab'));
@@ -135,9 +135,9 @@
       const r = st.rama;
       $('[data-roster]').innerHTML = `
         <div class="c-players">${H.PLANTEL[r].map(j => `
-          <div class="c-pl"><span class="c-av" style="--c: var(${j.pos === 'AR' ? '--sun' : '--sky'})">${j.nombre[0]}${j.apellido[0]}<em>${j.num}</em></span><b>${esc(j.nombre)}<br>${esc(j.apellido)}</b><span>${H.posicion(r, j.pos)}</span></div>`).join('')}
+          <div class="c-pl"><span class="c-av${j.pos === 'AR' ? ' ar' : ''}">${j.nombre[0]}${j.apellido[0]}<em>${j.num}</em></span><b>${esc(j.nombre)}<br>${esc(j.apellido)}</b><span>${H.posicion(r, j.pos)}</span></div>`).join('')}
         </div>
-        <p class="c-note"><i></i>${r === 'fem' ? 'Arqueras' : 'Arqueros'} en amarillo: como en la cancha, con otra camiseta.</p>
+        <p class="c-note"><i></i>${r === 'fem' ? 'Arqueras' : 'Arqueros'} en rojo: como en la cancha, con otra camiseta.</p>
         <div class="c-staff">${H.CUERPO_TECNICO[r].map(s => `<p><i>${s.nombre[0]}${s.apellido[0]}</i><span>${esc(s.nombre)} ${esc(s.apellido)}<small>${esc(s.rol)}</small></span></p>`).join('')}</div>`;
     }
     $('[data-roster-chips]').addEventListener('click', e => {

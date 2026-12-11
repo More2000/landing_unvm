@@ -5,13 +5,13 @@
 (function () {
   'use strict';
   const H = window.HB, esc = H.esc;
-  const FONDOS = [['#1b1e24', '#0d0e11'], ['#22252c', '#0b0c0e'], ['#16181d', '#2a2e36'], ['#0f1013', '#1e2128']];
+  const FONDOS = [['#16275e', '#081230'], ['#1c2f6e', '#0a1538'], ['#0f1c48', '#24387e'], ['#0b1638', '#1d2f70']];
   const POSES = ['salto', 'pique', 'arquero', 'pase', 'festejo', 'grupo'];
   const arteAlbum = (a, i) => {
     const k = i + a.seed;
     return {
       pose: i === 0 ? a.pose : POSES[k % POSES.length], seed: a.seed + i * 13, bg: FONDOS[k % FONDOS.length],
-      fg: k % 3 === 0 ? '#f3f3ee' : '#d4ff3a', ac: k % 3 === 0 ? '#d4ff3a' : '#f3f3ee', ln: 'rgba(255,255,255,.13)', speed: i % 4 === 1,
+      fg: k % 3 === 0 ? '#f4f6fc' : '#e3192b', ac: k % 3 === 0 ? '#e3192b' : '#f4f6fc', ln: 'rgba(255,255,255,.13)', speed: i % 4 === 1,
       label: `Foto ${i + 1} del álbum ${a.title}`,
     };
   };
@@ -23,8 +23,8 @@
     H.enlaces(site);
     site.querySelectorAll('[data-year]').forEach(el => { el.textContent = H.HOY.getFullYear(); });
 
-    $('[data-art="hero"]').innerHTML = H.arte({ pose: 'salto', seed: 4, bg: null, fg: '#1f2229', ac: '#d4ff3a', ln: 'rgba(212,255,58,.13)', scale: 1, flip: false, tx: 0, ty: 4 });
-    $('[data-art="team"]').innerHTML = H.arte({ pose: 'grupo', seed: 12, bg: ['#1d2027', '#0b0c0e'], fg: '#d4ff3a', ac: '#f3f3ee', ln: 'rgba(255,255,255,.14)', scale: 1.08, flip: false, tx: 0, ty: 8, label: 'Ilustración del plantel festejando' });
+    $('[data-art="hero"]').innerHTML = H.arte({ pose: 'salto', seed: 4, bg: null, fg: '#17275a', ac: '#e3192b', ln: 'rgba(130,160,255,.16)', scale: 1, flip: false, tx: 0, ty: 4 });
+    $('[data-art="team"]').innerHTML = H.arte({ pose: 'grupo', seed: 12, bg: ['#17285f', '#081230'], fg: '#e3192b', ac: '#f4f6fc', ln: 'rgba(255,255,255,.14)', scale: 1.08, flip: false, tx: 0, ty: 8, label: 'Ilustración del plantel festejando' });
 
     /* Menú del teléfono */
     const burger = $('[data-burger]'), menu = $('[data-menu]');
@@ -58,7 +58,7 @@
       const [f, ...resto] = H.NOTICIAS;
       $('[data-news]').innerHTML = `
         <article class="a-feat">
-          <div class="a-feat-art">${H.arte({ pose: f.pose, seed: 21, bg: ['#22262e', '#0b0c0e'], fg: '#d4ff3a', ac: '#f3f3ee', ln: 'rgba(255,255,255,.16)', speed: true, label: 'Ilustración de la nota: ' + f.title })}</div>
+          <div class="a-feat-art">${H.arte({ pose: f.pose, seed: 21, bg: ['#1a2c66', '#081230'], fg: '#f4f6fc', ac: '#e3192b', ln: 'rgba(255,255,255,.16)', speed: true, label: 'Ilustración de la nota: ' + f.title })}</div>
           <div class="a-feat-body">
             <span class="a-tag">${esc(f.cat)}</span>
             <h3>${esc(f.title)}</h3>

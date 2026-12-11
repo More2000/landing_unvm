@@ -77,9 +77,9 @@
   const NOMBRES = { A: 'Contraataque', B: 'Gaceta', C: 'Pique' };
   const FILAS = [
     { id: 'estilo', letra: '', nombre: 'Estilo visual', ayuda: 'Colores, tipografías, clima general', ops: {
-      A: ['Oscuro y deportivo', 'Negro con verde lima, títulos altos y condensados'],
-      B: ['Editorial e institucional', 'Papel, tinta y rojo, cabecera gótica de diario'],
-      C: ['Luminoso y cercano', 'Azul con acentos amarillos, letra ancha, aire de app'] } },
+      A: ['Oscuro y deportivo', 'Azul noche con rojo, títulos altos y condensados'],
+      B: ['Editorial e institucional', 'Papel, tinta azul y rojo, cabecera gótica de diario'],
+      C: ['Luminoso y cercano', 'Azul y blanco con acentos rojos, letra ancha, aire de app'] } },
     { id: 'calendario', letra: 'a', nombre: 'Calendario', ayuda: 'Fechas del mes y del año', ops: {
       A: ['Fixture', 'Grilla chica del mes + tarjetas de cada partido'],
       B: ['Grilla mensual clásica', 'Selector de mes y año, día elegido y agenda del mes'],

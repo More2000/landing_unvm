@@ -5,8 +5,8 @@
 (function () {
   'use strict';
   const H = window.HB, esc = H.esc;
-  const PAPEL = { bg: ['#e8e1d0', '#d2c8b0'], fg: '#1b1f2a', ac: '#cf3b22', ln: 'rgba(27,31,42,.22)', halftone: 'rgba(27,31,42,.32)' };
-  const TINTA = { bg: ['#1b1f2a', '#343c52'], fg: '#f3efe6', ac: '#cf3b22', ln: 'rgba(243,239,230,.2)', halftone: 'rgba(243,239,230,.16)' };
+  const PAPEL = { bg: ['#e8e1d0', '#d2c8b0'], fg: '#14234b', ac: '#c8102e', ln: 'rgba(20,35,75,.22)', halftone: 'rgba(20,35,75,.32)' };
+  const TINTA = { bg: ['#14234b', '#2b3e72'], fg: '#f3efe6', ac: '#e0283a', ln: 'rgba(243,239,230,.2)', halftone: 'rgba(243,239,230,.16)' };
   const POSES = ['salto', 'pique', 'arquero', 'pase', 'festejo', 'grupo'];
   const arteAlbum = (a, i) => ({ ...((i + a.seed) % 2 ? TINTA : PAPEL), pose: i === 0 ? a.pose : POSES[(i + a.seed) % POSES.length], seed: a.seed + i * 17, label: `Foto ${i + 1} del álbum ${a.title}` });
 

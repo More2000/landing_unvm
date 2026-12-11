@@ -17,17 +17,19 @@ Todo funciona: los filtros Femenino/Masculino, el calendario, la galería (tocá
 
 ## Las tres propuestas
 
+Las tres usan los colores del equipo: rojo, blanco y azul. Lo que cambia es cuál manda: en A, el azul noche; en B, el papel con tinta azul; en C, el azul con blanco. Los tonos son aproximados: con una foto de la camiseta o del escudo se ajustan enseguida, porque cada propuesta los define como variables al principio de su CSS.
+
 | | **A · Contraataque** | **B · Gaceta** | **C · Pique** |
 |---|---|---|---|
-| Estilo | Oscuro y deportivo: negro con verde lima, títulos altos y condensados | Editorial e institucional: papel, tinta y rojo, cabecera gótica de diario | Luminoso y cercano: azul con acentos amarillos, letra ancha, aire de app |
+| Estilo | Oscuro y deportivo: azul noche con rojo, títulos altos y condensados | Editorial e institucional: papel, tinta azul y rojo, cabecera gótica de diario | Luminoso y cercano: azul y blanco con acentos rojos, letra ancha, aire de app |
 | **a.** Calendario | Fixture: grilla chica del mes + tarjeta de cada partido | Grilla mensual clásica con selector de mes y año | Tira de días: deslizás y ves qué hay cada día |
 | **b.** Formulario para sumarse | Una sola pantalla, con opciones para tocar | Pasos + preguntas frecuentes antes del formulario | Tres pasos cortos, ideal en el celular |
 | **c.** Galería | Carrusel de álbumes, uno por partido | Álbumes en grilla, estilo revista | Muro de fotos con filtro por partido |
-| **d.** El equipo | Tarjetas con número de camiseta grande | Lista por posición, con la carrera | Avatares con iniciales (arqueras y arqueros en amarillo, como en la cancha) |
+| **d.** El equipo | Tarjetas con número de camiseta grande | Lista por posición, con la carrera | Avatares con iniciales (arqueras y arqueros en rojo, como en la cancha) |
 | **e.** Novedades | Nota destacada + lista | Portada de diario | Tarjetas deslizables con etiqueta de color |
 | **f.** Femenino / Masculino | Interruptor general arriba de todo | Pestañas en El equipo; el calendario marca F y M | Filtros en cada sección |
 | Tipografías | Big Shoulders Display + Barlow | Grenze Gotisch + Alegreya + Alegreya Sans (hechas en Argentina) | Archivo, ancha y angosta (hecha en Argentina) |
-| Fondo | Negro con brillo lima y líneas de velocidad | Papel de diario con grano | Pizarra táctica de puntos y líneas de cancha |
+| Fondo | Azul noche con luces de estadio y líneas de velocidad | Papel de diario con grano | Pizarra táctica de puntos y líneas de cancha |
 | Al abrir | La figura entra en contraataque y el título sube línea por línea | La edición sale de imprenta: filetes que se trazan y la cabecera que se entinta | La tarjeta salta, el título entra por líneas y la pelota pica |
 
 ![Calendario en las tres propuestas](propuestas/capturas/tablero-calendario.jpg)
@@ -56,7 +58,7 @@ La idea del tutorial ([Improving frontend design through Skills](https://claude.
 
 ## Qué hace falta para la versión final
 
-- Logo y colores del equipo (y si tiene que respetar la identidad visual de la UNVM).
+- Escudo o logo del equipo, y una foto de la camiseta para ajustar los tonos exactos de rojo y azul (y saber si hay que respetar la identidad visual de la UNVM).
 - Fotos reales, ordenadas por partido, con permiso de quienes aparecen.
 - Plantel de cada rama: nombre, número y posición. La carrera, solo si quieren mostrarla.
 - Fixture del año (sirve un Excel, PDF o captura).

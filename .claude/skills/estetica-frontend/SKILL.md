@@ -38,13 +38,16 @@ Interpret creatively and make unexpected choices that feel genuinely designed fo
 - Descartadas por genéricas: Inter, Roboto, Arial, las del sistema, Space Grotesk, y las de la primera versión (Fraunces, Instrument Sans, Bricolage Grotesque). La página que muestra las propuestas sigue con Fraunces + Instrument Sans a propósito, para quedar neutral.
 - Siempre con licencia libre (SIL OFL). Los `.woff2` van en `propuestas/src/fonts/` con su LICENSE y se declaran en `FUENTES` de `propuestas/build.py`; las variables llevan el rango de peso y de ancho.
 
-**Color.** Un color que domina y uno o dos acentos filosos, definidos como variables CSS en la raíz de cada propuesta (`.site-a`, `.site-b`, `.site-c`):
-- A: negro con verde lima (`--ac`) y un naranja caliente solo para alertas.
-- B: papel, tinta y rojo.
-- C: azul dominante y amarillo de acento. El coral queda solo para la rama femenina y la pelota.
+**Color.** Los colores del equipo son rojo, blanco y azul (los pidió el equipo): toda propuesta los usa y lo que cambia es cuál domina. Un color que domina y uno o dos acentos filosos, definidos como variables CSS en la raíz de cada propuesta (`.site-a`, `.site-b`, `.site-c`):
+- A: azul noche de fondo, rojo de acento y blanco para leer. Dos rojos: `--ac` para rellenos con letra blanca y `--ac-tx`, más claro, para letras y trazos sobre el azul. Los eventos institucionales van en azul vivo (`--hot`).
+- B: papel claro, tinta azul marino (`--ink`) y rojo de imprenta (`--red`).
+- C: azul dominante, blanco de base y rojo de acento: rama femenina, arqueros, la pelota y lo de hoy. Lo elegido o confirmado va en azul, no en rojo, que se lee como error.
+- Rojo y azul igual de intensos, pegados, vibran: separalos con un borde o con blanco.
+- Contraste: letra blanca sobre rojo solo con rojos oscuros (`#e3192b` o más oscuro); letra roja sobre azul oscuro solo con el rojo claro.
+- Los tonos son aproximados hasta tener una foto de la camiseta o el escudo.
 
 **Movimiento.** Una sola entrada orquestada por propuesta, solo con CSS y `animation-delay` escalonado (ver los bloques "Entrada" de cada `design-*.css`). Usar `animation-fill-mode: backwards` para que la animación no pise los `:hover`. La regla de `prefers-reduced-motion` de `shell.css` anula duración y retrasos: no la rompas. Al hacer scroll alcanza con `HB.aparecer` (sobrio).
 
-**Fondos.** Nada de colores planos: B tiene papel con grano (`var(--grano)`) y bordes tostados; C, pizarra táctica de puntos y líneas de cancha en SVG; A, brillo lima y líneas de velocidad.
+**Fondos.** Nada de colores planos: B tiene papel con grano (`var(--grano)`) y bordes tostados; C, pizarra táctica de puntos y líneas de cancha en SVG; A, luces de estadio (azul arriba, rojo abajo) y líneas de velocidad.
 
 **Antes de dar algo por terminado.** Correr `python3 propuestas/build.py` y mirar capturas en 390×844 (teléfono), 320 px (teléfono chico) y 1440×900 (computadora, con "Ver a pantalla completa"). Revisar que nada se salga de la pantalla y que no haya errores en la consola.
