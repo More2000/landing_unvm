@@ -1,0 +1,181 @@
+/* ==========================================================================
+   DATOS DEL EQUIPO
+   Es el único archivo que hay que tocar para actualizar la web: fixture,
+   plantel, novedades, fotos, horarios y contacto. El diseño se adapta solo.
+
+   Reglas para no romper nada:
+   - Los textos van entre comillas simples: 'así'. Si un texto lleva un
+     apóstrofo, escribilo así: 'Newell\'s'.
+   - Cada elemento de una lista termina con coma.
+   - Las fechas van como 'AAAA-MM-DD' (año-mes-día) y las horas como 'HH:MM'.
+   - Si algo queda mal escrito, la web muestra el resto igual y avisa en la
+     consola del navegador qué línea revisar.
+
+   TODO LO QUE HAY ACÁ ES DE EJEMPLO: nombres, rivales, resultados y noticias
+   son inventados. Reemplazalos por los reales y poné ejemplo: false.
+   ========================================================================== */
+window.DATOS = {
+  /* Mientras sea true, arriba de todo se ve el aviso "Los datos son de ejemplo" y los
+     álbumes sin fotos muestran ilustraciones. Con los datos reales cargados, poné false. */
+  ejemplo: true,
+
+  equipo: {
+    nombre: 'Handball UNVM',                       // nombre completo (pestaña del navegador, pie, avisos)
+    sigla: 'UNVM',                                 // la palabra grande del logo y de los partidos: UNVM vs ...
+    universidad: 'Universidad Nacional de Villa María',
+    ciudad: 'Villa María',
+    foto: '',                                      // foto del plantel completo (opcional), por ejemplo 'fotos/plantel.jpg'
+  },
+
+  /* Redes y contacto. Lo que quede vacío no se muestra. */
+  contacto: {
+    instagram: 'https://www.instagram.com/universitariovmhandball',
+    whatsapp: '',   // número con código de país y de área, solo dígitos. Ej.: 5493534123456
+    email: '',
+  },
+
+  /* Formulario "Sumate": si hay WhatsApp, al enviarlo se abre un mensaje armado
+     para ese número; si no hay WhatsApp pero hay email, se abre un correo.
+     Sin ninguno de los dos, el formulario es de prueba y no envía nada. */
+
+  entrenamientos: {
+    lugar: 'Gimnasio del Campus',
+    femenino: 'lunes, miércoles y viernes · 19 h',
+    masculino: 'martes, jueves y viernes · 20:30 h',
+    porSemana: 3,   // el número grande de "prácticas por semana"
+  },
+
+  /* Plantel. Posiciones: AR arquera/o · CE central · LI lateral izquierda/o
+     LD lateral derecha/o · EI extremo izquierda/o · ED extremo derecha/o · PI pivote.
+     carrera es opcional. El orden de la lista es el orden en la web. */
+  plantel: {
+    femenino: [
+      { numero: 1, nombre: 'Martina', apellido: 'Gómez', posicion: 'AR', carrera: 'Contador Público' },
+      { numero: 12, nombre: 'Rocío', apellido: 'Álvarez', posicion: 'AR', carrera: 'Comunicación' },
+      { numero: 7, nombre: 'Lucía', apellido: 'Fernández', posicion: 'CE', carrera: 'Sistemas' },
+      { numero: 10, nombre: 'Abril', apellido: 'Benítez', posicion: 'CE', carrera: 'Abogacía' },
+      { numero: 9, nombre: 'Sofía', apellido: 'Rodríguez', posicion: 'LI', carrera: 'Diseño' },
+      { numero: 5, nombre: 'Candela', apellido: 'Acosta', posicion: 'LI', carrera: 'Turismo' },
+      { numero: 11, nombre: 'Valentina', apellido: 'López', posicion: 'LD', carrera: 'Educación Física' },
+      { numero: 14, nombre: 'Delfina', apellido: 'Ruiz', posicion: 'LD', carrera: 'Enfermería' },
+      { numero: 4, nombre: 'Camila', apellido: 'Martínez', posicion: 'EI', carrera: 'Administración' },
+      { numero: 17, nombre: 'Milagros', apellido: 'Díaz', posicion: 'EI', carrera: 'Agronomía' },
+      { numero: 6, nombre: 'Julieta', apellido: 'Pérez', posicion: 'ED', carrera: 'Economía' },
+      { numero: 21, nombre: 'Florencia', apellido: 'Romero', posicion: 'ED', carrera: 'Letras' },
+      { numero: 8, nombre: 'Agustina', apellido: 'Sánchez', posicion: 'PI', carrera: 'Veterinaria' },
+      { numero: 19, nombre: 'Micaela', apellido: 'Torres', posicion: 'PI', carrera: 'Psicopedagogía' },
+    ],
+    masculino: [
+      { numero: 1, nombre: 'Tomás', apellido: 'Medina', posicion: 'AR', carrera: 'Agronomía' },
+      { numero: 16, nombre: 'Bruno', apellido: 'Sosa', posicion: 'AR', carrera: 'Economía' },
+      { numero: 10, nombre: 'Joaquín', apellido: 'Castro', posicion: 'CE', carrera: 'Letras' },
+      { numero: 23, nombre: 'Mateo', apellido: 'Quiroga', posicion: 'CE', carrera: 'Veterinaria' },
+      { numero: 9, nombre: 'Facundo', apellido: 'Herrera', posicion: 'LI', carrera: 'Psicopedagogía' },
+      { numero: 13, nombre: 'Gonzalo', apellido: 'Peralta', posicion: 'LI', carrera: 'Contador Público' },
+      { numero: 7, nombre: 'Nicolás', apellido: 'Suárez', posicion: 'LD', carrera: 'Comunicación' },
+      { numero: 18, nombre: 'Bautista', apellido: 'Luna', posicion: 'LD', carrera: 'Sistemas' },
+      { numero: 3, nombre: 'Lautaro', apellido: 'Giménez', posicion: 'EI', carrera: 'Abogacía' },
+      { numero: 22, nombre: 'Lucas', apellido: 'Ferreyra', posicion: 'EI', carrera: 'Diseño' },
+      { numero: 11, nombre: 'Matías', apellido: 'Molina', posicion: 'ED', carrera: 'Turismo' },
+      { numero: 5, nombre: 'Santiago', apellido: 'Ortiz', posicion: 'ED', carrera: 'Educación Física' },
+      { numero: 15, nombre: 'Franco', apellido: 'Ríos', posicion: 'PI', carrera: 'Enfermería' },
+      { numero: 20, nombre: 'Ignacio', apellido: 'Vega', posicion: 'PI', carrera: 'Administración' },
+    ],
+  },
+
+  cuerpoTecnico: {
+    femenino: [
+      { nombre: 'Laura Domínguez', rol: 'Entrenadora' },
+      { nombre: 'Paula Rojas', rol: 'Preparación física' },
+    ],
+    masculino: [
+      { nombre: 'Diego Cabrera', rol: 'Entrenador' },
+      { nombre: 'Paula Rojas', rol: 'Preparación física' },
+    ],
+  },
+
+  /* Partidos. rama: 'femenino' o 'masculino' · local: true si jugamos en casa.
+     lugar: dónde se juega · fecha: número de fecha del torneo (opcional).
+     resultado: 'nuestros-de ellos', por ejemplo '27-22'. Vacío si todavía no se jugó. */
+  partidos: [
+    { dia: '2026-09-05', hora: '17:00', rama: 'femenino', rival: 'UTN FRVM', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 1, resultado: '27-18' },
+    { dia: '2026-09-05', hora: '19:00', rama: 'masculino', rival: 'UTN FRVM', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 1, resultado: '25-27' },
+    { dia: '2026-09-19', hora: '16:00', rama: 'femenino', rival: 'Siglo 21', local: false, lugar: 'Córdoba', torneo: 'Liga Universitaria', fecha: 2, resultado: '23-21' },
+    { dia: '2026-09-19', hora: '18:00', rama: 'masculino', rival: 'Siglo 21', local: false, lugar: 'Córdoba', torneo: 'Liga Universitaria', fecha: 2, resultado: '28-19' },
+    { dia: '2026-09-26', hora: '17:30', rama: 'femenino', rival: 'UNC', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 3, resultado: '25-28' },
+    { dia: '2026-10-03', hora: '17:00', rama: 'femenino', rival: 'UCC', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 4, resultado: '25-22' },
+    { dia: '2026-10-03', hora: '19:00', rama: 'masculino', rival: 'UCC', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 4, resultado: '27-23' },
+    { dia: '2026-10-17', hora: '16:00', rama: 'femenino', rival: 'UBP', local: false, lugar: 'Córdoba', torneo: 'Liga Universitaria', fecha: 5, resultado: '27-20' },
+    { dia: '2026-10-17', hora: '18:00', rama: 'masculino', rival: 'UBP', local: false, lugar: 'Córdoba', torneo: 'Liga Universitaria', fecha: 5, resultado: '24-23' },
+    { dia: '2026-10-24', hora: '18:00', rama: 'masculino', rival: 'UNRC', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 6, resultado: '21-22' },
+    { dia: '2026-11-07', hora: '17:00', rama: 'femenino', rival: 'Siglo 21', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 7, resultado: '28-17' },
+    { dia: '2026-11-07', hora: '19:00', rama: 'masculino', rival: 'Siglo 21', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 7, resultado: '24-19' },
+    { dia: '2026-11-21', hora: '16:00', rama: 'femenino', rival: 'UNC', local: false, lugar: 'Córdoba', torneo: 'Liga Universitaria', fecha: 8, resultado: '21-18' },
+    { dia: '2026-11-21', hora: '18:00', rama: 'masculino', rival: 'UNC', local: false, lugar: 'Córdoba', torneo: 'Liga Universitaria', fecha: 8, resultado: '29-17' },
+    { dia: '2026-11-28', hora: '17:30', rama: 'femenino', rival: 'UTN FRVM', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 9, resultado: '20-22' },
+    { dia: '2026-12-05', hora: '17:00', rama: 'femenino', rival: 'UBP', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 10, resultado: '27-22' },
+    { dia: '2026-12-05', hora: '19:00', rama: 'masculino', rival: 'UBP', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 10, resultado: '22-18' },
+    { dia: '2026-12-19', hora: '16:00', rama: 'femenino', rival: 'UNRC', local: false, lugar: 'Río Cuarto', torneo: 'Liga Universitaria', fecha: 11, resultado: '' },
+    { dia: '2026-12-19', hora: '18:00', rama: 'masculino', rival: 'UNRC', local: false, lugar: 'Río Cuarto', torneo: 'Liga Universitaria', fecha: 11, resultado: '' },
+    { dia: '2026-12-26', hora: '18:00', rama: 'masculino', rival: 'UCC', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 12, resultado: '' },
+    { dia: '2027-01-02', hora: '17:00', rama: 'femenino', rival: 'UNC', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 13, resultado: '' },
+    { dia: '2027-01-02', hora: '19:00', rama: 'masculino', rival: 'UNC', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 13, resultado: '' },
+    { dia: '2027-01-16', hora: '16:00', rama: 'femenino', rival: 'UTN FRVM', local: false, lugar: 'Villa María', torneo: 'Liga Universitaria', fecha: 14, resultado: '' },
+    { dia: '2027-01-16', hora: '18:00', rama: 'masculino', rival: 'UTN FRVM', local: false, lugar: 'Villa María', torneo: 'Liga Universitaria', fecha: 14, resultado: '' },
+    { dia: '2027-01-23', hora: '17:30', rama: 'femenino', rival: 'Siglo 21', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 15, resultado: '' },
+    { dia: '2027-02-06', hora: '17:00', rama: 'femenino', rival: 'UNRC', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 16, resultado: '' },
+    { dia: '2027-02-06', hora: '19:00', rama: 'masculino', rival: 'UNRC', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 16, resultado: '' },
+    { dia: '2027-02-20', hora: '16:00', rama: 'femenino', rival: 'UCC', local: false, lugar: 'Córdoba', torneo: 'Liga Universitaria', fecha: 17, resultado: '' },
+    { dia: '2027-02-20', hora: '18:00', rama: 'masculino', rival: 'UCC', local: false, lugar: 'Córdoba', torneo: 'Liga Universitaria', fecha: 17, resultado: '' },
+    { dia: '2027-02-27', hora: '18:00', rama: 'masculino', rival: 'UBP', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 18, resultado: '' },
+    { dia: '2027-03-06', hora: '17:00', rama: 'femenino', rival: 'UTN FRVM', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 19, resultado: '' },
+    { dia: '2027-03-06', hora: '19:00', rama: 'masculino', rival: 'UTN FRVM', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 19, resultado: '' },
+    { dia: '2027-03-20', hora: '16:00', rama: 'femenino', rival: 'Siglo 21', local: false, lugar: 'Córdoba', torneo: 'Liga Universitaria', fecha: 20, resultado: '' },
+    { dia: '2027-03-20', hora: '18:00', rama: 'masculino', rival: 'Siglo 21', local: false, lugar: 'Córdoba', torneo: 'Liga Universitaria', fecha: 20, resultado: '' },
+    { dia: '2027-03-27', hora: '17:30', rama: 'femenino', rival: 'UNC', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 21, resultado: '' },
+  ],
+
+  /* Otras actividades del calendario: pruebas, jornadas, reuniones. */
+  eventos: [
+    { dia: '2026-09-09', hora: '19:00', titulo: 'Prueba abierta', tipo: 'Convocatoria', lugar: 'Gimnasio del Campus' },
+    { dia: '2026-10-14', hora: '18:30', titulo: 'Jornada de deporte universitario', tipo: 'Institucional', lugar: 'Gimnasio del Campus' },
+    { dia: '2026-11-11', hora: '19:00', titulo: 'Prueba abierta', tipo: 'Convocatoria', lugar: 'Gimnasio del Campus' },
+    { dia: '2026-12-09', hora: '18:30', titulo: 'Jornada de deporte universitario', tipo: 'Institucional', lugar: 'Gimnasio del Campus' },
+    { dia: '2027-01-13', hora: '19:00', titulo: 'Prueba abierta', tipo: 'Convocatoria', lugar: 'Gimnasio del Campus' },
+    { dia: '2027-02-10', hora: '18:30', titulo: 'Jornada de deporte universitario', tipo: 'Institucional', lugar: 'Gimnasio del Campus' },
+    { dia: '2027-03-10', hora: '19:00', titulo: 'Prueba abierta', tipo: 'Convocatoria', lugar: 'Gimnasio del Campus' },
+  ],
+
+  /* Novedades: la más nueva sale destacada. foto (opcional): archivo dentro de fotos/.
+     enlace (opcional): a dónde lleva al tocarla, por ejemplo el posteo de Instagram. */
+  noticias: [
+    { dia: '2026-12-09', categoria: 'Convocatoria', titulo: 'Pruebas abiertas para el plantel del año que viene',
+      bajada: 'Si estudiás en la UNVM (o estás por entrar) y querés jugar, vení a entrenar con nosotros. No hace falta experiencia.',
+      foto: '', enlace: '' },
+    { dia: '2026-12-06', categoria: 'Institucional', titulo: 'Jornada de deporte universitario: inscripciones abiertas',
+      bajada: 'Una tarde para conocer todas las disciplinas del campus. El handball tiene cancha propia con juegos para ingresantes.',
+      foto: '', enlace: '' },
+    { dia: '2026-12-02', categoria: 'Partidos', titulo: 'Doble jornada en casa: la crónica del fin de semana',
+      bajada: 'Las dos ramas jugaron de local con la tribuna llena. Resultados, goleadoras y goleadores, y las mejores fotos.',
+      foto: '', enlace: '' },
+    { dia: '2026-11-28', categoria: 'Avisos', titulo: 'Nuevos horarios de entrenamiento para el receso',
+      bajada: 'Durante el receso entrenamos dos veces por semana. Revisá el calendario antes de venir.',
+      foto: '', enlace: '' },
+    { dia: '2026-11-19', categoria: 'Institucional', titulo: 'Deporte y carrera: cómo organizarte para hacer las dos cosas',
+      bajada: 'Consejos del cuerpo técnico y de jugadoras y jugadores que ya lo hacen.',
+      foto: '', enlace: '' },
+  ],
+
+  /* Álbumes de fotos, uno por partido o actividad. rama: 'femenino', 'masculino' o 'ambas'.
+     fotos: lista de archivos dentro de fotos/, por ejemplo ['fotos/2026-12-05-ubp/01.jpg', ...].
+     La primera es la portada. Un álbum sin fotos muestra ilustraciones mientras ejemplo
+     sea true; con ejemplo: false no aparece hasta que tenga fotos. */
+  albumes: [
+    { titulo: 'Masculino vs UBP', dia: '2026-12-05', rama: 'masculino', detalle: 'Local · Fecha 10', fotos: [] },
+    { titulo: 'Femenino vs UBP', dia: '2026-12-05', rama: 'femenino', detalle: 'Local · Fecha 10', fotos: [] },
+    { titulo: 'Femenino vs UTN FRVM', dia: '2026-11-28', rama: 'femenino', detalle: 'Local · Fecha 9', fotos: [] },
+    { titulo: 'Masculino vs UNC', dia: '2026-11-21', rama: 'masculino', detalle: 'Visitante · Fecha 8', fotos: [] },
+    { titulo: 'Femenino vs UNC', dia: '2026-11-21', rama: 'femenino', detalle: 'Visitante · Fecha 8', fotos: [] },
+    { titulo: 'Prueba abierta', dia: '2026-11-11', rama: 'ambas', detalle: 'Convocatoria', fotos: [] },
+  ],
+};

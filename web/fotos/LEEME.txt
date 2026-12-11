@@ -1,0 +1,12 @@
+FOTOS DE LA WEB
+
+Poné acá las fotos, una carpeta por álbum, y después nombralas en js/datos.js.
+
+  fotos/2027-03-13-fem-unc/01.jpg   →   fotos: ['fotos/2027-03-13-fem-unc/01.jpg', ...]
+  fotos/plantel.jpg                 →   equipo: { foto: 'fotos/plantel.jpg' }
+
+- Nombres sin espacios, sin tildes ni eñes, en minúscula.
+- JPG de unos 1600 px del lado más largo y menos de 400 KB cada una.
+- Solo fotos con permiso de quienes aparecen.
+
+Más detalles en ../LEEME.md, sección "Las fotos".

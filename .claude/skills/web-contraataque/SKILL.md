@@ -1,0 +1,87 @@
+---
+name: web-contraataque
+description: Cómo trabajar sobre la web final de Handball UNVM (carpeta web/, estilo Contraataque, el que eligió el equipo). Sistema de diseño (colores, tipografías, componentes), contenido en web/js/datos.js, comportamientos que no hay que romper y pruebas automáticas. Usala siempre que se cambie algo dentro de web/ (contenido, fotos, una sección nueva, estilos, el formulario) y antes de publicar.
+---
+
+# Web final · estilo Contraataque
+
+El equipo comparó las tres propuestas de `propuestas/` y eligió **A · Contraataque** entera ("Me encanta todo lo de contraataque"). La web real está en `web/`. Las propuestas quedan congeladas como registro: no se tocan.
+
+Para la estética en general (tipografía, color, movimiento, fondos) vale además la skill `estetica-frontend`. Esta skill es lo específico de la web final.
+
+## Principios
+
+- **Sin compilación.** HTML, CSS y JS comunes: `index.html`, `css/sitio.css`, `js/datos.js`, `js/base.js`, `js/sitio.js`. Se publica la carpeta tal cual.
+- **Funciona con doble clic y sin internet** (`file://`): nada de CDN, letras de Google Fonts, analíticas ni servicios externos. Las precargas de letras se agregan por JS solo en `http(s)`, porque en `file://` fallan y ensucian la consola.
+- **El equipo edita solo `js/datos.js`**, y lo hace gente que no programa. Todo dato pasa por las funciones de `base.js` (`texto`, `lista`, `leerDia`, `leerHora`, `leerRama`, `leerResultado`). Un dato mal escrito no rompe la página: se omite o se completa con algo razonable y se avisa con `aviso(donde, mensaje)`, que sale en la consola como "Revisá datos.js:" con el renglón. Si `datos.js` no se puede leer, `console.error` lo explica en castellano.
+- **Celular primero** (390 px). Desde 820 px, versión de computadora con `@media (min-width: 820px)`. No usar container queries: la ventana es la que hace scroll.
+- **Textos en castellano rioplatense** (voseo: "Sumate", "Mirá", "Revisá").
+
+## Sistema de diseño
+
+Variables en `.site-a`, al principio de `css/sitio.css`:
+
+| Variable | Valor | Uso |
+|---|---|---|
+| `--bg` | `#081230` | Azul noche de fondo |
+| `--s1`, `--s2` | `#0e1a3e`, `#15224b` | Superficies (tarjetas, celdas) |
+| `--line` | `#26356a` | Bordes |
+| `--tx`, `--soft`, `--mu` | `#f4f6fc`, `#c6cde3`, `#95a0c3` | Texto principal, secundario y apagado |
+| `--ac` | `#e3192b` | Rojo para **rellenos** con letra blanca (contraste 4,7:1) |
+| `--ac-tx` | `#ff4352` | Rojo claro para **letras y trazos** sobre el azul |
+| `--ac-ink` | `#fff` | Letra sobre `--ac` |
+| `--hot` | `#5b86ff` | Azul vivo: actividades institucionales del calendario |
+| `--sticky-h` | `58px` | Alto de la barra fija (las secciones se ubican debajo) |
+| `--pad` | `20px` / `max(40px, (100vw − 1160px) / 2)` | Margen lateral; en computadora deja 1160 px de contenido |
+
+- **Dos rojos, nunca al revés.** Letra blanca sobre `--ac`; letra roja sobre azul, siempre `--ac-tx`. Al pasar el mouse, los botones rojos se vuelven blancos con letra `var(--bg)`: si se toca un hover, que nunca quede letra blanca sobre blanco.
+- Rojo y azul intensos pegados vibran: separarlos con borde o con blanco.
+- Los tonos son aproximados hasta tener foto de la camiseta o el escudo: cambiar solo las variables.
+- **Letras:** Big Shoulders Display 900 (títulos, números, botones: `var(--disp)`, mayúsculas, interlineado .88) y Barlow 400/600/700 (texto, etiquetas en mayúsculas con `letter-spacing: .14em`). Son los únicos pesos cargados; un peso nuevo necesita su `.woff2` en `fuentes/` y su `@font-face`.
+- **Componentes** (prefijo `a-`): barra `a-top` con `a-switch` (rama) y `a-burger`/`a-menu`; secciones `a-sec` con encabezado `a-sec-head` (número `a-num` en recuadro rojo + `h2` gigante + bajada); botones `a-btn` / `a-btn-on` y cuadrados `a-sq`; etiquetas de rama `a-rama fem|masc|ambas`; tarjeta de partido `a-match` (fecha, torneo, título, hora y lugar, resultado `a-res w|l|e`); calendario `a-cal` / `a-d`; jugador `a-pl` con el número calado gigante; álbum `a-album` (4:5) y visor `lb lb-a`; formulario `a-form` con `a-field` y opciones `a-chip`; mensaje vacío `a-empty`; aviso de ejemplo `a-demo`.
+- **Fondos con atmósfera:** luces de estadio (radiales azul arriba y rojo abajo), líneas de velocidad, grano (`var(--grano)`) y la cancha dibujada en las ilustraciones (`HB.arte`).
+- **Fotos e ilustraciones:** donde no hay foto real va un pictograma de `HB.arte` (poses `salto`, `pique`, `arquero`, `pase`, `festejo`, `grupo`). Las fotos se dibujan con `HB.foto(src, alt)` (`img.foto`, `object-fit: cover`); toda regla que afecte a `.art` en una tarjeta tiene que cubrir también `.foto`.
+
+## Movimiento
+
+- Una sola entrada orquestada al abrir (el título del inicio sube línea por línea, la figura entra en contraataque), solo con CSS y `animation-delay`.
+- Al hacer scroll, `HB.aparecer` agrega `.rv` → `.in` (sube y aparece). No esconde lo que ya está a la vista.
+- `prefers-reduced-motion: reduce` anula animaciones y transiciones (bloque al final del CSS) y `HB.aparecer` no se activa. No sumar animaciones sueltas.
+
+## Comportamientos que no hay que romper
+
+- **Rama** (Todo / Fem / Masc): el interruptor de arriba y el del plantel están sincronizados y filtran próximo partido, fixture, plantel y galería. Al filtrar, la página no salta: queda fija la sección que se está mirando (o el selector del plantel si se tocó ese), y si esa sección quedó más corta y ya no se ve, se vuelve a su principio.
+- **Enlaces internos** (`#fixture`, etc.): desplazamiento suave, la sección queda justo debajo de la barra y la dirección se actualiza para compartir. Al entrar con `#seccion`, se vuelve a ubicar cuando terminan de cargar las letras, salvo que la persona ya haya movido la página (Safari no lo corrige solo).
+- **Menú del celular:** se cierra al tocar un enlace, al tocar afuera y con Escape (el foco vuelve al botón).
+- **Próximo partido:** cuenta regresiva (se actualiza cada minuto), "Hoy se juega" cuando falta menos de una hora, "Hora a confirmar" sin hora, y botón para agendar (`.ics` de 2 h, o de día completo si no hay hora).
+- **Calendario:** mes vacío con "Lo próximo: …" para saltar; tocar un día marca sus partidos y, en el celular, baja hasta ellos.
+- **Galería:** carrusel que llega a los bordes; flechas solo con mouse (`hover: hover` y `pointer: fine`), avanzan de a tantos álbumes como entran. El visor se maneja con flechas del teclado, deslizando y con Escape, y devuelve el foco al álbum.
+- **Formulario:** no guarda datos. Con `contacto.whatsapp` abre WhatsApp con el mensaje armado; si no, con `contacto.email` abre el correo; sin ninguno, es de prueba (y lo dice).
+- **Cada sección tiene su mensaje vacío** ("Pronto vas a encontrar acá…"): la web tiene que verse bien con `window.DATOS = { ejemplo: false }`.
+- `ejemplo: true` muestra el aviso "Los datos son de ejemplo" y deja ilustraciones en los álbumes sin fotos; con `false`, esos álbumes no se muestran.
+
+## Agregar o cambiar un dato
+
+1. Leerlo en `base.js` con `texto()`/`lista()` y validarlo con `aviso()` si puede venir mal escrito.
+2. Documentarlo en el comentario de `js/datos.js` y en `web/LEEME.md` (con un ejemplo para copiar).
+3. Sumarlo a `scripts/datos-prueba.js` y a una prueba de `scripts/probar.js`.
+
+## Pruebas: siempre antes de dar algo por terminado
+
+```bash
+node .claude/skills/web-contraataque/scripts/probar.js
+```
+
+- Levanta su propio servidor para `web/` (no hace falta otro). Necesita Playwright con Chromium.
+- Usa `scripts/datos-prueba.js` (copia fija de los datos de ejemplo) y la fecha fija del 10/12/2026 a las 15 h de Córdoba, así que da lo mismo aunque el equipo cambie los datos o pase el tiempo. Al final revisa los datos reales (`web/js/datos.js`) con la fecha de hoy.
+- Cubre: consola limpia, menú, rama y ancla, calendario, agendar, galería y visor, formulario (prueba, WhatsApp y email), enlaces y entrada con `#fixture` (también con letras lentas), anchos de 320 a 1920 px sin desbordes, movimiento reducido, datos con errores, sin datos, `datos.js` roto, fotos reales, más de 5 novedades, teclado, `file://` y que cada letra se pida una vez.
+- Con `--capturas /ruta` guarda capturas de página completa de los datos reales (320, 390 y 1440) para mirarlas. Mirar siempre las capturas además de las pruebas: un desborde o un color mal puesto no siempre rompe una prueba.
+- Si un cambio de diseño es intencional y una prueba queda vieja, se corrige la prueba en el mismo cambio, explicando por qué.
+
+## Publicar
+
+Publicar o activar GitHub Pages es una acción hacia afuera: **preguntar antes**. Las opciones (GitHub Pages con un flujo de Actions que publique `web/`, Netlify Drop, dominio propio) y la lista de control previa están en `web/LEEME.md`. Con la dirección definitiva, completar `og:url` y poner `og:image` con la dirección completa.
+
+## Pendiente del equipo
+
+Datos reales (plantel, fixture, horarios, novedades), fotos con permiso, WhatsApp o email para el formulario, escudo o foto de la camiseta para los tonos exactos, dónde publicar y si el nombre visible es "Handball UNVM" o "Universitario VM Handball" (así se llama el Instagram). El nombre y la sigla se cambian en `equipo` de `datos.js`; el `<title>` y las etiquetas `og:` de `index.html` se cambian a mano.

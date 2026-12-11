@@ -1,0 +1,144 @@
+# La web del equipo · cómo usarla y actualizarla
+
+Esta carpeta es la web completa de Handball UNVM, con el estilo **Contraataque**. Para publicarla se sube esta carpeta tal cual: no hace falta instalar nada ni "compilar" nada.
+
+> Mientras `ejemplo: true` esté en `js/datos.js`, todo lo que se ve (nombres, rivales, resultados, noticias) es **inventado** y arriba de la página aparece el aviso "Los datos son de ejemplo".
+
+## Qué hay en la carpeta
+
+| Archivo | Para qué | ¿Se toca? |
+|---|---|---|
+| `js/datos.js` | **Todo el contenido**: fixture, plantel, novedades, fotos, horarios y contacto | **Sí, es el único** |
+| `fotos/` | Las fotos de los álbumes, de las novedades y del plantel | Sí, se agregan fotos |
+| `index.html` | La página | No hace falta |
+| `css/sitio.css` | El diseño: colores, letras, tamaños | Solo para cambiar el diseño |
+| `js/base.js`, `js/sitio.js` | El funcionamiento (calendario, filtros, galería, formulario) | No |
+| `fuentes/` | Las tipografías, con licencia libre (SIL OFL) | No |
+| `favicon.svg`, `icono-180.png` | El ícono de la pestaña y el del celular | Cuando haya escudo |
+| `compartir.jpg` | La imagen que aparece al mandar el enlace por WhatsApp o redes | Opcional |
+
+## Verla en la computadora
+
+Abrí `index.html` con doble clic. Funciona sin internet. Cada vez que cambies `js/datos.js`, guardá y recargá la página (F5).
+
+En el celular se ve una vez publicada (ver [Publicarla](#publicarla)).
+
+## Actualizar el contenido: `js/datos.js`
+
+Abrilo con un editor de texto: el Bloc de notas sirve, pero conviene uno que pinte el código, como [Visual Studio Code](https://code.visualstudio.com/) (gratis). **No uses Word**, porque cambia las comillas y rompe el archivo.
+
+Reglas para no romper nada:
+
+- Los textos van entre comillas simples: `'Gimnasio del Campus'`. Si un texto lleva apóstrofo, escribilo con barra: `'Newell\'s'`.
+- Cada elemento de una lista va entre llaves `{ … }` y termina con coma.
+- Las fechas van como año-mes-día: `'2027-03-13'`. Las horas, como `'17:00'` (también se entiende `'17'` o `'17.30'`).
+- Lo opcional se puede dejar vacío (`''`) o borrar.
+- El orden de las listas no importa (la web ordena sola por fecha), salvo en el plantel, que se muestra en el orden en que lo escribas.
+
+### Un partido
+
+```js
+{ dia: '2027-03-13', hora: '17:00', rama: 'femenino', rival: 'UNC', local: true, lugar: 'Gimnasio del Campus', torneo: 'Liga Universitaria', fecha: 1, resultado: '' },
+```
+
+- `rama`: `'femenino'` o `'masculino'`.
+- `local`: `true` si jugamos en casa, `false` si somos visitantes. Cambia el orden del título (UNVM vs UNC, o UNC vs UNVM).
+- `fecha`: el número de fecha del torneo (opcional).
+- `resultado`: vacío hasta que se juegue. Después, **primero nuestros goles**: `'27-22'`. La web marca sola G (ganado), P (perdido) o E (empate).
+- Sin hora, dice "Hora a confirmar". El partido más cercano aparece arriba de todo, con la cuenta regresiva y un botón para agendarlo en el calendario del celular.
+
+### Otra actividad (prueba abierta, jornada, reunión)
+
+```js
+{ dia: '2027-03-10', hora: '19:00', titulo: 'Prueba abierta', tipo: 'Convocatoria', lugar: 'Gimnasio del Campus' },
+```
+
+Va en la lista `eventos` y se ve en el calendario en azul, para las dos ramas.
+
+### Una novedad
+
+```js
+{ dia: '2027-03-14', categoria: 'Partidos', titulo: 'Ganamos el clásico en casa',
+  bajada: 'Una o dos oraciones que cuenten la nota.', foto: 'fotos/2027-03-13-fem-unc/01.jpg', enlace: 'https://www.instagram.com/p/…' },
+```
+
+- La más nueva sale destacada, con foto grande (si no hay foto, va una ilustración). Debajo se ven las cuatro siguientes; si hay más, aparece un botón "Ver todas las novedades".
+- `enlace` (opcional): a dónde lleva al tocarla, por ejemplo el posteo de Instagram.
+
+### Un álbum de fotos
+
+```js
+{ titulo: 'Femenino vs UNC', dia: '2027-03-13', rama: 'femenino', detalle: 'Local · Fecha 1',
+  fotos: ['fotos/2027-03-13-fem-unc/01.jpg', 'fotos/2027-03-13-fem-unc/02.jpg', 'fotos/2027-03-13-fem-unc/03.jpg'] },
+```
+
+- `rama`: `'femenino'`, `'masculino'` o `'ambas'`.
+- La primera foto es la portada. Con `ejemplo: false`, los álbumes sin fotos no se muestran.
+
+### El plantel y el cuerpo técnico
+
+```js
+{ numero: 7, nombre: 'Lucía', apellido: 'Fernández', posicion: 'CE', carrera: 'Sistemas' },
+```
+
+Posiciones: `AR` arquera/o · `CE` central · `LI` lateral izquierda/o · `LD` lateral derecha/o · `EI` extremo izquierda/o · `ED` extremo derecha/o · `PI` pivote. La web escribe "Arquera" o "Arquero" según la rama. La carrera es opcional (hoy no se muestra en la página).
+
+### Horarios, contacto y nombre
+
+Al principio del archivo están `equipo` (nombre, sigla, universidad y foto del plantel), `contacto` (Instagram, WhatsApp y email) y `entrenamientos` (lugar, días y horarios de cada rama). Lo que quede vacío no se muestra.
+
+### Si algo no aparece
+
+La web muestra todo lo demás igual y avisa qué renglón revisar. Para ver el aviso, abrí la consola del navegador: en Chrome, <kbd>F12</kbd> (Windows) o <kbd>Cmd</kbd>+<kbd>Opción</kbd>+<kbd>J</kbd> (Mac), pestaña **Consola**. Vas a ver algo así:
+
+```
+Revisá datos.js:
+datos.js › partidos, renglón 12: la fecha "2027-13-03" tiene que ser 'AAAA-MM-DD'…
+```
+
+Si la página aparece sin partidos, sin plantel y sin novedades, el archivo no se pudo leer: en la consola hay un error en rojo que dice en qué renglón. Casi siempre falta una coma o una comilla en el último cambio.
+
+## Las fotos
+
+- Guardalas en `fotos/`, una carpeta por álbum: `fotos/2027-03-13-fem-unc/01.jpg`.
+- Nombres sin espacios, sin tildes ni eñes y en minúscula.
+- JPG de unos **1600 px** del lado más largo y menos de 400 KB cada una. Las del celular pesan mucho más: achicalas antes de subirlas (por ejemplo con [Squoosh](https://squoosh.app/), que funciona en el navegador).
+- Encuadre: las portadas de álbum se recortan verticales (4:5), la foto destacada de cada novedad apenas apaisada y la del plantel bien apaisada (16:9). Que lo importante quede al centro.
+- Solo fotos con permiso de quienes aparecen.
+
+## El formulario "Sumate"
+
+No guarda datos en ningún lado. Al enviarlo:
+
+1. Si `contacto.whatsapp` tiene un número, se abre WhatsApp con el mensaje armado para ese número y la persona solo tiene que mandarlo.
+2. Si no hay WhatsApp pero hay `email`, se abre el correo con el mensaje listo.
+3. Si no hay ninguno de los dos, es de prueba: muestra la confirmación pero no manda nada.
+
+El número va con código de país y de área, sin el 15: `5493534123456`.
+
+## Antes de publicar
+
+- [ ] Plantel, cuerpo técnico, fixture, horarios y novedades reales.
+- [ ] WhatsApp o email del equipo en `contacto` (si no, el formulario no envía nada).
+- [ ] Fotos con permiso, achicadas.
+- [ ] `ejemplo: false` en `js/datos.js`.
+- [ ] Mirarla en un celular y en una computadora.
+- [ ] Con la dirección definitiva: completar `og:url` y poner la dirección completa de la imagen en `og:image` (en `index.html`, arriba de todo), para que la vista previa al compartir funcione en todas las redes.
+
+## Publicarla
+
+Es una web "estática": sirve cualquier servicio que publique una carpeta. Opciones gratis:
+
+- **GitHub Pages**: el repositorio ya está en GitHub y es público, así que es gratis. Se agrega un archivo de configuración que publica la carpeta `web/` cada vez que se guarda un cambio, y la dirección queda como `https://more2000.github.io/landing_unvm/`.
+- **Netlify Drop** ([app.netlify.com/drop](https://app.netlify.com/drop)): arrastrás la carpeta `web` y te da una dirección en segundos. Para actualizar, la volvés a arrastrar.
+- **Una dirección propia** (por ejemplo `handballunvm.com.ar`, se registra en NIC Argentina) se puede sumar después a cualquiera de las dos. También se puede consultar a la universidad si la publica bajo su dominio.
+
+## Cambiar colores o letras
+
+Los colores están como variables al principio de `css/sitio.css` (`--bg` el azul de fondo, `--ac` el rojo, etc.). Hay **dos rojos** a propósito: `--ac` para fondos con letra blanca y `--ac-tx`, más claro, para letras rojas sobre el azul (así se leen bien). Con una foto de la camiseta o del escudo se ajustan los tonos exactos.
+
+## Para quien programa
+
+- Sin paso de compilación: HTML, CSS y JavaScript comunes. Celular primero; desde 820 px de ancho se arma la versión de computadora.
+- Pruebas automáticas (necesitan Node y Playwright): `node .claude/skills/web-contraataque/scripts/probar.js` desde la raíz del repositorio. Revisan el menú, los filtros, el calendario, la galería, el formulario, los enlaces, los anchos de 320 a 1920 px y que `js/datos.js` no tenga errores.
+- Las decisiones de diseño y cómo trabajar sobre la web están en [`.claude/skills/web-contraataque/SKILL.md`](../.claude/skills/web-contraataque/SKILL.md).

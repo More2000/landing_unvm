@@ -1,12 +1,53 @@
 # Handball UNVM · web del equipo
 
-Primer paso de la web del equipo de handball de la Universidad Nacional de Villa María: **tres propuestas de diseño completas, para mirar en el teléfono**, con las mismas secciones resueltas de tres maneras distintas.
+La web del equipo de handball de la Universidad Nacional de Villa María. El equipo comparó tres propuestas de diseño y eligió **A · Contraataque**: la web está lista en [`web/`](web/), con datos de ejemplo hasta que se carguen los reales.
 
-> Todos los nombres, resultados, fechas y fotos son **de ejemplo**. Las "fotos" son ilustraciones que ocupan el lugar de las reales.
+> Mientras la web esté en modo ejemplo, los nombres, resultados, fechas y noticias son **inventados** y las "fotos" son ilustraciones que ocupan el lugar de las reales.
+
+![La web en el teléfono: inicio, fixture, plantel y Sumate](capturas/web-telefono.jpg)
+
+## La web
+
+Un interruptor arriba de todo (Todo · Fem · Masc) filtra la página entera por rama. Las secciones:
+
+- **Inicio**: el próximo partido, con cuenta regresiva y un botón para agendarlo en el calendario del celular.
+- **Novedades** (e): la última nota destacada y las anteriores en lista, con enlace al posteo si lo hay.
+- **Fixture** (a): calendario del mes con partidos y actividades, resultados (G, P o E) y "Lo próximo" cuando un mes no tiene partidos.
+- **Plantel** (d y f): jugadoras y jugadores de cada rama, con número y posición, y el cuerpo técnico.
+- **Galería** (c): un álbum por partido, con visor de fotos (se pasa con el dedo o con las flechas).
+- **Sumate** (b): días, horarios y lugar de entrenamiento, y un formulario que llega al WhatsApp (o al correo) del equipo.
+
+![La web en la computadora](capturas/web-escritorio.jpg)
+
+### Verla
+
+Descargá el repositorio (botón verde *Code* → *Download ZIP*), descomprimilo y abrí `web/index.html` con doble clic. Funciona sin internet.
+
+### Actualizarla
+
+Todo el contenido (fixture, plantel, novedades, fotos, horarios y contacto) está en un solo archivo, [`web/js/datos.js`](web/js/datos.js), y el diseño se acomoda solo. La guía paso a paso, con ejemplos para copiar, está en [`web/LEEME.md`](web/LEEME.md). Si algo queda mal escrito, la página muestra el resto igual y avisa qué renglón revisar.
+
+### Publicarla
+
+Falta elegir dónde. Lo más simple es GitHub Pages (gratis, porque el repositorio es público) o Netlify Drop (se arrastra la carpeta). Las opciones y la lista de control antes de publicar están en [`web/LEEME.md`](web/LEEME.md#publicarla).
+
+## Qué hace falta para publicarla
+
+- Plantel de cada rama: nombre, apellido, número y posición.
+- Fixture del año (sirve un Excel, PDF o captura), y los días, horarios y lugar de entrenamiento reales.
+- El WhatsApp o el mail del equipo, para que lleguen las inscripciones del formulario.
+- Fotos reales, ordenadas por partido, con permiso de quienes aparecen.
+- Escudo o logo, y una foto de la camiseta para ajustar los tonos exactos de rojo y azul (y saber si hay que respetar la identidad visual de la UNVM).
+- El nombre que se muestra: "Handball UNVM" o "Universitario VM Handball", como en Instagram.
+- Quién va a cargar las novedades y cada cuánto.
+
+## Cómo se eligió: las tres propuestas
+
+Antes de armar la web se hicieron **tres propuestas de diseño completas, para mirar en el teléfono**, con las mismas secciones resueltas de tres maneras distintas. Quedan como registro en [`propuestas/`](propuestas/).
 
 ![Las tres propuestas en el teléfono](propuestas/capturas/tablero-inicio.jpg)
 
-## Cómo verla
+### Cómo verlas
 
 1. Descargá [`propuestas/index.html`](propuestas/index.html) (en GitHub: botón *Download raw file*) y abrilo con doble clic. Es un solo archivo, no necesita internet ni instalar nada, y también se puede mandar por WhatsApp o abrir desde el celular.
 2. **Ver en los tres**: la barra de arriba lleva los tres teléfonos a la misma sección (Novedades, Calendario, Equipo, Galería, Sumate) para compararlos lado a lado.
@@ -15,11 +56,11 @@ Primer paso de la web del equipo de handball de la Universidad Nacional de Villa
 
 Todo funciona: los filtros Femenino/Masculino, el calendario, la galería (tocá un álbum), los formularios (simulados: todavía no envían datos) y el botón para agendar un partido en el calendario del teléfono. Cada propuesta tiene su propia entrada animada: se ve al abrir la página, al deslizar hasta cada teléfono y al pasar a pantalla completa (si el teléfono tiene activado "reducir movimiento", no se anima).
 
-## Las tres propuestas
+### Las tres
 
 Las tres usan los colores del equipo: rojo, blanco y azul. Lo que cambia es cuál manda: en A, el azul noche; en B, el papel con tinta azul; en C, el azul con blanco. Los tonos son aproximados: con una foto de la camiseta o del escudo se ajustan enseguida, porque cada propuesta los define como variables al principio de su CSS.
 
-| | **A · Contraataque** | **B · Gaceta** | **C · Pique** |
+| | **A · Contraataque** (la elegida) | **B · Gaceta** | **C · Pique** |
 |---|---|---|---|
 | Estilo | Oscuro y deportivo: azul noche con rojo, títulos altos y condensados | Editorial e institucional: papel, tinta azul y rojo, cabecera gótica de diario | Luminoso y cercano: azul y blanco con acentos rojos, letra ancha, aire de app |
 | **a.** Calendario | Fixture: grilla chica del mes + tarjeta de cada partido | Grilla mensual clásica con selector de mes y año | Tira de días: deslizás y ves qué hay cada día |
@@ -51,27 +92,23 @@ La idea del tutorial ([Improving frontend design through Skills](https://claude.
 | **e.** Novedades institucionales | skills **docx** / **pdf** | Pasar comunicados y notas de la universidad a la web. |
 | **f.** Femenino / Masculino | **UI/UX Behaves** → `ui-ux-tabs` | Pestañas y filtros accesibles para separar las ramas. |
 | Revisar antes de publicar | **Design** (Anthropic) | Revisión de accesibilidad, crítica de diseño y textos de la interfaz. |
-| Probar en teléfonos | **playwright** (Microsoft) | Abre la web en tamaños de teléfono reales y saca capturas. |
+| Probar en teléfonos | **playwright** (Microsoft) | Abre la web en tamaños de teléfono reales y saca capturas. Las pruebas automáticas de la web lo usan. |
 | Que no vuelva el diseño genérico | skill del proyecto **estetica-frontend** | La guía de estética del blog (tipografía, color, movimiento, fondos) con las decisiones de estas propuestas. Está en [`.claude/skills/`](.claude/skills/estetica-frontend/SKILL.md) y Claude Code la usa sola al trabajar en este repositorio. |
 | Armar la web final con método | **Superpowers** (Jesse Vincent) | Lluvia de ideas antes de construir, plan por etapas, pruebas primero para el calendario y el formulario, y verificación antes de dar algo por terminado. Se instala desde el directorio de plugins de Claude. |
-| Que no se pierda el estilo elegido | skill **skill-creator** | Cuando elijan, se arma una skill propia con los colores, tipografías y reglas del equipo. |
-
-## Qué hace falta para la versión final
-
-- Escudo o logo del equipo, y una foto de la camiseta para ajustar los tonos exactos de rojo y azul (y saber si hay que respetar la identidad visual de la UNVM).
-- Fotos reales, ordenadas por partido, con permiso de quienes aparecen.
-- Plantel de cada rama: nombre, número y posición. La carrera, solo si quieren mostrarla.
-- Fixture del año (sirve un Excel, PDF o captura).
-- A dónde tienen que llegar las inscripciones del formulario (mail, planilla de Google, WhatsApp).
-- Quién va a cargar las novedades y cada cuánto.
-- Horarios y lugar de entrenamiento reales, y la respuesta a "¿Tiene algún costo?" en las preguntas frecuentes.
+| Que no se pierda el estilo elegido | skill del proyecto **web-contraataque** | Ya está armada: colores, tipografías, componentes, cómo cargar los datos y las pruebas automáticas de la web. Está en [`.claude/skills/`](.claude/skills/web-contraataque/SKILL.md) y Claude Code la usa sola al trabajar en la web. |
 
 ## Para editar
 
-El código está en [`propuestas/src/`](propuestas/src/): un HTML, CSS y JS por propuesta (`design-a`, `design-b`, `design-c`), lo común en `common.js` (datos de ejemplo, calendario, ilustraciones) y la página que las muestra en `shell.*` y `showcase.js`. Después de cambiar algo, volvé a armar el archivo único (solo hace falta Python 3):
+**La web** ([`web/`](web/)) no necesita compilación: es HTML, CSS y JavaScript comunes. Para cambiar el contenido alcanza con `web/js/datos.js`. Después de tocar el diseño o el funcionamiento, corré las pruebas automáticas (necesitan Node y Playwright con Chromium):
+
+```bash
+node .claude/skills/web-contraataque/scripts/probar.js
+```
+
+**Las propuestas**: el código está en [`propuestas/src/`](propuestas/src/): un HTML, CSS y JS por propuesta (`design-a`, `design-b`, `design-c`), lo común en `common.js` (datos de ejemplo, calendario, ilustraciones) y la página que las muestra en `shell.*` y `showcase.js`. Después de cambiar algo, volvé a armar el archivo único (solo hace falta Python 3):
 
 ```bash
 python3 propuestas/build.py
 ```
 
-Las tipografías se incluyen dentro del archivo y tienen licencia SIL Open Font License (ver `propuestas/src/fonts/`). Las de B y C son de fundiciones argentinas: Grenze Gotisch y Archivo, de Omnibus-Type, y Alegreya, de Huerta Tipográfica.
+Las tipografías se incluyen dentro del archivo y tienen licencia SIL Open Font License (ver `propuestas/src/fonts/`; las de la web, en `web/fuentes/`). Las de B y C son de fundiciones argentinas: Grenze Gotisch y Archivo, de Omnibus-Type, y Alegreya, de Huerta Tipográfica.
