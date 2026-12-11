@@ -1,6 +1,8 @@
 # Universitario VM Handball · web del equipo
 
-La web de **Universitario VM Handball**, el equipo de handball de la Universidad Nacional de Villa María. El equipo comparó tres propuestas de diseño y eligió **A · Contraataque**: la web está lista en [`web/`](web/), con el escudo y el nombre del equipo, y con datos de ejemplo hasta que se carguen los reales.
+La web de **Universitario VM Handball**, el equipo de handball de la Universidad Nacional de Villa María. El equipo comparó tres propuestas de diseño y eligió **A · Contraataque**: la web está en [`web/`](web/), con el escudo y el nombre del equipo, y con datos de ejemplo hasta que se carguen los reales.
+
+**Publicada en: https://more2000.github.io/landing_unvm/**
 
 > Mientras la web esté en modo ejemplo, el plantel, los resultados y las noticias son **inventados**, y las "fotos" son ilustraciones que ocupan el lugar de las reales. El fixture también es inventado: una fecha cada domingo, desde septiembre de 2026 hasta marzo de 2027, contra localidades de Córdoba (las dos ramas juegan el mismo día).
 
@@ -29,11 +31,11 @@ Todo el contenido (fixture, plantel, novedades, fotos, horarios y contacto) est�
 
 ### Publicarla
 
-Falta elegir dónde. Lo más simple es GitHub Pages (gratis, porque el repositorio es público) o Netlify Drop (se arrastra la carpeta). Las opciones y la lista de control antes de publicar están en [`web/LEEME.md`](web/LEEME.md#publicarla).
+Se publica sola con GitHub Pages: cada cambio que llega a `web/` en la rama principal queda en línea en uno o dos minutos ([`.github/workflows/publicar-web.yml`](.github/workflows/publicar-web.yml)). Cómo seguir cada publicación, qué hacer si una falla y cómo sumar una dirección propia está en [`web/LEEME.md`](web/LEEME.md#publicarla). Mientras la web tenga `ejemplo: true`, arriba se ve el aviso de versión de prueba.
 
-## Qué hace falta para publicarla
+## Qué falta para la versión final
 
-Ya están el nombre (**Universitario VM Handball**, como en Instagram), el escudo y el WhatsApp del formulario. Falta:
+Ya están el nombre (**Universitario VM Handball**, como en Instagram), el escudo, el WhatsApp del formulario y la publicación. Falta:
 
 - Plantel de cada rama: nombre, apellido, número y posición (por ahora son nombres inventados).
 - Fixture real (sirve un Excel, PDF o captura), y los días, horarios y lugar de entrenamiento reales.

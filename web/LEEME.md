@@ -1,6 +1,6 @@
 # La web del equipo · cómo usarla y actualizarla
 
-Esta carpeta es la web completa de **Universitario VM Handball**, con el estilo **Contraataque**. Para publicarla se sube esta carpeta tal cual: no hace falta instalar nada ni "compilar" nada.
+Esta carpeta es la web completa de **Universitario VM Handball**, con el estilo **Contraataque**. Se publica sola, tal cual, en **https://more2000.github.io/landing_unvm/**: no hace falta instalar ni "compilar" nada.
 
 > Mientras `ejemplo: true` esté en `js/datos.js`, todo lo que se ve (nombres, rivales, resultados, noticias) es **inventado** y arriba de la página aparece el aviso "Los datos son de ejemplo".
 
@@ -22,7 +22,7 @@ Esta carpeta es la web completa de **Universitario VM Handball**, con el estilo 
 
 Abrí `index.html` con doble clic. Funciona sin internet. Cada vez que cambies `js/datos.js`, guardá y recargá la página (F5).
 
-En el celular se ve una vez publicada (ver [Publicarla](#publicarla)).
+En el celular se ve en **https://more2000.github.io/landing_unvm/** (ver [Publicarla](#publicarla)).
 
 ## Actualizar el contenido: `js/datos.js`
 
@@ -127,22 +127,29 @@ No guarda datos en ningún lado. Al enviarlo:
 
 El número va así: `'+54 9 353 481-7360'`, con el 54 de Argentina, el 9 de los celulares, el código de área sin el 0 y el número sin el 15. Si falta el 54 o el 9, la web los agrega sola; si quedó el 15, avisa en la consola.
 
-## Antes de publicar
+## Antes de anunciarla
+
+La web ya está publicada, con el aviso "Versión de prueba" arriba de todo. Antes de compartirla como la web oficial del equipo:
 
 - [ ] Plantel, cuerpo técnico, fixture, horarios y novedades reales.
 - [ ] Probar el formulario desde un celular: tiene que abrir WhatsApp con el mensaje listo para el número de `contacto`.
 - [ ] Fotos con permiso, achicadas.
-- [ ] `ejemplo: false` en `js/datos.js`.
+- [ ] `ejemplo: false` en `js/datos.js` (saca el aviso de prueba).
 - [ ] Mirarla en un celular y en una computadora.
-- [ ] Con la dirección definitiva: completar `og:url` y poner la dirección completa de la imagen en `og:image` (en `index.html`, arriba de todo), para que la vista previa al compartir funcione en todas las redes.
 
 ## Publicarla
 
-Es una web "estática": sirve cualquier servicio que publique una carpeta. Opciones gratis:
+La web se publica sola con **GitHub Pages** en **https://more2000.github.io/landing_unvm/**. Cada vez que llega a la rama principal del repositorio un cambio dentro de `web/`, GitHub la vuelve a publicar en uno o dos minutos. De eso se encarga el archivo `.github/workflows/publicar-web.yml`.
 
-- **GitHub Pages**: el repositorio ya está en GitHub y es público, así que es gratis. Se agrega un archivo de configuración que publica la carpeta `web/` cada vez que se guarda un cambio, y la dirección queda como `https://more2000.github.io/landing_unvm/`.
+- GitHub Pages se activa una sola vez, en el repositorio: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+- Cada publicación se ve en la pestaña **Actions**, como "Publicar la web". En verde: publicada. En rojo: falló, y con **Re-run jobs** se vuelve a intentar. En gris: salteada, porque GitHub Pages no está activado.
+- Para publicar sin cambiar nada (por ejemplo, justo después de activarlo): **Actions → Publicar la web → Run workflow**.
+- Si después de publicar seguís viendo la versión anterior, esperá unos minutos y recargá: GitHub guarda las páginas hasta 10 minutos.
+
+Otras opciones, si algún día hacen falta:
+
+- **Una dirección propia** (por ejemplo `universitariovmhandball.com.ar`, se registra en NIC Argentina) se suma en **Settings → Pages → Custom domain**. Si cambia la dirección, cambiá también `og:url` y `og:image` en `index.html`, arriba de todo, para que la vista previa al compartir siga funcionando. También se puede consultar a la universidad si la publica bajo su dominio.
 - **Netlify Drop** ([app.netlify.com/drop](https://app.netlify.com/drop)): arrastrás la carpeta `web` y te da una dirección en segundos. Para actualizar, la volvés a arrastrar.
-- **Una dirección propia** (por ejemplo `universitariovmhandball.com.ar`, se registra en NIC Argentina) se puede sumar después a cualquiera de las dos. También se puede consultar a la universidad si la publica bajo su dominio.
 
 ## Cambiar colores o letras
 
@@ -152,4 +159,5 @@ Los colores están como variables al principio de `css/sitio.css` (`--bg` el azu
 
 - Sin paso de compilación: HTML, CSS y JavaScript comunes. Celular primero; desde 820 px de ancho se arma la versión de computadora.
 - Pruebas automáticas (necesitan Node y Playwright): `node .claude/skills/web-contraataque/scripts/probar.js` desde la raíz del repositorio. Revisan el menú, los filtros, el calendario, la galería, el formulario, los enlaces, los anchos de 320 a 1920 px y que `js/datos.js` no tenga errores.
+- La publicación la hace `.github/workflows/publicar-web.yml`: sube la carpeta `web/` tal cual a GitHub Pages. Todas las rutas de la web son relativas, así que funciona dentro de `/landing_unvm/`.
 - Las decisiones de diseño y cómo trabajar sobre la web están en [`.claude/skills/web-contraataque/SKILL.md`](../.claude/skills/web-contraataque/SKILL.md).

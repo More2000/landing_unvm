@@ -86,8 +86,12 @@ node .claude/skills/web-contraataque/scripts/probar.js
 
 ## Publicar
 
-Publicar o activar GitHub Pages es una acción hacia afuera: **preguntar antes**. Las opciones (GitHub Pages con un flujo de Actions que publique `web/`, Netlify Drop, dominio propio) y la lista de control previa están en `web/LEEME.md`. Con la dirección definitiva, completar `og:url` y poner `og:image` con la dirección completa.
+La web está publicada en **https://more2000.github.io/landing_unvm/** (el equipo lo pidió). La publica `.github/workflows/publicar-web.yml` en cada push a la rama por defecto que toque `web/`: sube la carpeta tal cual a GitHub Pages, sin compilación. Si GitHub Pages no está activado (Settings → Pages → Source: GitHub Actions), la ejecución queda salteada en vez de fallar.
+
+- Todo lo que llega a la rama por defecto dentro de `web/` se publica: correr las pruebas **antes** de subir.
+- Las rutas de la web son relativas (vive en `/landing_unvm/`). Solo `og:url` y `og:image` van con la dirección completa: si cambia la dirección, cambiarlas.
+- Cambiar de servicio o de dirección, o publicar otra cosa, sigue siendo una acción hacia afuera: **preguntar antes**.
 
 ## Pendiente del equipo
 
-Ya están: el nombre, el escudo y el WhatsApp del formulario. Faltan los datos reales (plantel y fixture por ahora son inventados a pedido del equipo: una fecha por domingo contra localidades de Córdoba), fotos con permiso, la confirmación de que se puede usar el escudo de la UNVM y dónde publicar. El nombre se cambia en `equipo` de `datos.js`; el `<title>`, las etiquetas `og:` de `index.html` y `compartir.jpg` se cambian a mano.
+Ya están: el nombre, el escudo y el WhatsApp del formulario. Faltan los datos reales (plantel y fixture por ahora son inventados a pedido del equipo: una fecha por domingo contra localidades de Córdoba), fotos con permiso y la confirmación de que se puede usar el escudo de la UNVM. El nombre se cambia en `equipo` de `datos.js`; el `<title>`, las etiquetas `og:` de `index.html` y `compartir.jpg` se cambian a mano.
