@@ -33,11 +33,11 @@ jobs:
       url: ${{ steps.publicacion.outputs.page_url }}
     steps:
       - name: Bajar el repositorio
-        uses: actions/checkout@v5
+        uses: actions/checkout@v4
       - name: Preparar Pages
         uses: actions/configure-pages@v5
       - name: Subir la carpeta web
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v3
         with:
           path: web
       - name: Publicar
