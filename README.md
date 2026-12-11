@@ -13,20 +13,22 @@ Primer paso de la web del equipo de handball de la Universidad Nacional de Villa
 3. **Ver a pantalla completa**: abre una propuesta como si fuera la web real. En el celular se ve como la vas a usar. En la computadora muestra la versión de escritorio. Para compartir una propuesta en particular, agregá `#ver-a`, `#ver-b` o `#ver-c` al final del enlace.
 4. **Compará y armá tu combinación**: al final, una tabla deja elegir qué te gusta de cada propuesta (se puede mezclar). Después copiás el resumen o lo mandás al grupo por WhatsApp para votar.
 
-Todo funciona: los filtros Femenino/Masculino, el calendario, la galería (tocá un álbum), los formularios (simulados: todavía no envían datos) y el botón para agendar un partido en el calendario del teléfono.
+Todo funciona: los filtros Femenino/Masculino, el calendario, la galería (tocá un álbum), los formularios (simulados: todavía no envían datos) y el botón para agendar un partido en el calendario del teléfono. Cada propuesta tiene su propia entrada animada: se ve al abrir la página, al deslizar hasta cada teléfono y al pasar a pantalla completa (si el teléfono tiene activado "reducir movimiento", no se anima).
 
 ## Las tres propuestas
 
 | | **A · Contraataque** | **B · Gaceta** | **C · Pique** |
 |---|---|---|---|
-| Estilo | Oscuro y deportivo: negro con verde lima, títulos altos y condensados | Editorial e institucional: papel, tinta y rojo, títulos con serifa | Luminoso y cercano: colores vivos, bordes gruesos, aire de app |
+| Estilo | Oscuro y deportivo: negro con verde lima, títulos altos y condensados | Editorial e institucional: papel, tinta y rojo, cabecera gótica de diario | Luminoso y cercano: azul con acentos amarillos, letra ancha, aire de app |
 | **a.** Calendario | Fixture: grilla chica del mes + tarjeta de cada partido | Grilla mensual clásica con selector de mes y año | Tira de días: deslizás y ves qué hay cada día |
 | **b.** Formulario para sumarse | Una sola pantalla, con opciones para tocar | Pasos + preguntas frecuentes antes del formulario | Tres pasos cortos, ideal en el celular |
 | **c.** Galería | Carrusel de álbumes, uno por partido | Álbumes en grilla, estilo revista | Muro de fotos con filtro por partido |
-| **d.** El equipo | Tarjetas con número de camiseta grande | Lista por posición, con la carrera | Avatares con iniciales |
+| **d.** El equipo | Tarjetas con número de camiseta grande | Lista por posición, con la carrera | Avatares con iniciales (arqueras y arqueros en amarillo, como en la cancha) |
 | **e.** Novedades | Nota destacada + lista | Portada de diario | Tarjetas deslizables con etiqueta de color |
 | **f.** Femenino / Masculino | Interruptor general arriba de todo | Pestañas en El equipo; el calendario marca F y M | Filtros en cada sección |
-| Tipografías | Big Shoulders Display + Barlow | Fraunces + Instrument Sans | Bricolage Grotesque |
+| Tipografías | Big Shoulders Display + Barlow | Grenze Gotisch + Alegreya + Alegreya Sans (hechas en Argentina) | Archivo, ancha y angosta (hecha en Argentina) |
+| Fondo | Negro con brillo lima y líneas de velocidad | Papel de diario con grano | Pizarra táctica de puntos y líneas de cancha |
+| Al abrir | La figura entra en contraataque y el título sube línea por línea | La edición sale de imprenta: filetes que se trazan y la cabecera que se entinta | La tarjeta salta, el título entra por líneas y la pelota pica |
 
 ![Calendario en las tres propuestas](propuestas/capturas/tablero-calendario.jpg)
 
@@ -48,6 +50,8 @@ La idea del tutorial ([Improving frontend design through Skills](https://claude.
 | **f.** Femenino / Masculino | **UI/UX Behaves** → `ui-ux-tabs` | Pestañas y filtros accesibles para separar las ramas. |
 | Revisar antes de publicar | **Design** (Anthropic) | Revisión de accesibilidad, crítica de diseño y textos de la interfaz. |
 | Probar en teléfonos | **playwright** (Microsoft) | Abre la web en tamaños de teléfono reales y saca capturas. |
+| Que no vuelva el diseño genérico | skill del proyecto **estetica-frontend** | La guía de estética del blog (tipografía, color, movimiento, fondos) con las decisiones de estas propuestas. Está en [`.claude/skills/`](.claude/skills/estetica-frontend/SKILL.md) y Claude Code la usa sola al trabajar en este repositorio. |
+| Armar la web final con método | **Superpowers** (Jesse Vincent) | Lluvia de ideas antes de construir, plan por etapas, pruebas primero para el calendario y el formulario, y verificación antes de dar algo por terminado. Se instala desde el directorio de plugins de Claude. |
 | Que no se pierda el estilo elegido | skill **skill-creator** | Cuando elijan, se arma una skill propia con los colores, tipografías y reglas del equipo. |
 
 ## Qué hace falta para la versión final
@@ -68,4 +72,4 @@ El código está en [`propuestas/src/`](propuestas/src/): un HTML, CSS y JS por 
 python3 propuestas/build.py
 ```
 
-Las tipografías se incluyen dentro del archivo y tienen licencia SIL Open Font License (ver `propuestas/src/fonts/`).
+Las tipografías se incluyen dentro del archivo y tienen licencia SIL Open Font License (ver `propuestas/src/fonts/`). Las de B y C son de fundiciones argentinas: Grenze Gotisch y Archivo, de Omnibus-Type, y Alegreya, de Huerta Tipográfica.

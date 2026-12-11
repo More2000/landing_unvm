@@ -189,15 +189,18 @@
     festejo: { h: [50, 15], l: [[[50, 24], [50, 49]], [[50, 27], [42, 16], [38, 4]], [[50, 27], [58, 16], [62, 4]], [[50, 49], [45, 65], [43, 80]], [[50, 49], [55, 65], [57, 80]]] },
   };
   let artN = 0;
-  function figura(p, fg, ac, sw) {
+  function figura(p, fg, ac, sw, sombra) {
     const P = POSES[p] || POSES.salto;
     const d = P.l.map(seg => 'M' + seg.map(pt => pt.join(' ')).join('L')).join('');
-    let g = `<path d="${d}" fill="none" stroke="${fg}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    let g = '';
+    /* Sombra de la pelota en el piso (a la altura del pie más bajo) */
+    if (sombra && P.b) g += `<ellipse class="sombra" cx="${P.b[0]}" cy="${Math.max(...P.l.flat().map(pt => pt[1])) + 1.2}" rx="6" ry="1.5" fill="${sombra}"/>`;
+    g += `<path d="${d}" fill="none" stroke="${fg}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
     g += `<circle cx="${P.h[0]}" cy="${P.h[1]}" r="${(sw * 0.98).toFixed(2)}" fill="${fg}"/>`;
-    if (P.b) g += `<circle cx="${P.b[0]}" cy="${P.b[1]}" r="4.4" fill="${ac}"/>`;
+    if (P.b) g += `<circle class="ball" cx="${P.b[0]}" cy="${P.b[1]}" r="4.4" fill="${ac}"/>`;
     return g;
   }
-  /* o: { pose, seed, bg:[c1,c2]|null, fg, ac, ln, halftone, blob, speed, court, scale, tx, ty, flip, label } */
+  /* o: { pose, seed, bg:[c1,c2]|null, fg, ac, ln, halftone, blob, speed, court, sombra, scale, tx, ty, flip, label } */
   function arte(o) {
     o = o || {};
     const id = 'hb' + (++artN);
@@ -225,7 +228,7 @@
     const figs = pose === 'grupo' ? [['festejo', -27, 7, 0.7], ['salto', 0, -3, 0.8], ['festejo', 27, 7, 0.7]] : [[pose, 0, 0, 1]];
     for (const [p, dx, dy, k] of figs) {
       const kk = sc * k;
-      s += `<g transform="translate(${(50 + tx + dx).toFixed(1)} ${(50 + ty + dy).toFixed(1)}) scale(${((flip ? -1 : 1) * kk).toFixed(3)} ${kk.toFixed(3)}) translate(-50 -50)">${figura(p, fg, ac, o.sw || 6.4)}</g>`;
+      s += `<g transform="translate(${(50 + tx + dx).toFixed(1)} ${(50 + ty + dy).toFixed(1)}) scale(${((flip ? -1 : 1) * kk).toFixed(3)} ${kk.toFixed(3)}) translate(-50 -50)">${figura(p, fg, ac, o.sw || 6.4, pose === 'grupo' ? null : o.sombra)}</g>`;
     }
     return s + '</svg>';
   }

@@ -23,10 +23,26 @@
     const card = $('#prop-' + b.dataset.tab);
     fila.scrollTo({ left: card.offsetLeft - (fila.clientWidth - card.offsetWidth) / 2, behavior: suave() });
   }));
+  /* La entrada animada de cada propuesta se vuelve a ver cuando el teléfono aparece por primera vez
+     (en el celular, al deslizar) y al abrirla a pantalla completa. */
+  function repetirEntrada(card) {
+    const site = $('.site', card), pantalla = $('.screen', card);
+    if (!site || pantalla.scrollTop > 0) return;
+    site.style.display = 'none';
+    void site.offsetWidth;
+    site.style.display = '';
+  }
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) pestanas.forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === e.target.dataset.design)));
-    }), { root: fila, threshold: 0.6 });
+    const vistas = new Set();
+    let inicial = true;
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (!e.isIntersecting) return;
+        pestanas.forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === e.target.dataset.design)));
+        if (!vistas.has(e.target)) { vistas.add(e.target); if (!inicial) repetirEntrada(e.target); }
+      });
+      inicial = false;
+    }, { root: fila, threshold: 0.6 });
     $$('.phone-card').forEach(c => io.observe(c));
   }
 
@@ -37,7 +53,7 @@
     card.classList.toggle('is-full', on);
     document.documentElement.classList.toggle('sc-lock', on);
     $('.screen', card).scrollTop = 0;
-    if (on) { hash('#ver-' + card.dataset.design); $('.sb-back', card).focus({ preventScroll: true }); }
+    if (on) { repetirEntrada(card); hash('#ver-' + card.dataset.design); $('.sb-back', card).focus({ preventScroll: true }); }
     else { hash(''); $('[data-full]', card).focus({ preventScroll: true }); }
   }
   $$('[data-full]').forEach(b => b.addEventListener('click', () => completa($('#prop-' + b.dataset.full), true)));
@@ -62,8 +78,8 @@
   const FILAS = [
     { id: 'estilo', letra: '', nombre: 'Estilo visual', ayuda: 'Colores, tipografías, clima general', ops: {
       A: ['Oscuro y deportivo', 'Negro con verde lima, títulos altos y condensados'],
-      B: ['Editorial e institucional', 'Papel, tinta y rojo, títulos con serifa'],
-      C: ['Luminoso y cercano', 'Colores vivos, bordes gruesos, aire de app'] } },
+      B: ['Editorial e institucional', 'Papel, tinta y rojo, cabecera gótica de diario'],
+      C: ['Luminoso y cercano', 'Azul con acentos amarillos, letra ancha, aire de app'] } },
     { id: 'calendario', letra: 'a', nombre: 'Calendario', ayuda: 'Fechas del mes y del año', ops: {
       A: ['Fixture', 'Grilla chica del mes + tarjetas de cada partido'],
       B: ['Grilla mensual clásica', 'Selector de mes y año, día elegido y agenda del mes'],

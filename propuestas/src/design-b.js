@@ -17,6 +17,10 @@
     H.enlaces(site);
     site.querySelectorAll('[data-year]').forEach(el => { el.textContent = H.HOY.getFullYear(); });
     $('[data-fecha]').textContent = H.cap(H.fmt.completo(H.HOY));
+    /* Oreja derecha de la cabecera: el próximo partido */
+    const prox = H.proximoPartido('todos'), oreja = $('[data-ear]');
+    if (prox) oreja.innerHTML = `<b>Próximo partido</b><strong>${H.cap(H.fmt.corto(prox.date))}</strong>${H.ramaNombre(prox.rama)} vs ${esc(prox.rival.short)} · ${prox.time} h`;
+    else oreja.remove();
     $('[data-art="team"]').innerHTML = H.arte({ ...PAPEL, pose: 'grupo', seed: 31, scale: 1.06, flip: false, tx: 0, ty: 7, label: 'Ilustración del plantel' }) +
       '<figcaption>El plantel después de la última fecha en casa. Foto: archivo del equipo.</figcaption>';
 
@@ -159,7 +163,7 @@
     });
 
     novedades(); calendario(); plantel(); albumes();
-    H.aparecer(site, '.b-sec-head, .b-item, .b-team-intro, .b-album, .b-steps li');
+    H.aparecer(site, '.b-sec-head, .b-team-intro, .b-album, .b-steps li');
   }
 
   document.querySelectorAll('.site-b').forEach(init);

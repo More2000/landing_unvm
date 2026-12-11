@@ -5,13 +5,13 @@
 (function () {
   'use strict';
   const H = window.HB, esc = H.esc;
+  /* Ilustraciones: azul dominante, amarillo de acento; la pelota en coral o amarillo */
   const PALETAS = [
-    { bg: ['#ffc83d', '#ffb21f'], fg: '#191b2a', ac: '#ff6b4a', ln: 'rgba(25,27,42,.25)' },
-    { bg: ['#2f5bff', '#5277ff'], fg: '#ffffff', ac: '#ffc83d', ln: 'rgba(255,255,255,.32)' },
-    { bg: ['#ff6b4a', '#ff8d70'], fg: '#ffffff', ac: '#ffc83d', ln: 'rgba(255,255,255,.32)' },
-    { bg: ['#34c690', '#62d8ac'], fg: '#191b2a', ac: '#ffffff', ln: 'rgba(25,27,42,.22)' },
+    { bg: ['#2f5bff', '#4d73ff'], fg: '#ffffff', ac: '#ffc83d', ln: 'rgba(255,255,255,.32)' },
+    { bg: ['#d6dfff', '#bccbff'], fg: '#12152b', ac: '#ff6b4a', ln: 'rgba(18,21,43,.2)' },
+    { bg: ['#ffc83d', '#ffb21f'], fg: '#12152b', ac: '#2f5bff', ln: 'rgba(18,21,43,.25)' },
+    { bg: ['#12152b', '#26326e'], fg: '#ffffff', ac: '#ff6b4a', ln: 'rgba(255,255,255,.2)' },
   ];
-  const AVATAR = ['var(--sun)', 'var(--coral)', 'var(--mint)', '#9db6ff', '#ffd3c4'];
   const POSES = ['salto', 'pique', 'arquero', 'pase', 'festejo', 'grupo'];
   const PROPORCIONES = ['1 / 1', '4 / 5', '3 / 4', '5 / 4', '4 / 5.4'];
   const arteFoto = (a, i) => ({ ...PALETAS[(i + a.seed) % PALETAS.length], pose: i === 0 ? a.pose : POSES[(i + a.seed) % POSES.length], seed: a.seed + i * 19, label: `Foto ${i + 1} del álbum ${a.title}` });
@@ -24,7 +24,8 @@
     H.iconos(site);
     H.enlaces(site);
     site.querySelectorAll('[data-year]').forEach(el => { el.textContent = H.HOY.getFullYear(); });
-    $('[data-art="hero"]').innerHTML = H.arte({ pose: 'salto', seed: 5, bg: null, blob: '#ffc83d', blobX: 55, blobY: 52, blobR: 35, fg: '#ffffff', ac: '#ff6b4a', ln: 'rgba(255,255,255,.35)', scale: 1.02, flip: false, tx: -2, ty: 6 });
+    /* Portada: picando la pelota (la entrada la hace rebotar, ver design-c.css) */
+    $('[data-art="hero"]').innerHTML = H.arte({ pose: 'pique', seed: 5, bg: null, blob: '#ffc83d', blobX: 55, blobY: 52, blobR: 35, fg: '#ffffff', ac: '#ff6b4a', ln: 'rgba(255,255,255,.35)', sombra: 'rgba(18,21,43,.3)', scale: 1.02, flip: false, tx: -2, ty: 6 });
 
     /* Barra de pestañas: marca la sección visible */
     const tabs = Array.from(site.querySelectorAll('.c-tab'));
@@ -133,9 +134,10 @@
     function plantel() {
       const r = st.rama;
       $('[data-roster]').innerHTML = `
-        <div class="c-players">${H.PLANTEL[r].map((j, i) => `
-          <div class="c-pl"><span class="c-av" style="--c: ${AVATAR[i % AVATAR.length]}">${j.nombre[0]}${j.apellido[0]}<em>${j.num}</em></span><b>${esc(j.nombre)}<br>${esc(j.apellido)}</b><span>${H.posicion(r, j.pos)}</span></div>`).join('')}
+        <div class="c-players">${H.PLANTEL[r].map(j => `
+          <div class="c-pl"><span class="c-av" style="--c: var(${j.pos === 'AR' ? '--sun' : '--sky'})">${j.nombre[0]}${j.apellido[0]}<em>${j.num}</em></span><b>${esc(j.nombre)}<br>${esc(j.apellido)}</b><span>${H.posicion(r, j.pos)}</span></div>`).join('')}
         </div>
+        <p class="c-note"><i></i>${r === 'fem' ? 'Arqueras' : 'Arqueros'} en amarillo: como en la cancha, con otra camiseta.</p>
         <div class="c-staff">${H.CUERPO_TECNICO[r].map(s => `<p><i>${s.nombre[0]}${s.apellido[0]}</i><span>${esc(s.nombre)} ${esc(s.apellido)}<small>${esc(s.rol)}</small></span></p>`).join('')}</div>`;
     }
     $('[data-roster-chips]').addEventListener('click', e => {
