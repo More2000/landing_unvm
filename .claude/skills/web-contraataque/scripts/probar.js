@@ -309,6 +309,29 @@ const fueraDePantalla = page => page.evaluate(() => {
     await ctx.close();
   }
 
+  /* ---------- 1f. Figuras: el relleno es solo el cuerpo; los huecos entre brazos, piernas y cuerpo quedan vacíos ---------- */
+  {
+    const { ctx, page } = await abrir(browser, { w: 390, h: 844 });
+    const mal = await page.evaluate(() => {
+      const F = window.HB_FIGURAS, ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg'); document.body.appendChild(svg);
+      const p = document.createElementNS(ns, 'path'); svg.appendChild(p);
+      const dentro = (n, x, y) => { p.setAttribute('d', F[n].cuerpo); return p.isPointInFill(new DOMPoint(x, y)); };
+      /* Puntos en el cuadro de 512 de cada figura: huecos (entre el brazo y el cuerpo, entre las piernas) y partes del cuerpo */
+      const huecos = { pique: [[133, 232], [192, 325], [311, 219]], pase: [[200, 235], [200, 380]], arquero: [[230, 110], [300, 440]], salto: [[154, 212], [130, 383]], tiro: [[300, 230], [360, 380]] };
+      const cuerpo = { pique: [[230, 140], [112, 195], [128, 400]], pase: [[120, 200], [270, 200], [330, 350]], arquero: [[300, 250], [130, 400], [420, 92]], salto: [[230, 190], [215, 290], [150, 345]], tiro: [[200, 210], [40, 100], [262, 380]] };
+      const out = [];
+      for (const n in huecos) {
+        huecos[n].forEach(([x, y]) => { if (dentro(n, x, y)) out.push(`${n}: relleno en el hueco ${x},${y}`); });
+        cuerpo[n].forEach(([x, y]) => { if (!dentro(n, x, y)) out.push(`${n}: sin relleno en el cuerpo ${x},${y}`); });
+      }
+      svg.remove();
+      return out;
+    });
+    ok(mal.length === 0, 'figuras: el relleno cubre el cuerpo y deja vacíos los huecos entre brazos, piernas y cuerpo', mal);
+    await ctx.close();
+  }
+
   /* ---------- 2. Anchos chicos: nada se sale de la pantalla (en las dos páginas) ---------- */
   for (const pagina of ['inicio', 'plantel']) for (const w of [320, 360, 414, 819, 820, 1024, 1280, 1920]) {
     const { ctx, page } = await abrir(browser, { w, h: 800, reducido: true, touch: w < 820, pagina });
