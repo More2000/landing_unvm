@@ -19,9 +19,13 @@ window.DATOS = {
      álbumes sin fotos muestran ilustraciones. Con los datos reales cargados, poné false. */
   ejemplo: true,
 
+  /* Año de la temporada: con él se calcula en qué categoría entra cada año de nacimiento.
+     Vacío: el año en curso. Para mostrar ya la temporada que viene, poné por ejemplo '2027'. */
+  temporada: '',
+
   equipo: {
-    nombre: 'Universitario VM Handball',          // nombre completo: pestaña del navegador, pie, mensajes
-    corto: 'Universitario VM',                    // en el logo de arriba y en los partidos: Universitario VM vs ...
+    nombre: 'Universitario VM Handball',          // nombre completo: logo de arriba (la primera palabra grande), pie, mensaje del formulario
+    corto: 'Universitario VM',                    // en los partidos: Universitario VM vs ...
     sigla: 'UNVM',                                // la universidad: "Somos la UNVM en la cancha", "¿Estudiás en la UNVM?"
     universidad: 'Universidad Nacional de Villa María',
     ciudad: 'Villa María',
@@ -97,16 +101,43 @@ window.DATOS = {
     ],
   },
 
-  /* Categorías inferiores (las de primera son el plantel de arriba). Por ahora van el
-     nombre y las edades; cuando estén los planteles, se cargan igual que los de primera:
-     { nombre: 'Cadetes', edades: '15 a 16 años', femenino: [ ... ], masculino: [ ... ] },
+  /* Categorías inferiores (las de primera son el plantel de arriba).
+     edades: con ellas y la temporada se calculan los años de nacimiento de cada categoría
+     (en 2026, '8 a 10 años' son los nacidos en 2016, 2017 y 2018).
+     horario y descripcion (qué hacen) se ven en el buscador del inicio; si el horario queda
+     vacío, dice "Te pasamos el día y la hora por WhatsApp".
+     LOS HORARIOS DE ACÁ SON DE MUESTRA: cambialos por los reales.
+     Cuando estén los planteles, se cargan igual que los de primera:
+     { nombre: 'Cadetes', edades: '15 a 16 años', horario: '...', descripcion: '...', femenino: [ ... ], masculino: [ ... ] },
      El orden de la lista es el orden en la web. */
   categorias: [
-    { nombre: 'Mini', edades: '8 a 10 años' },
-    { nombre: 'Infantiles', edades: '11 a 12 años' },
-    { nombre: 'Menores', edades: '13 a 14 años' },
-    { nombre: 'Cadetes', edades: '15 a 16 años' },
-    { nombre: 'Juveniles', edades: '17 a 18 años' },
+    { nombre: 'Mini', edades: '8 a 10 años', horario: 'martes y jueves · 17 a 18 h',
+      descripcion: 'Juegos con pelota, coordinación y las primeras reglas. Acá todo es juego.' },
+    { nombre: 'Infantiles', edades: '11 a 12 años', horario: 'martes y jueves · 18 a 19:15 h',
+      descripcion: 'Pase, recepción, lanzamiento y los primeros partidos.' },
+    { nombre: 'Menores', edades: '13 a 14 años', horario: 'lunes y miércoles · 17 a 18:30 h',
+      descripcion: 'Fundamentos de ataque y defensa, y los primeros torneos.' },
+    { nombre: 'Cadetes', edades: '15 a 16 años', horario: 'martes y jueves · 19:15 a 20:30 h',
+      descripcion: 'Sistemas de juego, lanzamiento y preparación física adaptada.' },
+    { nombre: 'Juveniles', edades: '17 a 18 años', horario: 'lunes y miércoles · 20:30 a 22 h',
+      descripcion: 'Competencia en serio y el paso a Primera.' },
+  ],
+
+  /* Preguntas de las familias (sección "Familias" del inicio). La primera sale abierta.
+     Sin preguntas, la sección no se muestra. LAS RESPUESTAS DE ACÁ SON DE MUESTRA: revisalas. */
+  preguntas: [
+    { pregunta: '¿Hay que saber jugar?',
+      respuesta: 'No. Se puede arrancar sin haber tocado nunca una pelota de handball: en la práctica se aprende jugando y cada un@ va a su ritmo.' },
+    { pregunta: '¿Desde qué edad pueden venir?',
+      respuesta: 'Desde los 8 años, en Mini. Arriba, con el año de nacimiento, ves en qué categoría entrena. Si es más chic@, escribinos igual y te contamos.' },
+    { pregunta: '¿Hay lugar para chicas y chicos?',
+      respuesta: 'Sí, el equipo tiene rama femenina y masculina. En el mensaje contanos cuál y te pasamos el horario.' },
+    { pregunta: '¿Cuánto sale?',
+      respuesta: 'La primera práctica es para conocernos. La cuota y lo que cuesta federarse te lo pasamos por WhatsApp cuando nos escribís.' },
+    { pregunta: '¿Qué piden para jugar partidos oficiales?',
+      respuesta: 'Para competir en FECOBAL hay que estar federad@, con el apto médico (EMMAC) y el seguro al día. Te explicamos el trámite cuando decidas seguir.' },
+    { pregunta: '¿Hay viajes?',
+      respuesta: 'Sí, a los partidos del torneo. Avisamos con tiempo por el grupo de la categoría, y el traslado y el arbitraje se reparten entre las familias.' },
   ],
 
   /* Partidos (por ahora inventados: una fecha cada domingo). rama: 'femenino' o 'masculino'.

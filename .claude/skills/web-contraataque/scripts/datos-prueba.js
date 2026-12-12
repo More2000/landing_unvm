@@ -9,6 +9,9 @@ window.DATOS = {
   /* Con true se ve un aviso de "datos de ejemplo" arriba de todo. */
   ejemplo: true,
 
+  /* Año de la temporada (vacío: el año en curso, 2026 con la fecha fija de las pruebas). */
+  temporada: '',
+
   equipo: {
     nombre: 'Universitario VM Handball',          // nombre completo: pestaña del navegador, pie, mensajes
     corto: 'Universitario VM',                    // en los partidos: Universitario VM vs ...
@@ -87,16 +90,37 @@ window.DATOS = {
     ],
   },
 
-  /* Categorías inferiores (las de primera son el plantel de arriba). Por ahora van el
-     nombre y las edades; cuando estén los planteles, se cargan igual que los de primera:
-     { nombre: 'Cadetes', edades: '15 a 16 años', femenino: [ ... ], masculino: [ ... ] },
+  /* Categorías inferiores (las de primera son el plantel de arriba): nombre, edades,
+     horario y qué hacen; cuando estén los planteles, se cargan igual que los de primera:
+     { nombre: 'Cadetes', edades: '15 a 16 años', horario: '...', descripcion: '...', femenino: [ ... ], masculino: [ ... ] },
      El orden de la lista es el orden en la web. */
   categorias: [
-    { nombre: 'Mini', edades: '8 a 10 años' },
-    { nombre: 'Infantiles', edades: '11 a 12 años' },
-    { nombre: 'Menores', edades: '13 a 14 años' },
-    { nombre: 'Cadetes', edades: '15 a 16 años' },
-    { nombre: 'Juveniles', edades: '17 a 18 años' },
+    { nombre: 'Mini', edades: '8 a 10 años', horario: 'martes y jueves · 17 a 18 h',
+      descripcion: 'Juegos con pelota, coordinación y las primeras reglas. Acá todo es juego.' },
+    { nombre: 'Infantiles', edades: '11 a 12 años', horario: 'martes y jueves · 18 a 19:15 h',
+      descripcion: 'Pase, recepción, lanzamiento y los primeros partidos.' },
+    { nombre: 'Menores', edades: '13 a 14 años', horario: 'lunes y miércoles · 17 a 18:30 h',
+      descripcion: 'Fundamentos de ataque y defensa, y los primeros torneos.' },
+    { nombre: 'Cadetes', edades: '15 a 16 años', horario: 'martes y jueves · 19:15 a 20:30 h',
+      descripcion: 'Sistemas de juego, lanzamiento y preparación física adaptada.' },
+    { nombre: 'Juveniles', edades: '17 a 18 años', horario: 'lunes y miércoles · 20:30 a 22 h',
+      descripcion: 'Competencia en serio y el paso a Primera.' },
+  ],
+
+  /* Preguntas de las familias. La primera sale abierta. */
+  preguntas: [
+    { pregunta: '¿Hay que saber jugar?',
+      respuesta: 'No. Se puede arrancar sin haber tocado nunca una pelota de handball: en la práctica se aprende jugando y cada un@ va a su ritmo.' },
+    { pregunta: '¿Desde qué edad pueden venir?',
+      respuesta: 'Desde los 8 años, en Mini. Arriba, con el año de nacimiento, ves en qué categoría entrena. Si es más chic@, escribinos igual y te contamos.' },
+    { pregunta: '¿Hay lugar para chicas y chicos?',
+      respuesta: 'Sí, el equipo tiene rama femenina y masculina. En el mensaje contanos cuál y te pasamos el horario.' },
+    { pregunta: '¿Cuánto sale?',
+      respuesta: 'La primera práctica es para conocernos. La cuota y lo que cuesta federarse te lo pasamos por WhatsApp cuando nos escribís.' },
+    { pregunta: '¿Qué piden para jugar partidos oficiales?',
+      respuesta: 'Para competir en FECOBAL hay que estar federad@, con el apto médico (EMMAC) y el seguro al día. Te explicamos el trámite cuando decidas seguir.' },
+    { pregunta: '¿Hay viajes?',
+      respuesta: 'Sí, a los partidos del torneo. Avisamos con tiempo por el grupo de la categoría, y el traslado y el arbitraje se reparten entre las familias.' },
   ],
 
   /* Partidos. rama: 'femenino' o 'masculino' · local: true si jugamos en casa.

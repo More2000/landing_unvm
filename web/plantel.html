@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Plantel · Universitario VM Handball</title>
 <meta name="description" content="Plantel de Universitario VM Handball: primera femenina y masculina, cuerpo técnico y categorías inferiores desde los 8 años.">
-<meta name="theme-color" content="#081230">
+<meta name="theme-color" content="#1A237E">
 <!-- Vista previa al compartir el enlace (WhatsApp, redes). Si cambia el nombre del equipo,
      cambialo también acá y en <title>: estos textos no salen de datos.js.
      og:url y og:image llevan la dirección completa de la web publicada (GitHub Pages):
@@ -25,13 +25,14 @@
 <link rel="apple-touch-icon" href="icono-180.png">
 <script>
   /* Modo claro: si la persona lo eligió, se aplica antes de pintar la página (así no parpadea).
-     Sin elegir nada, la web es oscura. */
+     Sin elegir nada, la web es oscura. La clase "js" deja la barra de arriba transparente sobre la portada. */
+  document.documentElement.classList.add('js');
   try { if (localStorage.getItem('hb-tema') === 'claro') document.documentElement.dataset.tema = 'claro'; } catch (e) {}
-  /* Las dos letras principales se piden antes, solo con la web publicada
+  /* Las dos letras de arriba de todo se piden antes, solo con la web publicada
      (abriendo el archivo con doble clic el navegador no lo permite y llena la consola de errores) */
-  if (/^https?:$/.test(location.protocol)) ['big-shoulders-display-latin-900', 'barlow-latin-400'].forEach(function (f) {
+  if (/^https?:$/.test(location.protocol)) ['barlow-condensed-latin-800-italic', 'barlow-latin-400-normal'].forEach(function (f) {
     var l = document.createElement('link');
-    l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous'; l.href = 'fuentes/' + f + '-normal.woff2';
+    l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous'; l.href = 'fuentes/' + f + '.woff2';
     document.head.appendChild(l);
   });
 </script>
@@ -40,89 +41,89 @@
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-<!-- Página del plantel. La barra de arriba, el menú y el pie son los mismos del inicio
+<!-- Página del plantel. La barra de arriba, el menú, el cierre y el pie son los mismos del inicio
      (index.html): si se cambia algo de esas partes, hay que cambiarlo en las dos páginas. -->
 <div class="site site-a">
-  <div class="a-util">
-    <p class="a-demo" data-demo hidden><span>Versión de prueba<span class="a-demo-mas"> · Los datos son de ejemplo</span></span></p>
-    <div class="a-util-r">
-      <span class="a-redes" data-redes></span>
-      <button type="button" class="a-tema" aria-label="Modo claro" aria-pressed="false" data-boton-tema><i data-ic="sol" class="a-ic-sol"></i><i data-ic="luna" class="a-ic-luna"></i></button>
-    </div>
-  </div>
-
-  <header class="a-top">
+  <header class="a-top" data-top>
     <a class="a-logo" href="index.html" aria-label="Universitario VM Handball, ir al inicio">
       <img class="a-mark" src="img/escudo.png" alt="" width="207" height="240" data-logo>
       <span class="a-wm"><b data-wm1>Universitario</b><span data-wm2>VM Handball</span></span>
     </a>
     <nav class="a-dnav" aria-label="Secciones">
-      <a href="index.html#novedades">Novedades</a><a href="index.html#fixture">Fixture</a><a href="plantel.html" aria-current="page">Plantel</a><a href="index.html#galeria">Galería</a><a href="index.html#sumate">Sumate</a>
+      <a href="index.html#fixture">Fixture</a><a href="index.html#categorias">Categorías</a><a href="index.html#novedades">Novedades</a><a href="plantel.html" aria-current="page">Plantel</a><a href="index.html#galeria">Galería</a><a href="index.html#familias">Familias</a><a href="index.html#sumate">Sumate</a>
     </nav>
-    <div class="a-switch" role="radiogroup" aria-label="Rama" data-switch>
-      <button type="button" role="radio" aria-checked="true" data-rama="todos">Todo</button>
-      <button type="button" role="radio" aria-checked="false" data-rama="fem">Fem</button>
-      <button type="button" role="radio" aria-checked="false" data-rama="masc">Masc</button>
+    <div class="a-acc">
+      <span class="a-redes" data-redes></span>
+      <button type="button" class="a-ib a-tema" aria-label="Modo claro" aria-pressed="false" data-boton-tema><i data-ic="sun" class="a-ic-sol"></i><i data-ic="moon" class="a-ic-luna"></i></button>
+      <button type="button" class="a-burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu" data-burger><span></span></button>
     </div>
-    <button type="button" class="a-burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu" data-burger><i data-ic="menu"></i></button>
-    <nav class="a-menu" id="menu" aria-label="Secciones" data-menu hidden>
-      <a href="index.html#novedades"><span>01</span>Novedades</a>
-      <a href="index.html#fixture"><span>02</span>Fixture</a>
-      <a href="plantel.html" aria-current="page"><span><i data-ic="arrowR"></i></span>Plantel</a>
-      <a href="index.html#galeria"><span>03</span>Galería</a>
-      <a href="index.html#sumate"><span>04</span>Sumate</a>
-    </nav>
   </header>
-
-  <noscript><p class="a-noscript">Para ver el plantel, activá JavaScript en el navegador.</p></noscript>
+  <nav class="a-menu" id="menu" aria-label="Secciones" data-menu>
+    <a href="index.html#fixture">Fixture</a>
+    <a href="index.html#categorias">Categorías</a>
+    <a href="index.html#primera-practica">Primera práctica</a>
+    <a href="index.html#novedades">Novedades</a>
+    <a href="plantel.html" aria-current="page">Plantel</a>
+    <a href="index.html#galeria">Galería</a>
+    <a href="index.html#familias">Familias</a>
+    <a href="index.html#sumate">Sumate</a>
+  </nav>
 
   <main id="contenido">
-    <section class="a-phead" id="inicio" data-sec="inicio">
-      <p class="a-kicker"><span class="a-pulse"></span><span>Temporada <span data-year></span><span data-torneo></span></span></p>
-      <h1 class="a-ph1">Plantel</h1>
-      <p class="a-lead" data-plantel-intro>Primera femenina y masculina, y categorías inferiores.</p>
-      <div class="a-team">
-        <div class="a-team-art" data-art="team"></div>
-        <div class="a-team-body">
-          <p class="a-team-txt">Estudiantes de distintas carreras que entrenan juntos todo el año. Hay lugar para quien recién empieza y para quien ya juega federado.</p>
-          <div class="a-stats" data-stats></div>
-        </div>
+    <section class="a-phero" id="inicio" data-sec="inicio">
+      <div>
+        <h1 class="a-ph1">Plantel</h1>
+        <p class="a-lead" data-plantel-intro>Primera femenina y masculina, y categorías inferiores.</p>
+        <p class="a-demo" data-demo hidden>Versión de prueba: los nombres y los números son de ejemplo.</p>
+        <noscript><p class="a-noscript">Para ver el plantel, activá JavaScript en el navegador.</p></noscript>
+        <div class="a-stats" data-stats></div>
       </div>
+      <div class="a-team-art" data-art="team"></div>
     </section>
 
-    <section class="a-sec" id="primera" data-sec="primera">
-      <header class="a-sec-head a-sin-num"><h2>Primera</h2><p>Jugadoras, jugadores y cuerpo técnico</p></header>
-      <div class="a-seg" role="radiogroup" aria-label="Rama del plantel" data-seg>
-        <button type="button" role="radio" aria-checked="true" data-rama="todos">Todo</button>
-        <button type="button" role="radio" aria-checked="false" data-rama="fem">Femenino</button>
-        <button type="button" role="radio" aria-checked="false" data-rama="masc">Masculino</button>
-      </div>
+    <section class="a-band" id="primera" data-sec="primera">
+      <header class="a-head a-head-fila">
+        <div><h2>Primera</h2><p>Jugadoras, jugadores y cuerpo técnico.</p></div>
+        <div class="a-seg" role="radiogroup" aria-label="Rama del plantel" data-seg>
+          <span class="ind" aria-hidden="true"></span>
+          <button type="button" role="radio" aria-checked="true" data-rama="todos">Todo</button>
+          <button type="button" role="radio" aria-checked="false" data-rama="fem">Femenino</button>
+          <button type="button" role="radio" aria-checked="false" data-rama="masc">Masculino</button>
+        </div>
+      </header>
       <div data-roster></div>
     </section>
 
-    <section class="a-sec" id="inferiores" data-sec="inferiores">
-      <header class="a-sec-head a-sin-num"><h2>Inferiores</h2><p>Las categorías formativas, por edad</p></header>
+    <section class="a-band a-band-2" id="inferiores" data-sec="inferiores">
+      <header class="a-head a-head-fila">
+        <div><h2>Inferiores</h2><p>Las categorías formativas, por edad.</p></div>
+        <a class="a-mas" href="index.html#categorias">Buscá la tuya por año de nacimiento <i data-ic="arrowRight"></i></a>
+      </header>
       <div class="a-cats" data-cats></div>
       <div data-cat-roster></div>
     </section>
 
-    <section class="a-sec a-fin">
-      <p class="a-join-lead">¿Querés jugar? <em data-lugar-edad>No hace falta experiencia.</em></p>
-      <a class="a-btn a-btn-on" href="index.html#sumate">Sumate <i data-ic="arrowR"></i></a>
+    <section class="a-band a-roja a-fin">
+      <div>
+        <h2>¿Querés jugar?</h2>
+        <p data-lugar-edad>No hace falta experiencia.</p>
+      </div>
+      <a class="a-btn a-btn-blanco" href="index.html#sumate" data-cta>Quiero ir a una práctica <i data-ic="arrowRight"></i></a>
     </section>
   </main>
 
+  <div class="a-gigante" aria-hidden="true"><svg viewBox="0 0 1000 150"><rect x="0" y="138" width="1000" height="12"/><text x="0" y="128" textLength="975" lengthAdjust="spacingAndGlyphs" data-gigante>UNIVERSITARIO</text></svg></div>
   <footer class="a-foot">
-    <p class="a-foot-big" aria-hidden="true" data-sigla>UNVM</p>
     <div class="a-foot-row">
       <div class="a-foot-id">
         <img class="a-foot-logo" src="img/escudo.png" alt="" width="207" height="240" data-logo>
-        <p>Equipo de handball de la<br><span data-universidad>Universidad Nacional de Villa María</span></p>
+        <p><b data-nombre>Universitario VM Handball</b>Equipo de handball de la <span data-universidad>Universidad Nacional de Villa María</span></p>
       </div>
       <div class="a-social" data-social></div>
     </div>
-    <p class="a-copy">© <span data-year></span> <span data-nombre>Universitario VM Handball</span></p>
+    <p class="a-copy">© <span data-year></span> <span data-nombre>Universitario VM Handball</span><span data-demo hidden> · Versión de prueba con datos de ejemplo</span></p>
   </footer>
+  <div class="a-barra" data-barra><a class="a-btn" href="index.html#sumate" tabindex="-1">Quiero ir a una práctica <i data-ic="arrowRight"></i></a></div>
 </div>
 
 <script src="js/datos.js"></script>

@@ -1,23 +1,30 @@
 # Universitario VM Handball · web del equipo
 
-La web de **Universitario VM Handball**, el equipo de handball de la Universidad Nacional de Villa María. El equipo comparó tres propuestas de diseño y eligió **A · Contraataque**: la web está en [`web/`](web/), con el escudo y el nombre del equipo, y con datos de ejemplo hasta que se carguen los reales.
+La web de **Universitario VM Handball**, el equipo de handball de la Universidad Nacional de Villa María. El equipo comparó tres propuestas de diseño y eligió **A · Contraataque**; después sumó un diseño propio (la v4: bandas azul, roja y blanca, letra condensada en itálica, botones de vidrio y la cancha dibujada en la portada). La web de [`web/`](web/) mezcla los dos: el sistema de diseño de la v4 con lo que ya funcionaba de Contraataque. Tiene el escudo y el nombre del equipo, y datos de ejemplo hasta que se carguen los reales.
 
 **Publicada en: https://more2000.github.io/landing_unvm/**
 
 > Mientras la web esté en modo ejemplo, el plantel, los resultados y las noticias son **inventados**, y las "fotos" son ilustraciones que ocupan el lugar de las reales. El fixture también es inventado: una fecha cada domingo, desde septiembre de 2026 hasta marzo de 2027, contra localidades de Córdoba (las dos ramas juegan el mismo día).
 
-![La web en el teléfono: inicio, fixture, plantel, categorías inferiores y Sumate](capturas/web-telefono.jpg)
+![La web en el teléfono: portada, próximos partidos, fixture, categorías, plantel y formulario](capturas/web-telefono.jpg)
 
 ## La web
 
-Tiene dos páginas: el **inicio** y el **plantel**. Un interruptor arriba de todo (Todo · Fem · Masc) filtra la página entera por rama, y en la franja de más arriba están Instagram, Facebook y el botón del **modo claro** (la web es oscura salvo que alguien elija la clara, y cada navegador se acuerda). Las secciones:
+Tiene dos páginas: el **inicio** y el **plantel**. La acción principal es una sola, **Quiero ir a una práctica**, que lleva al formulario. Arriba están Instagram, Facebook y el botón del **modo claro** (la web es oscura salvo que alguien elija la clara, y cada navegador se acuerda). Las secciones del inicio:
 
-- **Inicio**: el próximo partido, con cuenta regresiva y un botón para agendarlo en el calendario del celular.
-- **Novedades** (e): la última nota destacada y las anteriores en lista, con enlace al posteo si lo hay.
-- **Fixture** (a): los próximos 4 partidos y actividades, y el calendario del mes: tocando un día se ve lo de ese día, con el resultado (G, P o E) de lo que ya se jugó, y "Lo próximo" aparece cuando un mes no tiene partidos.
+- **Portada**: *Somos la UNVM en la cancha*, con la cancha dibujada y una jugadora que tira al arco.
+- **Próximos partidos**, en una banda roja: el de femenino y el de masculino, uno al lado del otro, con cuenta regresiva y un botón para agendarlo en el calendario del celular.
+- **Fixture** (a): los próximos 4 partidos y actividades, y el calendario del mes: tocando un día se ve lo de ese día, con el resultado (G, P o E) de lo que ya se jugó. Un selector filtra por rama (Todo, Femenino, Masculino).
+- **Categorías**: escribís el año de nacimiento y la web te dice en qué categoría entrenás: Mini (8 a 10 años), Infantiles (11 a 12), Menores (13 a 14), Cadetes (15 a 16), Juveniles (17 a 18) o Primera. Cada una tiene su pestaña con los años de nacimiento, el horario y qué hacen.
+- **Tu primera práctica, paso a paso**: qué traer y qué pasa desde que escribís hasta que te quedás.
+- **¿Ya jugás y buscás club?**: tocás tu posición en la cancha y se suma a tu mensaje.
+- **Novedades** (e): la última nota destacada y las anteriores en lista.
 - **Galería** (c): un álbum por partido, con visor de fotos (se pasa con el dedo o con las flechas).
-- **Sumate** (b): días, horarios y lugar de entrenamiento, las categorías por edad y un formulario que abre WhatsApp con el mensaje listo para el número del equipo.
-- **Plantel** (d y f), en su propia página: jugadoras y jugadores de primera de cada rama, con número y posición, el cuerpo técnico y las **categorías inferiores**: Mini (8 a 10 años), Infantiles (11 a 12), Menores (13 a 14), Cadetes (15 a 16) y Juveniles (17 a 18). Sus planteles se suman cuando estén.
+- **Lo que nos preguntan las familias**: si hay que saber jugar, desde qué edad, cuánto sale, qué piden para jugar partidos oficiales.
+- **Sumate a una práctica** (b): un formulario corto que muestra cómo va a llegar el mensaje y abre WhatsApp con el mensaje listo para el número del equipo.
+- **Plantel** (d y f), en su propia página: jugadoras y jugadores de primera de cada rama, con número y posición, el cuerpo técnico y las categorías inferiores. Sus planteles se suman cuando estén.
+
+Lo que el club todavía no confirmó (los horarios de las categorías y las respuestas de las familias) aparece **marcado como muestra** en la misma página.
 
 ![La web en la computadora](capturas/web-escritorio.jpg)
 
@@ -38,7 +45,8 @@ Se publica sola con GitHub Pages: cada cambio que llega a `web/` en la rama prin
 Ya están el nombre (**Universitario VM Handball**, como en Instagram), el escudo, el WhatsApp del formulario y la publicación. Falta:
 
 - Plantel de cada rama: nombre, apellido, número y posición (por ahora son nombres inventados). Y, cuando estén, los planteles de las categorías inferiores.
-- Fixture real (sirve un Excel, PDF o captura), y los días, horarios y lugar de entrenamiento reales.
+- Fixture real (sirve un Excel, PDF o captura), y los días, horarios y lugar de entrenamiento reales, también los de cada categoría.
+- Confirmar las respuestas de las preguntas de las familias (cuota, federación, apto médico, viajes).
 - Fotos reales, ordenadas por partido, con permiso de quienes aparecen.
 - Confirmar que se puede usar el escudo de la UNVM en la web (es de la universidad).
 - Quién va a cargar las novedades y cada cuánto.
@@ -50,7 +58,7 @@ El escudo que mandó el equipo, sin el fondo blanco, está en [`recursos/`](recu
 - [`escudo-unvm-sin-fondo.png`](recursos/escudo-unvm-sin-fondo.png): fondo transparente, para usar sobre fondos claros (documentos, flyers, la camiseta blanca).
 - [`escudo-unvm-placa-blanca.png`](recursos/escudo-unvm-placa-blanca.png): con una placa blanca con forma de escudo alrededor, para fondos oscuros. Es la que usa la web: sin la placa, el azul del escudo no se ve sobre el azul de fondo.
 
-El rojo de la web es el mismo del escudo (`#d60e18`).
+La web usa los colores del club: azul `#1A237E` y rojo `#D32F2F`.
 
 ## Cómo se eligió: las tres propuestas
 

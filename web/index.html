@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Universitario VM Handball · Equipo de la Universidad Nacional de Villa María</title>
-<meta name="description" content="Handball universitario en Villa María. Femenino y masculino, de cero a federado: fixture, plantel, fotos, novedades y cómo sumarte al equipo.">
-<meta name="theme-color" content="#081230">
+<meta name="description" content="Handball de la UNVM en Villa María. Femenino y masculino, desde los 8 años hasta Primera: fixture, categorías, fotos, novedades y cómo venir a tu primera práctica.">
+<meta name="theme-color" content="#1A237E">
 <!-- Vista previa al compartir el enlace (WhatsApp, redes). Si cambia el nombre del equipo,
      cambialo también acá y en <title>: estos textos no salen de datos.js.
      og:url y og:image llevan la dirección completa de la web publicada (GitHub Pages):
@@ -15,7 +15,7 @@
 <meta property="og:locale" content="es_AR">
 <meta property="og:site_name" content="Universitario VM Handball">
 <meta property="og:title" content="Universitario VM Handball · Somos la UNVM en la cancha">
-<meta property="og:description" content="Handball universitario en Villa María. Femenino y masculino, de cero a federado.">
+<meta property="og:description" content="Handball en Villa María, femenino y masculino. Vení a probar: para la primera práctica no hace falta saber jugar.">
 <meta property="og:image" content="https://more2000.github.io/landing_unvm/compartir.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,13 +25,14 @@
 <link rel="apple-touch-icon" href="icono-180.png">
 <script>
   /* Modo claro: si la persona lo eligió, se aplica antes de pintar la página (así no parpadea).
-     Sin elegir nada, la web es oscura. */
+     Sin elegir nada, la web es oscura. La clase "js" deja la barra de arriba transparente sobre la portada. */
+  document.documentElement.classList.add('js');
   try { if (localStorage.getItem('hb-tema') === 'claro') document.documentElement.dataset.tema = 'claro'; } catch (e) {}
-  /* Las dos letras principales se piden antes, solo con la web publicada
+  /* Las dos letras de arriba de todo se piden antes, solo con la web publicada
      (abriendo el archivo con doble clic el navegador no lo permite y llena la consola de errores) */
-  if (/^https?:$/.test(location.protocol)) ['big-shoulders-display-latin-900', 'barlow-latin-400'].forEach(function (f) {
+  if (/^https?:$/.test(location.protocol)) ['barlow-condensed-latin-800-italic', 'barlow-latin-400-normal'].forEach(function (f) {
     var l = document.createElement('link');
-    l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous'; l.href = 'fuentes/' + f + '-normal.woff2';
+    l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous'; l.href = 'fuentes/' + f + '.woff2';
     document.head.appendChild(l);
   });
 </script>
@@ -40,124 +41,227 @@
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 
+<!-- La barra de arriba, el menú, el cierre y el pie están repetidos en plantel.html:
+     si se cambia algo de esas partes, hay que cambiarlo en las dos páginas. -->
 <div class="site site-a">
-  <div class="a-util">
-    <p class="a-demo" data-demo hidden><span>Versión de prueba<span class="a-demo-mas"> · Los datos son de ejemplo</span></span></p>
-    <div class="a-util-r">
-      <span class="a-redes" data-redes></span>
-      <button type="button" class="a-tema" aria-label="Modo claro" aria-pressed="false" data-boton-tema><i data-ic="sol" class="a-ic-sol"></i><i data-ic="luna" class="a-ic-luna"></i></button>
-    </div>
-  </div>
-
-  <header class="a-top">
+  <header class="a-top" data-top>
     <a class="a-logo" href="#inicio" aria-label="Universitario VM Handball, ir al inicio">
       <img class="a-mark" src="img/escudo.png" alt="" width="207" height="240" data-logo>
       <span class="a-wm"><b data-wm1>Universitario</b><span data-wm2>VM Handball</span></span>
     </a>
     <nav class="a-dnav" aria-label="Secciones">
-      <a href="#novedades">Novedades</a><a href="#fixture">Fixture</a><a href="plantel.html">Plantel</a><a href="#galeria">Galería</a><a href="#sumate">Sumate</a>
+      <a href="#fixture">Fixture</a><a href="#categorias">Categorías</a><a href="#novedades">Novedades</a><a href="plantel.html">Plantel</a><a href="#galeria">Galería</a><a href="#familias">Familias</a><a href="#sumate">Sumate</a>
     </nav>
-    <div class="a-switch" role="radiogroup" aria-label="Rama" data-switch>
-      <button type="button" role="radio" aria-checked="true" data-rama="todos">Todo</button>
-      <button type="button" role="radio" aria-checked="false" data-rama="fem">Fem</button>
-      <button type="button" role="radio" aria-checked="false" data-rama="masc">Masc</button>
+    <div class="a-acc">
+      <span class="a-redes" data-redes></span>
+      <button type="button" class="a-ib a-tema" aria-label="Modo claro" aria-pressed="false" data-boton-tema><i data-ic="sun" class="a-ic-sol"></i><i data-ic="moon" class="a-ic-luna"></i></button>
+      <button type="button" class="a-burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu" data-burger><span></span></button>
     </div>
-    <button type="button" class="a-burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu" data-burger><i data-ic="menu"></i></button>
-    <nav class="a-menu" id="menu" aria-label="Secciones" data-menu hidden>
-      <a href="#novedades"><span>01</span>Novedades</a>
-      <a href="#fixture"><span>02</span>Fixture</a>
-      <a href="plantel.html"><span><i data-ic="arrowR"></i></span>Plantel</a>
-      <a href="#galeria"><span>03</span>Galería</a>
-      <a href="#sumate"><span>04</span>Sumate</a>
-    </nav>
   </header>
-
-  <noscript><p class="a-noscript">Para ver el fixture, las novedades y las fotos, activá JavaScript en el navegador.</p></noscript>
+  <nav class="a-menu" id="menu" aria-label="Secciones" data-menu>
+    <a href="#fixture">Fixture</a>
+    <a href="#categorias">Categorías</a>
+    <a href="#primera-practica">Primera práctica</a>
+    <a href="#novedades">Novedades</a>
+    <a href="plantel.html">Plantel</a>
+    <a href="#galeria">Galería</a>
+    <a href="#familias">Familias</a>
+    <a href="#sumate">Sumate</a>
+  </nav>
 
   <main id="contenido">
     <section class="a-hero" id="inicio" data-sec="inicio">
-      <div class="a-hero-art" data-art="hero" aria-hidden="true"></div>
-      <p class="a-kicker"><span class="a-pulse"></span><span>Temporada <span data-year></span><span data-torneo></span></span></p>
-      <h1 class="a-h1"><span>Somos</span><span>la <em data-sigla>UNVM</em></span><span>en la</span><span>cancha.</span></h1>
-      <p class="a-lead">Handball universitario en Villa María. Femenino y masculino, de cero a federado.</p>
-      <div class="a-cta">
-        <a class="a-btn a-btn-on" href="#sumate">Sumate <i data-ic="arrowR"></i></a>
-        <a class="a-btn" href="#fixture">Ver fixture</a>
+      <h1 class="a-h1"><span class="w" style="--i:0">Somos</span> <span class="w" style="--i:1">la</span> <span class="w" style="--i:2"><em data-sigla>UNVM</em></span> <span class="w" style="--i:3">en</span> <span class="w" style="--i:4">la</span> <span class="w" style="--i:5">cancha</span></h1>
+      <p class="a-lead" data-lead>El handball de la UNVM en Villa María. Femenino y masculino, de cero a federado. Para la primera práctica no hace falta saber jugar.</p>
+      <a class="a-btn" href="#sumate" data-cta>Quiero ir a una práctica <i data-ic="arrowRight"></i></a>
+      <p class="a-demo" data-demo hidden>Versión de prueba: los datos de esta página son de ejemplo.</p>
+      <noscript><p class="a-noscript">Para ver el fixture, las categorías y las fotos, activá JavaScript en el navegador.</p></noscript>
+      <div class="a-cancha" aria-hidden="true">
+        <!-- La cancha vista desde el área: líneas de 6, 7 y 9 metros y el arco. La jugadora o el jugador
+             que tira sale de figuras.js (se dibuja en data-tirador) -->
+        <svg viewBox="0 110 1000 410" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <clipPath id="a-cl"><rect x="60" y="0" width="880" height="520"/></clipPath>
+            <radialGradient id="a-luz" cx="50%" cy="100%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect x="0" y="110" width="1000" height="410" fill="url(#a-luz)"/>
+          <g clip-path="url(#a-cl)" fill="none" stroke="#fff">
+            <path d="M200 520A240 240 0 0 1 440 280H560A240 240 0 0 1 800 520Z" fill="#0F1655" fill-opacity=".85" stroke="none"/>
+            <path class="a-traza" d="M200 520A240 240 0 0 1 440 280H560A240 240 0 0 1 800 520" stroke-width="4"/>
+            <path d="M80 520A360 360 0 0 1 440 160H560A360 360 0 0 1 920 520" stroke-width="3" stroke-dasharray="18 14" opacity=".5"/>
+            <line x1="480" y1="240" x2="520" y2="240" stroke-width="4" opacity=".7"/>
+          </g>
+          <line x1="60" y1="110" x2="60" y2="520" stroke="#fff" stroke-width="3" opacity=".3"/>
+          <line x1="940" y1="110" x2="940" y2="520" stroke="#fff" stroke-width="3" opacity=".3"/>
+          <rect class="a-red" x="436" y="496" width="128" height="24" fill="none" stroke="#D32F2F" stroke-width="8"/>
+          <g class="a-tirador" data-tirador></g>
+          <path class="a-tiro" d="M338 300Q440 340 548 500" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+          <g class="a-pelota"><circle cx="548" cy="500" r="11" fill="#fff"/><path d="M539 494q9 6 18 0M539 506q9-6 18 0" stroke="#1A237E" stroke-width="2" fill="none"/></g>
+        </svg>
       </div>
-      <div class="a-next" data-nextmatch></div>
     </section>
 
-    <div class="a-marquee" aria-hidden="true">
-      <div class="a-marquee-track">
-        <span data-nombre>Universitario VM Handball</span><span>Femenino</span><span>Masculino</span><span data-ciudad>Villa María</span><span>Sumate</span>
-        <span data-nombre>Universitario VM Handball</span><span>Femenino</span><span>Masculino</span><span data-ciudad>Villa María</span><span>Sumate</span>
-      </div>
-    </div>
-
-    <section class="a-sec" id="novedades" data-sec="novedades">
-      <header class="a-sec-head"><span class="a-num">01</span><h2>Novedades</h2><p>Del equipo y de la universidad</p></header>
-      <div class="a-news" data-news></div>
+    <section class="a-band a-roja" id="proximos" data-sec="proximos">
+      <header class="a-head a-head-fila">
+        <div><h2>Próximos partidos</h2><p data-temporada>Femenino y masculino</p></div>
+        <a class="a-mas" href="#fixture">Ver el fixture completo <i data-ic="arrowRight"></i></a>
+      </header>
+      <div class="a-prox" data-proximos></div>
     </section>
 
-    <section class="a-sec" id="fixture" data-sec="fixture">
-      <header class="a-sec-head"><span class="a-num">02</span><h2>Fixture</h2><p>Próximos partidos y calendario</p></header>
+    <section class="a-band" id="fixture" data-sec="fixture">
+      <header class="a-head-fila a-head">
+        <div><h2>Fixture</h2><p>Lo que viene y el calendario de la temporada. Tocá un día para ver sus partidos.</p></div>
+        <div class="a-seg" role="radiogroup" aria-label="Rama del fixture" data-seg>
+          <span class="ind" aria-hidden="true"></span>
+          <button type="button" role="radio" aria-checked="true" data-rama="todos">Todo</button>
+          <button type="button" role="radio" aria-checked="false" data-rama="fem">Femenino</button>
+          <button type="button" role="radio" aria-checked="false" data-rama="masc">Masculino</button>
+        </div>
+      </header>
       <div class="a-cal" data-cal></div>
     </section>
 
-    <section class="a-sec" id="galeria" data-sec="galeria">
-      <header class="a-sec-head"><span class="a-num">03</span><h2>Galería</h2><p>Un álbum por partido</p>
-        <div class="a-slide" data-slide hidden><button type="button" class="a-sq" data-desliza="-1" aria-label="Álbumes anteriores"><i data-ic="chevL"></i></button><button type="button" class="a-sq" data-desliza="1" aria-label="Más álbumes"><i data-ic="chevR"></i></button></div>
+    <section class="a-band a-band-2" id="categorias" data-sec="categorias">
+      <header class="a-head"><h2>¿En qué categoría entrenás?</h2><p>Poné tu año de nacimiento, o el de tu hij@, y te mostramos el grupo y cuándo entrena.</p></header>
+      <div class="a-cat-top">
+        <div class="a-buscar">
+          <label for="anio">Año de nacimiento</label>
+          <div class="a-campo"><i data-ic="usersThree"></i><input id="anio" type="text" inputmode="numeric" maxlength="4" placeholder="Ej: 2013" autocomplete="off" data-anio></div>
+          <p class="a-hallado" aria-live="polite" data-res>O tocá la categoría.</p>
+        </div>
+        <div class="a-tabs" role="tablist" aria-label="Categorías" data-tabs><span class="ind" aria-hidden="true"></span></div>
+      </div>
+      <article class="a-ficha" role="tabpanel" data-ficha></article>
+      <p class="a-muestra" data-cat-nota></p>
+    </section>
+
+    <section class="a-band a-roja" id="primera-practica" data-sec="primera-practica">
+      <div class="a-pp">
+        <div>
+          <h2>Tu primera práctica, paso a paso</h2>
+          <h3 class="a-traer-t">Qué traer</h3>
+          <ul class="a-traer">
+            <li class="vidrio"><i data-ic="tShirt"></i>Ropa cómoda para moverte</li>
+            <li class="vidrio"><i data-ic="sneakerMove"></i>Zapatillas de deporte</li>
+            <li class="vidrio"><i data-ic="drop"></i>Una botella de agua y ganas</li>
+          </ul>
+        </div>
+        <ol class="a-linea">
+          <li><span class="a-nodo"><i data-ic="chatCircleDots"></i></span><div><h3>Nos escribís</h3><p>Desde el formulario de abajo. Te respondemos con el día y el horario de tu categoría.</p></div></li>
+          <li><span class="a-nodo"><i data-ic="handWaving"></i></span><div><h3>Venís y te presentamos al grupo</h3><p>Llegá unos minutos antes. Te recibe quien entrena a tu categoría y te cuenta cómo es la práctica.</p></div></li>
+          <li><span class="a-nodo"><i data-ic="target"></i></span><div><h3>Entrenás con tu categoría</h3><p>Entrada en calor, ejercicios con pelota y un rato de juego. Si nunca jugaste, vas a tu ritmo.</p></div></li>
+          <li><span class="a-nodo"><i data-ic="handshake"></i></span><div><h3>Si te gustó, te quedás</h3><p>Te contamos cómo seguir y qué hace falta para jugar partidos oficiales.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="a-band a-azul" id="jugadores" data-sec="jugadores">
+      <div class="a-jug">
+        <div>
+          <h2>¿Ya jugás y buscás club?</h2>
+          <p>Si venís de otro club, de otra ciudad o dejaste hace un tiempo, vení a entrenar con nosotros y lo charlamos en la cancha.</p>
+          <p>Tocá tu posición y la sumamos a tu mensaje.</p>
+          <p class="a-pos-sel" aria-live="polite" data-pos-sel></p>
+        </div>
+        <svg class="a-pos" viewBox="0 0 520 380" role="group" aria-label="Posiciones en ataque">
+          <rect class="a-pos-bg" x="0" y="0" width="520" height="380"/>
+          <path class="a-pos-area" d="M110 10A150 150 0 0 0 230 150H290A150 150 0 0 0 410 10" stroke="#fff" stroke-width="3"/>
+          <path d="M38 10A225 225 0 0 0 230 220H290A225 225 0 0 0 482 10" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="12 10" opacity=".6"/>
+          <line x1="10" y1="10" x2="510" y2="10" stroke="#fff" stroke-width="3" opacity=".5"/>
+          <rect x="224" y="2" width="72" height="14" fill="none" stroke="#D32F2F" stroke-width="6"/>
+          <g data-pts></g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="a-band" id="novedades" data-sec="novedades">
+      <header class="a-head"><h2>Novedades</h2><p>Lo último del equipo y de la universidad.</p></header>
+      <div class="a-news" data-news></div>
+    </section>
+
+    <section class="a-band a-band-2" id="galeria" data-sec="galeria">
+      <header class="a-head a-head-fila">
+        <div><h2>Galería</h2><p>Un álbum por partido. Tocá uno para ver las fotos.</p></div>
+        <div class="a-head-acc">
+          <div class="a-seg" role="radiogroup" aria-label="Rama de la galería" data-seg>
+            <span class="ind" aria-hidden="true"></span>
+            <button type="button" role="radio" aria-checked="true" data-rama="todos">Todo</button>
+            <button type="button" role="radio" aria-checked="false" data-rama="fem">Femenino</button>
+            <button type="button" role="radio" aria-checked="false" data-rama="masc">Masculino</button>
+          </div>
+          <div class="a-slide" data-slide hidden><button type="button" class="a-sq" data-desliza="-1" aria-label="Álbumes anteriores"><i data-ic="caretLeft"></i></button><button type="button" class="a-sq" data-desliza="1" aria-label="Más álbumes"><i data-ic="caretRight"></i></button></div>
+        </div>
       </header>
       <div class="a-albums" data-albums></div>
     </section>
 
-    <section class="a-sec a-join" id="sumate" data-sec="sumate">
-      <header class="a-sec-head"><span class="a-num">04</span><h2>Sumate</h2><p>Entrená con nosotros</p></header>
-      <div class="a-join-grid">
-        <div class="a-join-side">
-          <p class="a-join-lead">¿Querés jugar? <em>No hace falta experiencia.</em></p>
+    <section class="a-band" id="familias" data-sec="familias">
+      <div class="a-fam">
+        <header class="a-head"><h2>Lo que nos preguntan las familias</h2><p>Si te queda alguna duda, mandala en el mensaje y te la respondemos.</p><p class="a-muestra" data-faq-nota hidden>Respuestas de muestra hasta que el club las confirme.</p></header>
+        <div class="a-faq" data-faq></div>
+      </div>
+    </section>
+
+    <section class="a-band a-sumate" id="sumate" data-sec="sumate">
+      <div class="a-sum">
+        <div class="a-head">
+          <h2>Sumate a una práctica</h2>
+          <p data-sum-intro>Completá esto y te armamos el mensaje para mandarnos por WhatsApp. Te contestamos con el día y la hora para que vengas.</p>
           <ul class="a-info" data-entrena></ul>
-          <p class="a-join-cats" data-join-cats hidden></p>
         </div>
-        <form class="a-form" data-form>
-          <label class="a-field"><span>Nombre y apellido</span><input name="nombre" autocomplete="name" required placeholder="Cómo te llamás"></label>
-          <div class="a-two">
-            <label class="a-field"><span>WhatsApp</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="353 …"></label>
-            <label class="a-field"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="Opcional"></label>
+        <form class="a-form vidrio" data-form novalidate>
+          <div class="a-fila">
+            <div class="a-field"><label for="f-nombre">Nombre de quien juega</label><input id="f-nombre" name="nombre" autocomplete="off" placeholder="Ej: Tomás"></div>
+            <div class="a-field"><label for="f-anio">Año de nacimiento</label><input id="f-anio" name="anio" inputmode="numeric" maxlength="4" placeholder="Ej: 2013" autocomplete="off"><p class="a-field-nota" aria-live="polite" data-f-cat></p></div>
           </div>
-          <fieldset class="a-fs"><legend>Rama</legend><div class="a-chips">
-            <label class="a-chip"><input type="radio" name="rama" value="Femenino" required><span>Femenino</span></label>
-            <label class="a-chip"><input type="radio" name="rama" value="Masculino"><span>Masculino</span></label>
-          </div></fieldset>
-          <fieldset class="a-fs"><legend>Experiencia</legend><div class="a-chips">
-            <label class="a-chip"><input type="radio" name="exp" value="Nunca jugué" required><span>Nunca jugué</span></label>
-            <label class="a-chip"><input type="radio" name="exp" value="Jugué en el colegio"><span>En el colegio</span></label>
-            <label class="a-chip"><input type="radio" name="exp" value="Juego federado"><span>Federado</span></label>
-          </div></fieldset>
-          <fieldset class="a-fs"><legend>¿Estudiás en la <span data-sigla>UNVM</span>?</legend><div class="a-chips">
-            <label class="a-chip"><input type="radio" name="estudia" value="Sí" required><span>Sí</span></label>
-            <label class="a-chip"><input type="radio" name="estudia" value="Ingreso el año que viene"><span>Ingreso el año que viene</span></label>
-            <label class="a-chip"><input type="radio" name="estudia" value="No"><span>No</span></label>
-          </div></fieldset>
-          <label class="a-field"><span>Mensaje <small>(opcional)</small></span><textarea name="msg" rows="3" placeholder="Contanos algo de vos"></textarea></label>
-          <button class="a-submit" type="submit"><span>Quiero sumarme</span><i data-ic="arrowR"></i></button>
+          <div class="a-field"><span class="a-lbl" id="lbl-rama">Rama</span>
+            <div class="a-radios" role="radiogroup" aria-labelledby="lbl-rama" data-radios="rama"><span class="ind" aria-hidden="true"></span>
+              <label><input type="radio" name="rama" value="fem"><span>Femenino</span></label>
+              <label><input type="radio" name="rama" value="masc"><span>Masculino</span></label>
+            </div>
+          </div>
+          <div class="a-field"><span class="a-lbl" id="lbl-jugo">¿Jugó handball antes?</span>
+            <div class="a-radios" role="radiogroup" aria-labelledby="lbl-jugo" data-radios="jugo"><span class="ind" aria-hidden="true"></span>
+              <label><input type="radio" name="jugo" value="no" checked><span>Nunca</span></label>
+              <label><input type="radio" name="jugo" value="si"><span>Sí, ya juega</span></label>
+            </div>
+          </div>
+          <div class="a-caja-pos" data-caja-pos><div><div class="a-field"><label for="f-pos">Posición</label><select id="f-pos" name="pos"><option value="">Elegí una</option></select></div></div></div>
+          <div class="a-prev"><i data-ic="whatsappLogo"></i><p class="a-prev-k">Así llega tu mensaje</p><p data-prev></p></div>
+          <p class="a-aviso" role="status" data-aviso hidden></p>
+          <button class="a-btn" type="submit"><i data-ic="whatsappLogo"></i><span data-enviar>Mandar por WhatsApp</span></button>
           <p class="a-fine" data-form-nota>Formulario de prueba: todavía no envía datos.</p>
         </form>
       </div>
     </section>
+
+    <section class="a-band" id="donde" data-sec="donde">
+      <div class="a-donde">
+        <div>
+          <h2>Dónde entrenamos</h2>
+          <ul class="a-contacto" data-contacto></ul>
+        </div>
+        <div class="a-club">
+          <h2>Un equipo de la universidad</h2>
+          <p data-club>Somos el equipo de handball de la Universidad Nacional de Villa María.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
+  <div class="a-gigante" aria-hidden="true"><svg viewBox="0 0 1000 150"><rect x="0" y="138" width="1000" height="12"/><text x="0" y="128" textLength="975" lengthAdjust="spacingAndGlyphs" data-gigante>UNIVERSITARIO</text></svg></div>
   <footer class="a-foot">
-    <p class="a-foot-big" aria-hidden="true" data-sigla>UNVM</p>
     <div class="a-foot-row">
       <div class="a-foot-id">
         <img class="a-foot-logo" src="img/escudo.png" alt="" width="207" height="240" data-logo>
-        <p>Equipo de handball de la<br><span data-universidad>Universidad Nacional de Villa María</span></p>
+        <p><b data-nombre>Universitario VM Handball</b>Equipo de handball de la <span data-universidad>Universidad Nacional de Villa María</span></p>
       </div>
       <div class="a-social" data-social></div>
     </div>
-    <p class="a-copy">© <span data-year></span> <span data-nombre>Universitario VM Handball</span></p>
+    <p class="a-copy">© <span data-year></span> <span data-nombre>Universitario VM Handball</span><span data-demo hidden> · Versión de prueba con datos de ejemplo</span></p>
   </footer>
+  <div class="a-barra" data-barra><a class="a-btn" href="#sumate" tabindex="-1">Quiero ir a una práctica <i data-ic="arrowRight"></i></a></div>
 </div>
 
 <script src="js/datos.js"></script>
